@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceOps – Top 3 Advanced Ideas (plain-language version)</title>
+<style>
+:root{--bg2:#f4f6fb;--card:#fff;--ink:#18202f;--mute:#59647a;--line:#dfe4ee;--brand:#3b5bdb;--brand2:#7048e8;--ok:#2b8a3e;--warn:#e8590c;--bad:#c92a2a;--teal:#0b7285}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg2);color:var(--ink)}
+header{background:linear-gradient(135deg,#0f1424,#26327a 60%,#5f3dc4);color:#fff;padding:48px 24px 36px}
+.w{max-width:1100px;margin:0 auto}
+header h1{margin:0 0 8px;font-size:32px}
+header p{margin:4px 0;max-width:800px;opacity:.92}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 14px;font-size:13px;color:#fff;text-decoration:none}
+main{max-width:1100px;margin:0 auto;padding:8px 24px 64px}
+h2{font-size:25px;margin:44px 0 6px}
+h3{font-size:18px;margin:24px 0 8px}
+.lead{color:var(--mute);max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.note{background:#fff8e1;border:1px solid #ffe08a;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14.5px}
+.story{background:#eef3ff;border-left:5px solid var(--brand);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.story.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:none;border:0;padding:0}
+.story.ba div{border-radius:10px;padding:12px 16px}
+.before{background:#fff0f0;border:1px solid #ffc9c9}.after{background:#ebfbee;border:1px solid #b2f2bb}
+@media(max-width:760px){.story.ba{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px;margin:0 0 16px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1f8;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+.spec td:first-child{font-weight:700;width:150px;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+ul,ol{margin:4px 0;padding-left:22px}li{margin:4px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff}
+.t-done{background:var(--ok)}.t-part{background:#f08c00}.t-gap{background:var(--bad)}
+.feat{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--brand);border-radius:14px;padding:6px 24px 24px;margin:28px 0}
+.f2{border-top-color:var(--teal)}.f3{border-top-color:var(--brand2)}
+.num{display:inline-block;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;text-align:center;line-height:34px;font-weight:700;margin-right:10px}
+.sub{color:var(--mute);margin:0 0 8px;font-size:17px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps li{counter-increment:s;background:#f6f8ff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
+.steps li:before{content:counter(s);display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;text-align:center;line-height:24px;font-size:13px;margin-right:8px;font-weight:700}
+.mock{background:#0f1424;border-radius:14px;padding:14px;margin:12px 0;color:#e8ecf7;font-size:13.5px}
+.bar-top{display:flex;gap:6px;margin-bottom:10px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff6b6b}.dot:nth-child(2){background:#fcc419}.dot:nth-child(3){background:#51cf66}
+.title{margin-left:10px;font-weight:700;color:#fff}
+.panel{background:#182036;border:1px solid #2a3556;border-radius:10px;padding:12px}
+.panel h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0d9}
+.cols{display:grid;gap:12px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1.4fr 1fr}
+@media(max-width:860px){.c2,.c3{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:6px;background:#1e2846;margin:5px 0;font-size:13px}
+.row small{color:#9fb0d9;display:block}
+.row.ok{border-left:4px solid #51cf66}.row.miss{border-left:4px solid #ff6b6b}.row.diff{border-left:4px solid #fcc419}
+.chip{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:999px;background:#2b3a6b;color:#bac8ff;margin:2px 3px 2px 0}
+.chip.g{background:#1b4332;color:#b2f2bb}.chip.o{background:#5c3d00;color:#ffd8a8}.chip.r{background:#5c1a1a;color:#ffc9c9}
+.btn{display:inline-block;padding:5px 12px;border-radius:7px;background:#4263eb;color:#fff;font-size:12.5px;margin:6px 6px 0 0}.btn.ghost{background:transparent;border:1px solid #4a5a8f;color:#c5d0f5}
+.legend{font-size:12.5px;color:#9fb0d9;margin-top:6px}
+.wf{display:flex;align-items:flex-end;gap:10px;height:170px;margin:8px 0 46px;padding:36px 6px 0}
+.wf div{flex:1;border-radius:6px 6px 0 0;position:relative;min-width:64px}
+.wf div span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-weight:700;font-size:12px;white-space:nowrap}
+.wf div em{position:absolute;bottom:-40px;left:-4px;right:-4px;text-align:center;font-style:normal;color:#9fb0d9;line-height:1.2;font-size:12px}
+.tlr{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}
+.tlb{position:relative;height:18px;background:#1e2846;border-radius:5px}.tlb i{position:absolute;top:0;bottom:0;border-radius:5px}
+.cap{font-size:13px;color:var(--mute);margin:-4px 0 14px}
+footer{color:var(--mute);font-size:13px;padding:24px;text-align:center}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Top 3 Advanced Ideas for InvoiceOps</h1>
+<p>Plain-language version. Each idea starts with a real problem a finance user has today, shows exactly what they would see on screen, and explains what we would build.</p>
+<p>Research and design only. No application code was written or changed. Updated 24 Dec 2026.</p>
+<div class="pills"><a class="pill" href="#today">What exists today</a><a class="pill" href="#f1">1 · Match Helper</a><a class="pill" href="#f2">2 · Statement Check</a><a class="pill" href="#f3">3 · Pay Planner</a><a class="pill" href="#scores">Scores</a><a class="pill" href="#final">Recommendation</a><a class="pill" href="#sources">Sources</a><a class="pill" href="#f4">4 · Safety Shield</a><a class="pill" href="#f5">5 · Price Watch</a><a class="pill" href="#f6">6 · Missing Bill Radar</a></div>
+</div></header>
+<main>
+
+<div class="note"><b>Why this version is different.</b> The first draft used technical words (solver, graph, entity resolution). This version replaces it with three ideas anyone on the finance team can picture. Each answers a question users already ask every week:
+<ol><li><b>"Why doesn't this bank payment match my invoices?"</b></li><li><b>"Does my vendor's statement agree with our books?"</b></li><li><b>"Which invoices should I pay this week?"</b></li></ol>
+Market claims below come from vendor websites (marketing), so I did not call anything "unique in the world". Sample names and amounts are invented.</div>
+
+<h2 id="today">What InvoiceOps already does (so we don't repeat it)</h2>
+<table>
+<tr><th>Area</th><th>Status</th><th>What it does today</th></tr>
+<tr><td>Invoice reading</td><td><span class="tag t-done">done</span></td><td>Reads PDFs and images (AWS or local mode), shows where each value came from, keeps every correction.</td></tr>
+<tr><td>Checks</td><td><span class="tag t-done">done</span></td><td>Arithmetic, currency, missing fields, GST tax checks, duplicate invoice detection.</td></tr>
+<tr><td>Vendors and payments</td><td><span class="tag t-done">done</span></td><td>Vendor list with merge and history; record payments, split them over invoices, reverse them, adjust balances.</td></tr>
+<tr><td>Bank matching</td><td><span class="tag t-part">partial</span></td><td>Import a CSV bank statement; the app suggests <b>one payment per bank row</b>, you confirm. A row that does not fit just shows "amount mismatch" with no reason. Incoming credits are not matched.</td></tr>
+<tr><td>Approvals</td><td><span class="tag t-part">partial</span></td><td>One approval step with comments.</td></tr>
+<tr><td>Reports, dashboard, assistant</td><td><span class="tag t-done">done</span></td><td>KPI cards, reports with export, and an AI chat that answers questions and does reconcile actions.</td></tr>
+<tr><td>Not there yet</td><td><span class="tag t-gap">gap</span></td><td>Vendor statement checking, payment planning, explaining bank differences, foreign currency, purchase orders.</td></tr>
+</table>
+
+<!-- ===================== 1 ===================== -->
+<section class="feat" id="f1">
+<h2><span class="num">1</span>Match Helper <small style="font-weight:400;color:var(--mute)">· "Why doesn't it match?"</small></h2>
+<p class="sub">Click one bank payment and the app tells you which invoices it paid and why the amount is different, in one picture.</p>
+
+<div class="story"><b>The situation.</b> Priya (accountant) sees a bank debit of <b>₹2,37,800</b> to Acme Supplies. Acme has two open invoices worth <b>₹2,41,900</b> together. The numbers don't match, so today she opens a spreadsheet and tries combinations. The usual reason is simple: the company paid <b>₹4,100 less</b> because it deducted 2% TDS (tax withheld at source) on the pre-GST value. Nothing in the app tells her that.</div>
+
+<div class="story ba">
+<div class="before"><b>Today</b><br>Bank row shows "amount mismatch". Priya guesses, uses a calculator, then books it by hand. Takes 10–20 minutes per payment, and mistakes are easy.</div>
+<div class="after"><b>With Match Helper</b><br>She clicks <i>Explain</i>. The app shows "Pays INV-1042 and INV-1051. Difference ₹4,100 = 2% TDS". She clicks <i>Confirm</i> and everything is recorded. Takes 20 seconds.</div>
+</div>
+
+<h3>What the user sees (screen: Reconciliation → Explain)</h3>
+<div class="mock">
+<div class="bar-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">Explain this payment · 14 Nov 2026 · Acme Supplies</span></div>
+<div class="cols c3">
+ <div class="panel"><h4>1 · The bank payment</h4>
+  <div class="row"><div>Money out<small>NEFT … ACME SUPPLIES INV 1042 1051</small></div><b>₹2,37,800</b></div>
+  <span class="chip g">Vendor found: Acme Supplies</span><span class="chip">Invoice numbers found in the text</span>
+  <h4 style="margin-top:14px">What we learned about Acme</h4>
+  <div class="row"><div>You usually deduct 2% TDS<small>seen on 6 earlier payments</small></div><span class="chip g">on</span></div>
+ </div>
+ <div class="panel"><h4>2 · The picture: invoices → bank payment</h4>
+  <div class="wf">
+   <div style="height:130px;background:#4263eb"><span>₹2,41,900</span><em>Two invoices<br>added up</em></div>
+   <div style="height:22px;background:#f03e3e;margin-top:auto"><span>− ₹4,100</span><em>2% TDS<br>withheld</em></div>
+   <div style="height:128px;background:#2f9e44"><span>₹2,37,800</span><em>Bank payment</em></div>
+   <div style="height:4px;background:#2f9e44"><span>₹0 left over</span><em>Nothing<br>unexplained</em></div>
+  </div>
+  <div class="legend">Maths: 1,47,500 + 94,400 = 2,41,900. TDS 2% × ₹2,05,000 (value before GST) = 4,100. 2,41,900 − 4,100 = 2,37,800. Illustrative only.</div>
+  <span class="chip g">Confidence 94%</span>
+  <span class="btn">Confirm</span><span class="btn ghost">Change deductions</span><span class="btn ghost">Not this one</span>
+ </div>
+ <div class="panel"><h4>3 · Tick the invoices it paid</h4>
+  <div class="row"><div>☑ INV-1042<small>due 20 Nov</small></div><b>1,47,500</b></div>
+  <div class="row"><div>☑ INV-1051<small>due 28 Nov</small></div><b>94,400</b></div>
+  <div class="row"><div>☐ INV-1049<small>due 02 Dec</small></div><b>38,200</b></div>
+  <div class="legend">Untick an invoice and the picture and the "left over" number change straight away. Left-over turns green at ₹0.</div>
+  <h4 style="margin-top:12px">Other possible answers</h4>
+  <div class="row"><div>1042 + 1049<small>₹8,100 unexplained</small></div><span class="chip o">71%</span></div>
+ </div>
+</div>
+<div class="panel" style="margin-top:12px"><h4>Plain-English sentence from the AI assistant</h4>
+"This ₹2,37,800 payment covers INV-1042 and INV-1051. You normally withhold 2% TDS for Acme, which explains the whole ₹4,100 difference. Confirming records one payment, two allocations and one TDS adjustment."</div>
+</div>
+
+<h3>How it works, in 4 steps</h3>
+<ol class="steps">
+<li><b>Read the bank text.</b> Finds the vendor and any invoice numbers in the description.</li>
+<li><b>Try combinations.</b> Checks which of that vendor's open invoices add up to the bank amount, allowing known deductions (TDS, early-payment discount, bank charge, credit note, rounding).</li>
+<li><b>Show the picture.</b> Best answer plus two alternatives, each with the exact maths.</li>
+<li><b>Learn.</b> Each confirmed answer teaches the app that vendor's usual deductions.</li>
+</ol>
+
+<table class="spec">
+<tr><td>Where AI helps</td><td>The <b>maths is exact</b> (the app's Money calculations, no guessing). AI is used to read messy bank text and to write the plain-English sentence. It can never change a number.</td></tr>
+<tr><td>Is it new?</td><td>Matching with tolerances and "AI reconciliation" exist in HighRadius, BlackLine and others. I did not find a product that documents <i>explaining the gap in one editable picture</i> and learning each vendor's deduction habit for payables. That is not proof nobody has it.</td></tr>
+<tr><td>What we build</td><td>
+<ul><li>Backend: a new <code>reconciliation/bridge</code> module with two endpoints (explain, confirm). Reuses the existing payment, allocation and adjustment services, so every action is still audited.</li>
+<li>Database: a small table of each vendor's usual deductions, and a record of confirmed explanations. Adjustments get a "type" (TDS, discount, charge) instead of free text.</li>
+<li>Frontend: the Explain screen above (one bar chart, tick boxes, buttons). The AI assistant also gets an "explain this payment" answer card.</li></ul></td></tr>
+<tr><td>What we need from you</td><td>Who owns the list of TDS rates (finance, not developers). The rates in this page are examples only; please confirm with your tax adviser.</td></tr>
+<tr><td>Benefit</td><td>Faster reconciliation, fewer wrong manual entries, and the app can spot a wrong or missing deduction early.</td></tr>
+<tr><td>Effort</td><td><b>Medium.</b> About 4 sessions: (1) calculation engine with tests, (2) endpoints and database, (3) screen and assistant card, (4) learning and acceptance tests.</td></tr>
+</table>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section class="feat f2" id="f2">
+<h2><span class="num">2</span>Vendor Statement Check <small style="font-weight:400;color:var(--mute)">· "Do we agree with the vendor?"</small></h2>
+<p class="sub">Upload the statement a vendor sends and see, line by line, what agrees, what is missing and what differs, with a reply email already written.</p>
+
+<div class="story"><b>The situation.</b> Every month Nova Parts emails a "statement of account" that says you owe <b>₹3,56,400</b>. Your books say <b>₹2,52,900</b>. Someone has to compare 40 lines by eye to find out why. Often the cause is an invoice that never reached you, a payment the vendor has not applied, or a credit note one side forgot.</div>
+
+<div class="story ba">
+<div class="before"><b>Today</b><br>Open the vendor's PDF next to the vendor ledger and tick lines off by hand. A few hours per vendor each month. Disputes are found late, and sometimes a payment is made twice or an invoice is missed.</div>
+<div class="after"><b>With Statement Check</b><br>Drop the PDF or Excel file in. In under a minute you see three coloured groups (agrees, only they have it, different amount) and a ready-to-send email listing the questions.</div>
+</div>
+
+<h3>What the user sees (screen: Vendors → Nova Parts → Statement Check)</h3>
+<div class="mock">
+<div class="bar-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">Statement Check · Nova Parts · as at 30 Nov 2026</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+ <span class="chip">Vendor says we owe ₹3,56,400</span><span class="chip">Our books say ₹2,52,900</span><span class="chip r">Difference ₹1,03,500 (38,500 + 15,000 + 50,000)</span><span class="chip g">34 of 41 lines agree</span>
+</div>
+<div class="cols c2">
+ <div class="panel"><h4>Vendor's statement (read from the file)</h4>
+  <div class="row ok"><div>INV-0841 · 03 Nov<small>matches our INV-0841</small></div><b>48,000</b></div>
+  <div class="row miss"><div>INV-0867 · 12 Nov<small>we have no such invoice</small></div><b>38,500</b></div>
+  <div class="row diff"><div>INV-0872 · 18 Nov<small>we have it for 20,000</small></div><b>35,000</b></div>
+  <div class="row miss"><div>Payment · 22 Nov<small>vendor shows it unpaid</small></div><b>—</b></div>
+ </div>
+ <div class="panel"><h4>Our books and bank</h4>
+  <div class="row ok"><div>INV-0841<small>paid 10 Nov · bank row confirmed</small></div><b>48,000</b></div>
+  <div class="row miss"><div>Nothing found<small>searched number, amount and date</small></div><b>—</b></div>
+  <div class="row diff"><div>INV-0872<small>amount differs by ₹15,000</small></div><b>20,000</b></div>
+  <div class="row miss"><div>PAY-0233 · ₹50,000<small>bank shows money left on 22 Nov</small></div><b>50,000</b></div>
+ </div>
+</div>
+<div class="panel" style="margin-top:12px"><h4>Reply email drafted for you (edit before sending)</h4>
+"Hello team, comparing your statement of 30 Nov with our records: (1) We have not received INV-0867 (₹38,500). Please resend. (2) INV-0872 is ₹35,000 on your statement but ₹20,000 on our copy. Please confirm. (3) Our payment of ₹50,000 on 22 Nov (bank ref …) does not appear on your statement. Please apply it."
+<br><span class="btn">Copy email</span><span class="btn ghost">Create invoice from missing line</span><span class="btn ghost">Mark as disputed</span></div>
+</div>
+<p class="cap">Colours: green = agrees, red = only one side has it, yellow = both have it but the amount differs.</p>
+
+<h3>How it works, in 4 steps</h3>
+<ol class="steps">
+<li><b>Upload.</b> PDF, image or Excel statement from the vendor.</li>
+<li><b>Read lines.</b> The app's existing reader pulls out date, document number, amount and type (invoice, credit, payment).</li>
+<li><b>Compare three ways.</b> Statement vs our invoices vs our bank-confirmed payments. The bank link is what makes "we paid it" provable.</li>
+<li><b>Act.</b> Copy the email, create a missing invoice, or mark a dispute. All actions are audited.</li>
+</ol>
+
+<table class="spec">
+<tr><td>Where AI helps</td><td>Reads the statement layout and wording (the same reader and AI already used for invoices); decides which lines are the same document even if the number is written differently ("INV 0841" vs "0841"); drafts the email from the facts. The totals and differences are plain arithmetic.</td></tr>
+<tr><td>Is it new?</td><td><b>No, the idea is established.</b> Medius, Basware, Xelix, Tungsten, HighRadius and Yooz all sell supplier statement reconciliation (vendor marketing; see sources). What we add: it sits in the same app as invoices <i>and bank payments</i>, so it can say "paid, proven by bank row" and draft the reply. That is a practical advantage, not a world first.</td></tr>
+<tr><td>What we build</td><td>
+<ul><li>Backend: statement upload reuses the extraction pipeline with a new document type; a comparison service; a "vendor statement" record and lines.</li>
+<li>Database: <code>VendorStatement</code> and <code>VendorStatementLine</code> (with match result and linked invoice or payment).</li>
+<li>Frontend: the side-by-side screen above, a summary strip, and a vendor-page tab.</li></ul></td></tr>
+<tr><td>What we need from you</td><td>Two or three real vendor statements (PDF and Excel) to test layouts. Real statements vary a lot, so accuracy must be measured, not assumed.</td></tr>
+<tr><td>Benefit</td><td>Finds missing invoices and unapplied payments before month-end, prevents duplicate or late payments, and cuts vendor emails back and forth.</td></tr>
+<tr><td>Effort</td><td><b>Medium to High.</b> About 4–5 sessions. The reading of varied statement layouts is the hard part.</td></tr>
+</table>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section class="feat f3" id="f3">
+<h2><span class="num">3</span>Pay Planner <small style="font-weight:400;color:var(--mute)">· "What should I pay this week?"</small></h2>
+<p class="sub">Try different payment plans on screen before paying. See the discounts you earn, the invoices that would be late, and how low your cash gets.</p>
+
+<div class="story"><b>The situation.</b> Rahul (finance manager) has 14 approved invoices worth ₹21.4 lakh due in the next 30 days and about ₹18 lakh available. Some vendors offer "2/10 net 30" (2% off if paid within 10 days). One vendor is critical and must not be paid late. Today he sorts the list by due date and hopes. He cannot easily answer: "If I keep ₹5 lakh spare, which invoices should I pay now to save the most?"</div>
+
+<div class="story ba">
+<div class="before"><b>Today</b><br>Pay in due-date order. Discounts are missed without anyone noticing, a critical vendor is sometimes late, and cash dips are discovered after the fact.</div>
+<div class="after"><b>With Pay Planner</b><br>Set "keep ₹5 L spare", see three plans side by side, read why each invoice is in or out, then create the payments in one click.</div>
+</div>
+
+<h3>What the user sees (screen: Payments → Pay Planner)</h3>
+<div class="mock">
+<div class="bar-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">Pay Planner · next 30 days · 14 approved invoices</span></div>
+<div class="cols c2">
+ <div class="panel"><h4>When each invoice is paid (Plan A)</h4>
+  <div class="tlr"><span>Acme Supplies</span><div class="tlb"><i style="left:5%;width:10%;background:#2f9e44"></i></div></div>
+  <div class="tlr"><span>Nova Parts</span><div class="tlb"><i style="left:9%;width:10%;background:#2f9e44"></i></div></div>
+  <div class="tlr"><span>Delta Power ⭐</span><div class="tlb"><i style="left:28%;width:10%;background:#f08c00"></i></div></div>
+  <div class="tlr"><span>Orbit Logistics</span><div class="tlb"><i style="left:55%;width:10%;background:#4263eb"></i></div></div>
+  <div class="tlr"><span>Kite Software</span><div class="tlb"><i style="left:72%;width:10%;background:#4263eb"></i></div></div>
+  <div class="legend"><span class="chip g">paid early for discount</span><span class="chip o">critical vendor</span><span class="chip">paid on due date</span></div>
+  <svg viewBox="0 0 600 120" width="100%" height="120" role="img" aria-label="Cash left over time compared with the minimum you want to keep">
+   <line x1="0" y1="90" x2="600" y2="90" stroke="#f03e3e" stroke-dasharray="6 5"/>
+   <text x="6" y="84" fill="#ff8787" font-size="12">keep at least ₹5 L</text>
+   <polyline fill="none" stroke="#74c0fc" stroke-width="3" points="0,20 80,32 150,54 220,50 300,70 380,66 450,80 520,74 600,60"/>
+   <circle cx="450" cy="80" r="5" fill="#ffd43b"/><text x="372" y="106" fill="#ffd43b" font-size="12">lowest point ₹5.2 L (day 22)</text>
+  </svg>
+ </div>
+ <div class="panel"><h4>Your limits</h4>
+  Cash available today: <b>₹18.0 L</b> <span class="chip o">you type this in</span><br>
+  Keep at least: <b>₹5.0 L</b>
+  <h4 style="margin-top:14px">Compare plans</h4>
+  <div class="row"><div>A · Save the most<small>Discounts earned ₹31,200 · 0 late · lowest cash ₹5.2 L</small></div><span class="chip g">best value</span></div>
+  <div class="row"><div>B · Keep more cash<small>Discounts ₹9,800 · 0 late · lowest cash ₹9.4 L</small></div></div>
+  <div class="row"><div>C · Pay on due date<small>Discounts ₹0 · 1 late · lowest cash ₹6.1 L</small></div><span class="chip r">1 late</span></div>
+  <h4 style="margin-top:14px">Why Acme is paid now?</h4>
+  "Paying 20 days early saves ₹2,500 (2%). That equals roughly 37% a year, and your cash stays above ₹5 L."
+  <span class="btn">Create these payments</span><span class="btn ghost">Skip an invoice</span>
+ </div>
+</div></div>
+<p class="cap">Example numbers only. "2/10 net 30 ≈ 37% a year" is standard arithmetic.</p>
+
+<h3>How it works, in 4 steps</h3>
+<ol class="steps">
+<li><b>Collect.</b> Approved, unpaid invoices with due dates and payment terms (the terms text is read and you confirm it once).</li>
+<li><b>Learn timing.</b> From your own past payments and matched bank rows, learn how many days each payment method really takes to leave the bank.</li>
+<li><b>Build plans.</b> Try combinations that earn discounts, avoid late payment, protect critical vendors and respect your minimum cash.</li>
+<li><b>Decide.</b> You choose a plan; the app creates payment records through the existing payment feature. A person still makes the real bank transfer.</li>
+</ol>
+
+<table class="spec">
+<tr><td>Where AI helps</td><td>Reads odd payment-terms wording; learns real bank timing from history; explains each choice in a sentence. The plan search is a clear, repeatable calculation, not a black box.</td></tr>
+<tr><td>Is it new?</td><td><b>Partly.</b> Payment runs and dynamic discounting exist (Coupa, Tipalti, HighRadius advertise them). Our twist is the side-by-side what-if screen and timing learned from <i>your own</i> reconciled payments. I did not find independent proof of a competitor doing both.</td></tr>
+<tr><td>What we build</td><td>
+<ul><li>Backend: terms reader, bank-timing statistics from existing payment and bank-match data, plan calculator, endpoint to create payment batch (reuses the payment service).</li>
+<li>Database: a vendor setting (critical or not), stored discount terms on invoices, saved plans for audit.</li>
+<li>Frontend: the screen above using the chart library already in the project.</li></ul></td></tr>
+<tr><td>Limits to be honest about</td><td>The app does not know your real bank balance, so you type the cash figure. It does not send money; it plans and records. It needs some matched payment history to estimate timing; otherwise it asks you for a default.</td></tr>
+<tr><td>Benefit</td><td>Earns discounts that are otherwise missed, avoids late-payment friction, keeps a cash safety margin, and gives management a clear picture.</td></tr>
+<tr><td>Effort</td><td><b>Medium.</b> About 4 sessions: (1) terms and timing, (2) plan calculator, (3) screen, (4) payment batch, tests and docs.</td></tr>
+</table>
+</section>
+
+<h2 id="scores">Scores (1–10, my judgement)</h2>
+<table>
+<tr><th>Criterion</th><th>1 · Match Helper</th><th>2 · Statement Check</th><th>3 · Pay Planner</th></tr>
+<tr><td>Solves a real daily problem</td><td>9</td><td>8</td><td>8</td></tr>
+<tr><td>Easy to understand and demo</td><td>9</td><td>9</td><td>8</td></tr>
+<tr><td>Visual impact</td><td>8</td><td>8</td><td>9</td></tr>
+<tr><td>AI contribution</td><td>6</td><td>7</td><td>6</td></tr>
+<tr><td>Innovation versus market</td><td>7</td><td>5</td><td>6</td></tr>
+<tr><td>Feasible with current app</td><td>8</td><td>6</td><td>7</td></tr>
+<tr><td><b>Average</b></td><td><b>7.8</b></td><td><b>7.2</b></td><td><b>7.3</b></td></tr>
+</table>
+<p class="cap">Statement Check scores lowest on innovation because competitors already sell it; it is included because the pain is large and our bank link gives it a real advantage.</p>
+
+<h2 id="final">Recommendation</h2>
+<div class="card">
+<ol><li><b>Match Helper</b>: build <b>first</b>. It grows straight out of the reconciliation screens you already have, uses data already stored, and is the easiest to demo and measure.</li>
+<li><b>Pay Planner</b>: second. It reuses the payment and bank-match history and adds a very visual screen.</li>
+<li><b>Vendor Statement Check</b>: third. Highest real-world value for month-end, but it depends on reading many different statement layouts, so it needs sample files first.</li></ol>
+<p><b>What these have in common:</b> today the app records and matches. These three help users <b>understand</b> (why), <b>verify</b> (do we agree) and <b>decide</b> (what next), and each ends with a person clicking confirm, with an audit entry.</p>
+</div>
+
+<h3>Roadmap</h3>
+<table>
+<tr><th>Phase</th><th>What</th><th>Before starting</th></tr>
+<tr><td>0</td><td>You decide: the three ideas, who owns TDS rates, who provides sample vendor statements.</td><td>Your approval (new database tables need it)</td></tr>
+<tr><td>1</td><td>Match Helper (4 sessions)</td><td>Example bank rows with known answers</td></tr>
+<tr><td>2</td><td>Pay Planner (4 sessions)</td><td>Some reconciled payment history</td></tr>
+<tr><td>3</td><td>Vendor Statement Check (4–5 sessions)</td><td>2–3 real vendor statements</td></tr>
+</table>
+
+<h3>Risks in simple words</h3>
+<table>
+<tr><th>Risk</th><th>What we do about it</th></tr>
+<tr><td>Tax rules (TDS) differ by case; a wrong rule gives a wrong explanation</td><td>Rates are a setting owned by finance; the app shows its source and never confirms by itself.</td></tr>
+<tr><td>Vendors with many open invoices make the search slow</td><td>Limit the search to a sensible number of invoices and use the bank text to narrow it.</td></tr>
+<tr><td>Vendor statements come in many layouts</td><td>Test on real files, show confidence per line, always let the user correct.</td></tr>
+<tr><td>App does not know the real bank balance</td><td>User types the cash figure; clearly labelled as "your input".</td></tr>
+<tr><td>Not enough payment history to learn timing</td><td>Show how much history it used; ask for a default if too little.</td></tr>
+<tr><td>New database tables</td><td>Add on the test schema first; apply to live only after your approval.</td></tr>
+<tr><td>AI service unavailable</td><td>AI only writes sentences and reads text. Numbers and screens still work without it.</td></tr>
+</table>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Project files: <code>database/prisma/schema.prisma</code>, <code>apps/backend/src/reconciliation/matching/score.ts</code>, <code>docs/30-known-limitations.md</code>, <code>docs/plan/progress-tracker.md</code>.</li>
+<li>Supplier statement reconciliation (vendor marketing): <a href="https://www.medius.com/solutions/medius-accounts-payable-automation/statement-reconciliation/">Medius</a>, <a href="https://basware.com/en/solutions/ap-automation/statement-matching">Basware</a>, <a href="https://xelix.com/resources/automated-supplier-statement-reconciliation">Xelix</a>, <a href="https://marketplace.tungstenautomation.com/details/supplier-statement-matching">Tungsten</a>, <a href="https://www.getyooz.com/en-gb/yooz-vendor-statements">Yooz</a>.</li>
+<li>Payments and discounts (vendor marketing): <a href="https://tipalti.com/blog/best-accounts-payable-software-with-ai-features/">Tipalti</a>, <a href="https://www.highradius.com/resources/Blog/tipalti-alternatives/">HighRadius</a>.</li>
+<li>Reconciliation (vendor marketing): <a href="https://www.highradius.com/resources/blog/cash-application-automation-trends-2026/">HighRadius cash application</a>, <a href="https://www.blackline.com/blog/top-10-invoice-to-cash-platforms-the-best-automation-tools-for-2026/">BlackLine</a>.</li>
+<li>TDS on vendor payments: <a href="https://docs.frappe.io/erpnext/booking-customer-deducted-tds-in-payment-entry-in-erpnext">ERPNext</a>, <a href="https://invoicedataextraction.com/blog/india-supplier-payment-advice-deduction-reconciliation">Invoice Data Extraction</a>, <a href="https://www.zoho.com/books/academy/in/taxes-and-compliance/tds-reconciliation.html">Zoho Books</a>.</li>
+</ul>
+<p class="cap">Not researched in depth: SAP, NetSuite, BILL and Ramp documentation. Treat statements about them as unverified.</p>
+
+<!-- ===================== SECOND SET ===================== -->
+<h2 id="more" style="border-top:3px solid var(--line);padding-top:28px">Another 3 advanced features (added 25 Dec 2026)</h2>
+<p class="lead">The first three help users match, verify and plan. These three help them <b>avoid losing money</b>: paying the wrong account, paying a higher price without noticing, and forgetting a bill. Design notes only, nothing is implemented. Names and amounts are invented.</p>
+
+<!-- ===================== 4 ===================== -->
+<section class="feat" id="f4" style="border-top-color:var(--bad)">
+<h2><span class="num">4</span>Payment Safety Shield <small style="font-weight:400;color:var(--mute)">· "Is it safe to pay this?"</small></h2>
+<p class="sub">Every invoice gets a green, amber or red safety badge before anyone approves or pays it, with the proof highlighted on the document.</p>
+
+<div class="story"><b>The situation.</b> Acme's usual invoice arrives, same logo and same layout, but the <b>bank account printed at the bottom has changed</b>. Someone faked it, or edited a real PDF. Priya checks the amount, not the account number, and ₹2,12,000 goes to a stranger. This money is rarely recovered.</div>
+
+<div class="story ba">
+<div class="before"><b>Today</b><br>The app checks arithmetic, tax and duplicates. It does not read or remember vendor bank details, so a changed account looks like any other invoice.</div>
+<div class="after"><b>With Safety Shield</b><br>The invoice shows a red badge: "Bank account changed". Approval and payment are blocked until a second person records that they phoned the vendor on a number already on file.</div>
+</div>
+
+<h3>What the user sees (screen: Invoice detail → Safety tab, badge also in the invoice list and review queue)</h3>
+<div class="mock">
+<div class="bar-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">INV-1063 · Acme Supplies · ₹2,12,000</span><span class="chip r" style="margin-left:auto">● HIGH RISK · payment held</span></div>
+<div class="cols c2">
+ <div class="panel"><h4>The document (problem highlighted)</h4>
+  <div style="background:#fff;color:#18202f;border-radius:8px;padding:14px;font-size:12.5px">
+   <b>ACME SUPPLIES</b> · Tax invoice INV-1063<br><span style="color:#59647a">Office furniture · 14 items</span><br><br>
+   Total: <b>₹2,12,000</b><br><br>
+   <span style="display:inline-block;border:3px solid #c92a2a;background:#fff0f0;border-radius:6px;padding:6px 10px">Pay to: A/c <b>XXXXXX9067</b> · IFSC HDFC0001234</span>
+  </div>
+  <div class="legend">The red box uses the same source-highlight the viewer already has for extracted fields.</div>
+ </div>
+ <div class="panel"><h4>Safety checks</h4>
+  <div class="row miss"><div>Bank account changed<small>8 earlier invoices used XXXXXX4821</small></div><span class="chip r">stop</span></div>
+  <div class="row diff"><div>Amount unusually high<small>this vendor is usually ₹80k – ₹1.5L</small></div><span class="chip o">check</span></div>
+  <div class="row ok"><div>GSTIN same as vendor record</div><span class="chip g">ok</span></div>
+  <div class="row ok"><div>Not a duplicate</div><span class="chip g">ok</span></div>
+  <h4 style="margin-top:14px">To release the hold</h4>
+  ☐ I called the vendor on the number <b>already saved</b> in the vendor record<br>
+  ☐ Who confirmed it: <span class="chip">type name</span><br>
+  <span class="btn">Verify new account (second person)</span><span class="btn ghost">Reject invoice</span>
+ </div>
+</div></div>
+
+<h3>How it works, in 4 steps</h3>
+<ol class="steps">
+<li><b>Read.</b> Extract account number and IFSC/IBAN along with the other fields.</li>
+<li><b>Remember.</b> Keep each vendor's verified account and history.</li>
+<li><b>Check.</b> Clear rules: changed account, same account on two vendors, amount far outside the vendor's range, new vendor with a large first bill.</li>
+<li><b>Hold.</b> A high-risk invoice cannot be approved or paid until a second user clears it. Every step is audited.</li>
+</ol>
+
+<table class="spec">
+<tr><td>Where AI helps</td><td>Reads bank details from different layouts and writes the reason in one sentence. The risk level comes from fixed rules, so it is explainable and repeatable.</td></tr>
+<tr><td>Is it new?</td><td><b>No.</b> Bank-change alerts and hold-and-verify are recognised AP fraud controls (Stampli, Corpay, Payhawk advisory and marketing pages). Our advantage is showing the proof on the invoice itself and holding approval and payment in the same app.</td></tr>
+<tr><td>What we build</td><td>
+<ul><li>Extraction: new bank-detail fields (none exist today, in AWS or local mode). Contract change for the field keys.</li>
+<li>Database: <code>VendorBankAccount</code> (encrypted or masked) and <code>RiskFlag</code> tables.</li>
+<li>Backend: a <code>risk</code> module; approval and payment services respect the hold.</li>
+<li>Frontend: list badge, Safety tab, release dialog, "Held for safety" dashboard card.</li></ul></td></tr>
+<tr><td>Limits to be honest about</td><td>It cannot prove who owns an account without a paid bank-verification service. The first invoice from a vendor has no history to compare. A warning lowers fraud risk but does not remove it.</td></tr>
+<tr><td>Benefit</td><td>Stops the most costly mistake in payables: money sent to the wrong account.</td></tr>
+<tr><td>Effort</td><td><b>Medium.</b> About 4 sessions.</td></tr>
+</table>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section class="feat" id="f5" style="border-top-color:var(--warn)">
+<h2><span class="num">5</span>Price Watch <small style="font-weight:400;color:var(--mute)">· "Are we being charged more than before?"</small></h2>
+<p class="sub">Each invoice line shows last time's price, the change and a small trend line. Silent price increases become visible before approval.</p>
+
+<div class="story"><b>The situation.</b> A stationery vendor raises A4 paper from ₹275 to ₹312 a ream. The invoice total looks normal, the maths is correct, and it is approved. Nobody remembers last quarter's unit price, so the company pays about ₹17,760 extra a year on this one item.</div>
+
+<div class="story ba">
+<div class="before"><b>Today</b><br>Line items are read and stored, but each invoice is looked at alone.</div>
+<div class="after"><b>With Price Watch</b><br>The line turns amber: "+13.5% since September". One click shows the price history and drafts a question to the vendor.</div>
+</div>
+
+<h3>What the user sees (screen: Invoice detail → Line items, plus Vendor → Price history)</h3>
+<div class="mock">
+<div class="bar-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">INV-2210 · Kite Office Supplies · line items</span><span class="chip o" style="margin-left:auto">You pay ₹1,480 more on this invoice</span></div>
+<div class="cols c2">
+ <div class="panel"><h4>Lines compared with history</h4>
+  <div class="row diff"><div>A4 paper, ream × 40<small>last ₹275 → now ₹312</small></div><span class="chip o">▲ 13.5%</span></div>
+  <div class="row ok"><div>Printer toner × 6<small>last ₹3,450 → now ₹3,450</small></div><span class="chip g">same</span></div>
+  <div class="row"><div>Courier charge × 1<small>never billed by this vendor before · ₹900</small></div><span class="chip">new</span></div>
+ </div>
+ <div class="panel"><h4>A4 paper · unit price, last 12 months</h4>
+  <svg viewBox="0 0 600 150" width="100%" height="150" role="img" aria-label="Unit price of A4 paper rising from 268 to 312 rupees">
+   <polyline fill="none" stroke="#74c0fc" stroke-width="3" points="20,118 130,118 240,105 350,105 460,105 560,32"/>
+   <circle cx="560" cy="32" r="6" fill="#ffd43b"/>
+   <text x="14" y="140" fill="#9fb0d9" font-size="13">Jan ₹268</text><text x="330" y="94" fill="#9fb0d9" font-size="13">Sep ₹275</text><text x="500" y="20" fill="#ffd43b" font-size="13">Dec ₹312</text>
+  </svg>
+  <span class="chip o">≈ ₹17,760 a year at current volume</span><br>
+  <span class="btn">Ask vendor why</span><span class="btn ghost">Accept new price</span><span class="btn ghost">Open old invoice</span>
+ </div>
+</div></div>
+
+<h3>How it works, in 4 steps</h3>
+<ol class="steps">
+<li><b>Name the item.</b> Treat "A4 Paper 75gsm" and "Paper A4 ream" as one item, with the user able to correct it.</li>
+<li><b>Compare.</b> Same vendor, same item, same unit and same currency only.</li>
+<li><b>Flag.</b> Above a tolerance you set (for example 5%), show the change and the rupee effect.</li>
+<li><b>Decide.</b> Accept (becomes the new normal) or query the vendor.</li>
+</ol>
+
+<table class="spec">
+<tr><td>Where AI helps</td><td>Groups different descriptions of the same item and drafts the vendor query. Prices and differences are plain Money arithmetic.</td></tr>
+<tr><td>Is it new?</td><td><b>No.</b> Restaurant-focused tools (Restaurant365, xtraCHEF) track item prices, and Stampli flags unusual invoice totals. I did not check general AP suites in depth. Showing price history beside the source line for any industry is a practical edge, not a first.</td></tr>
+<tr><td>What we build</td><td>
+<ul><li>Database: <code>VendorItem</code> and a link from each line item to it.</li>
+<li>Backend: price history and comparison endpoints.</li>
+<li>Frontend: change column and sparkline on line items, price history tab on the vendor page, "Top price increases" dashboard card.</li></ul></td></tr>
+<tr><td>Limits to be honest about</td><td>Needs earlier invoices with readable line items. Wrong grouping or a different unit (box vs piece) would give a false alert, so grouping must be editable.</td></tr>
+<tr><td>Benefit</td><td>A measurable rupee saving that management understands at once.</td></tr>
+<tr><td>Effort</td><td><b>Medium.</b> About 3–4 sessions.</td></tr>
+</table>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section class="feat" id="f6" style="border-top-color:var(--ok)">
+<h2><span class="num">6</span>Missing Bill Radar <small style="font-weight:400;color:var(--mute)">· "Which bill has not arrived?"</small></h2>
+<p class="sub">A month calendar of the bills you expect: arrived, late or coming soon. The app notices what is <i>not</i> there.</p>
+
+<div class="story"><b>The situation.</b> The electricity bill normally arrives around the 18th. It is 25 December and it has not come. Nobody notices until the power company sends a late-fee notice, and December's books are closed without that cost.</div>
+
+<div class="story ba">
+<div class="before"><b>Today</b><br>The app only knows about files someone uploaded. A missing invoice is invisible.</div>
+<div class="after"><b>With Missing Bill Radar</b><br>"Delta Power, about ₹42,300, 7 days late". One click sends a request or notes it as an expected cost for month-end.</div>
+</div>
+
+<h3>What the user sees (screen: Dashboard → Missing Bill Radar)</h3>
+<div class="mock">
+<div class="bar-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">December 2026 · 5 expected bills</span><span class="chip r" style="margin-left:auto">1 missing · about ₹42,300</span></div>
+<div class="cols c2">
+ <div class="panel"><h4>Calendar (by expected day)</h4>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11.5px">
+   <div class="row" style="display:block">1<br>✅</div><div class="row" style="display:block">2</div><div class="row" style="display:block">3<br>✅</div><div class="row" style="display:block">4</div><div class="row" style="display:block">5<br>✅</div><div class="row" style="display:block">6</div><div class="row" style="display:block">7</div>
+   <div class="row" style="display:block">15</div><div class="row" style="display:block">16</div><div class="row" style="display:block">17</div><div class="row" style="display:block;background:#5c1a1a">18<br>❗</div><div class="row" style="display:block">19</div><div class="row" style="display:block">20</div><div class="row" style="display:block">21</div>
+   <div class="row" style="display:block">22</div><div class="row" style="display:block">23</div><div class="row" style="display:block">24</div><div class="row" style="display:block;border:2px solid #74c0fc">25</div><div class="row" style="display:block">26</div><div class="row" style="display:block">27</div><div class="row" style="display:block">28<br>⏳</div>
+  </div>
+  <div class="legend">✅ arrived · ❗ late · ⏳ coming soon · blue box = today (middle week hidden to save space)</div>
+ </div>
+ <div class="panel"><h4>Expected bills</h4>
+  <div class="row miss"><div>Delta Power<small>usually ~18th · 11 of last 11 months</small></div><b>~₹42,300</b></div>
+  <div class="row ok"><div>Office rent<small>arrived 1 Dec</small></div><b>₹1,20,000</b></div>
+  <div class="row diff"><div>Cloud hosting<small>arrived 3 Dec · 22% above usual</small></div><b>₹36,600</b></div>
+  <div class="row ok"><div>Broadband<small>arrived 5 Dec</small></div><b>₹4,720</b></div>
+  <div class="row"><div>Cleaning services<small>expected ~28th</small></div><b>~₹18,000</b></div>
+  <span class="btn">Request the bill</span><span class="btn ghost">Upload it now</span><span class="btn ghost">Not expected any more</span>
+ </div>
+</div></div>
+
+<h3>How it works, in 4 steps</h3>
+<ol class="steps">
+<li><b>Spot the pattern.</b> Vendors that bill monthly or quarterly, from past invoice dates.</li>
+<li><b>Predict.</b> Expected day and a likely amount range.</li>
+<li><b>Watch.</b> Mark each as arrived, late or coming soon.</li>
+<li><b>Close the month.</b> Export the list of expected but missing costs for accounting.</li>
+</ol>
+
+<table class="spec">
+<tr><td>Where AI helps</td><td>Very little is needed: the pattern is simple statistics. AI can draft the request message. That makes it cheap and reliable to run.</td></tr>
+<tr><td>Is it new?</td><td><b>No.</b> Close tools such as Xenett describe recurring-entry detection. It is less common as a visual calendar inside an invoice app, but I have not proved competitors lack it.</td></tr>
+<tr><td>What we build</td><td>
+<ul><li>Backend: a recurrence service over existing vendor and invoice dates.</li>
+<li>Database: a small table for confirmed or dismissed expectations.</li>
+<li>Frontend: calendar widget, list, and a dashboard card. The assistant can answer "what is missing this month?".</li></ul></td></tr>
+<tr><td>Limits to be honest about</td><td>Needs about 3 or more past bills per vendor. New or irregular vendors are not predicted. The amount is an estimate and is labelled as one.</td></tr>
+<tr><td>Benefit</td><td>Fewer late fees and service cut-offs, and a more complete month-end.</td></tr>
+<tr><td>Effort</td><td><b>Low to Medium.</b> About 2–3 sessions.</td></tr>
+</table>
+</section>
+
+<h3 id="scores2">Scores for the new three (1–10, my judgement)</h3>
+<table>
+<tr><th>Criterion</th><th>4 · Safety Shield</th><th>5 · Price Watch</th><th>6 · Bill Radar</th></tr>
+<tr><td>Solves a real problem</td><td>10</td><td>8</td><td>8</td></tr>
+<tr><td>Easy to understand and demo</td><td>9</td><td>9</td><td>9</td></tr>
+<tr><td>Visual impact</td><td>9</td><td>8</td><td>9</td></tr>
+<tr><td>AI contribution</td><td>5</td><td>6</td><td>3</td></tr>
+<tr><td>Innovation versus market</td><td>5</td><td>6</td><td>6</td></tr>
+<tr><td>Feasible with current app</td><td>7</td><td>7</td><td>9</td></tr>
+<tr><td><b>Average</b></td><td><b>7.5</b></td><td><b>7.3</b></td><td><b>7.3</b></td></tr>
+</table>
+
+<div class="card"><b>If you pick only three from all six:</b> <b>1 · Match Helper</b> (saves daily time), <b>4 · Safety Shield</b> (protects money) and <b>5 · Price Watch</b> (saves money). Missing Bill Radar is the quickest one to add if you want an extra visual win. My scores are opinions, not measurements.</div>
+
+<h3>Sources for features 4–6 (mostly vendor marketing, not independently verified)</h3>
+<ul>
+<li>Fraud controls: <a href="https://www.stampli.com/resources/fraud-prevention-and-payment-integrity-in-accounts-payable/">Stampli</a>, <a href="https://www.corpay.com/resources/blog/ap-automation-fraud-controls-evaluation">Corpay</a>, <a href="https://payhawk.com/en-us/blog/how-to-prevent-invoice-fraud">Payhawk</a>.</li>
+<li>Price tracking: <a href="https://docs.restaurant365.com/docs/vendor-contract-price-verification">Restaurant365</a>, <a href="https://support.toasttab.com/en/article/xtraCHEF-Price-Tracker">xtraCHEF</a>, <a href="https://www.stampli.com/unusually-high-invoice-alerts/">Stampli</a>.</li>
+<li>Missing and recurring entries: <a href="https://www.xenett.com/blog/missing-entries-accruals-month-end-close">Xenett</a>.</li>
+</ul>
+</main>
+<footer>InvoiceOps · research and design only · no application code changed</footer>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — INV-1042 (Processed)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const tabBtns = document.querySelectorAll('[data-detail-tab]');
+      const tabPanels = document.querySelectorAll('[data-detail-panel]');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-detail-tab');
+          tabBtns.forEach((b) => {
+            const active = b.getAttribute('data-detail-tab') === target;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'inline-flex items-center gap-1.5 h-8 px-3 rounded-sm bg-info-bg text-primary font-label text-label-md shrink-0'
+              : 'inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0';
+          });
+          tabPanels.forEach((p) => {
+            p.hidden = p.getAttribute('data-detail-panel') !== target;
+          });
+        });
+      });
+
+      const timelineToggle = document.getElementById('timeline-toggle');
+      const timelinePanel = document.getElementById('stage-timeline');
+      if (timelineToggle && timelinePanel) {
+        timelineToggle.addEventListener('click', () => {
+          const expanded = timelineToggle.getAttribute('aria-expanded') === 'true';
+          timelineToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          timelinePanel.hidden = expanded;
+        });
+      }
+    });
+  </script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (256px Expanded) -->
+    <aside aria-label="Primary navigation" class="hidden lg:flex w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span></a>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden"><span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span><i data-lucide="file-text" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span></a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><span class="flex items-center gap-3"><i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span></span><span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">12</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Money</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="building-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Vendors</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="credit-card" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Payments</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reconciliation</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Insights</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reports</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Admin</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="users" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Users</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="settings" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Organization</span></a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-sidebar/10 flex items-center justify-between gap-2">
+        <div class="min-w-0 px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+        <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-sidebar hover:bg-sidebar-active/60 shrink-0"><i data-lucide="panel-left-close" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <nav data-component-id="breadcrumb-standard" data-component-type="breadcrumb" data-component-variant="standard" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5"><a href="#" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface"><span data-design-text-token="body-medium">Invoices</span></a><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></li>
+            <li aria-current="page" class="flex items-center"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">INV-1042</span></li>
+          </ol>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-64">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search invoices or vendors</span>
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted flex items-center"><i data-lucide="search" class="w-4 h-4" stroke-width="1.75"></i></span>
+            <input type="search" placeholder="Search invoices..." class="w-full h-input-height pl-9 pr-14 rounded-md bg-surface border border-input-border text-on-surface font-body text-body-md">
+            <kbd class="absolute right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">Ctrl K</kbd>
+          </label>
+          <button type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover shrink-0">
+            <i data-lucide="upload" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload invoices</span>
+          </button>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-on-surface-muted border border-border shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger text-on-danger font-label text-label-md tabular-nums">3</span>
+          </button>
+          <div role="img" aria-label="Priya Nair" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">PN</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Environment Strip -->
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+
+      <!-- Sticky Header Band -->
+      <section aria-label="Invoice summary and actions" class="sticky top-0 z-20 bg-surface border-b border-border px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-2.5">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface tabular-nums">INV-1042</h1>
+            <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-info-bg text-info">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Processed</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">Acme Industrial Supplies · 12 Nov 2026 · ₹1,24,500.00</p>
+        </div>
+
+        <!-- 5-Step Lifecycle Stepper -->
+        <nav aria-label="Invoice lifecycle" class="hidden xl:flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-success-bg text-success inline-flex items-center justify-center"><i data-lucide="check" class="w-3 h-3" stroke-width="1.75" aria-hidden="true"></i></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Uploaded</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-bg text-primary">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Processed</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-surface-container text-on-surface-muted inline-flex items-center justify-center"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">3</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Reviewed</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-surface-container text-on-surface-muted inline-flex items-center justify-center"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Approved</span>
+          </div>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-surface-container text-on-surface-muted inline-flex items-center justify-center"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">5</span></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Paid</span>
+          </div>
+        </nav>
+
+        <!-- Primary Action + Overflow Menu -->
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <i data-lucide="send" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit for approval</span>
+          </button>
+          <button type="button" aria-label="More invoice actions" title="Download document, Retry processing, Re-run validation, Reopen, Record payment, Adjust" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container">
+            <i data-lucide="more-horizontal" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Slim Status Bar -->
+      <div class="bg-surface-canvas border-b border-border px-6 py-2 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-info shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Processed 14:03 · Live AI · 3 fields need review · 2 rule failures · 1 possible duplicate</span>
+          </div>
+          <button id="timeline-toggle" type="button" aria-expanded="false" aria-controls="stage-timeline" class="inline-flex items-center gap-1 text-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Stage timeline</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div id="stage-timeline" hidden class="pt-2 pb-1 border-t border-border flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Stage file (1)</span></span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Start OCR (1)</span></span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Poll OCR (2)</span></span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Normalize (1)</span></span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Save (1)</span></span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Cleanup (1)</span></span>
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace Body -->
+      <main class="flex-1 p-6 bg-surface-canvas grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- LEFT: Sticky Document Viewer -->
+        <section aria-label="Document viewer" class="xl:col-span-5 xl:sticky xl:top-24 bg-surface border border-border rounded-lg overflow-hidden flex flex-col">
+          <!-- Viewer Toolbar -->
+          <div class="px-4 py-2.5 border-b border-border bg-surface-canvas/60 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <button type="button" aria-label="Previous page" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-muted hover:bg-surface-container"><i data-lucide="chevron-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Page 1 of 2</span>
+              <button type="button" aria-label="Next page" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-muted hover:bg-surface-container"><i data-lucide="chevron-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" aria-label="Zoom out" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-muted hover:bg-surface-container"><i data-lucide="zoom-out" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums px-1.5">100%</span>
+              <button type="button" aria-label="Zoom in" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-muted hover:bg-surface-container"><i data-lucide="zoom-in" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- Simulated Invoice Document with Source Highlight Boxes -->
+          <div class="p-5 bg-surface-container/60 flex justify-center">
+            <div class="w-full bg-surface border border-border rounded-md p-6 flex flex-col gap-5 text-on-surface">
+              <div class="flex items-start justify-between gap-4 border-b border-border pb-4">
+                <div>
+                  <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface">ACME INDUSTRIAL SUPPLIES</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Plot 42, MIDC Bhosari, Pune 411026</div>
+                  <div class="mt-1 inline-block px-1.5 py-0.5 rounded-sm bg-warning-bg border-2 border-warning">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">GSTIN: 27AABCA4921M1Z4</span>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface">TAX INVOICE</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">No: INV-1042</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Date: 12 Nov 2026</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Bill To</div>
+                  <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Apex Manufacturing Pvt Ltd</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">GSTIN: 27AABCU9603R1ZM</div>
+                </div>
+                <div class="text-right">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Payment Terms</div>
+                  <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Net 30</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Due: 12 Dec 2026</div>
+                </div>
+              </div>
+
+              <div class="border border-border rounded-md overflow-hidden">
+                <div class="grid grid-cols-12 bg-surface-canvas px-3 py-2 border-b border-border">
+                  <span data-design-text-token="label-md" class="col-span-6 font-label text-label-md text-on-surface-muted">Item</span>
+                  <span data-design-text-token="label-md" class="col-span-2 text-right font-label text-label-md text-on-surface-muted">Qty</span>
+                  <span data-design-text-token="label-md" class="col-span-4 text-right font-label text-label-md text-on-surface-muted">Amount</span>
+                </div>
+                <div class="grid grid-cols-12 px-3 py-2 border-b border-border">
+                  <span data-design-text-token="label-md" class="col-span-6 font-label text-label-md text-on-surface">CNC Carbide Inserts (Box)</span>
+                  <span data-design-text-token="label-md" class="col-span-2 text-right font-label text-label-md tabular-nums">20</span>
+                  <span data-design-text-token="label-md" class="col-span-4 text-right font-label text-label-md tabular-nums">₹75,000.00</span>
+                </div>
+                <div class="grid grid-cols-12 px-3 py-2">
+                  <span data-design-text-token="label-md" class="col-span-6 font-label text-label-md text-on-surface">Hydraulic Coolant 200L</span>
+                  <span data-design-text-token="label-md" class="col-span-2 text-right font-label text-label-md tabular-nums">2</span>
+                  <span data-design-text-token="label-md" class="col-span-4 text-right font-label text-label-md tabular-nums">₹30,508.47</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end gap-1 pt-2 border-t border-border">
+                <div class="flex items-center justify-between w-48">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Subtotal</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">₹1,05,508.47</span>
+                </div>
+                <div class="flex items-center justify-between w-48">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">IGST (18%)</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">₹18,991.53</span>
+                </div>
+                <div class="flex items-center justify-between w-52 px-2 py-1 rounded-sm bg-warning-bg border-2 border-warning mt-1">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Total</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">₹1,24,500.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Scrollable Review Workspace -->
+        <div class="xl:col-span-7 flex flex-col gap-5">
+          <!-- 1. Attention List -->
+          <section aria-label="Needs attention" class="bg-surface border border-border rounded-lg overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-border flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Needs attention</h2>
+                <span data-design-text-token="label-md" class="inline-flex items-center h-5 px-2 rounded-full bg-warning-bg text-warning-text font-label text-label-md tabular-nums">4</span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1 text-primary hover:underline">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Next issue ↓</span>
+              </button>
+            </div>
+            <ul class="divide-y divide-border">
+              <li class="px-5 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-danger shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">Low confidence on Vendor GSTIN (61%)</span>
+                </div>
+                <button type="button" class="shrink-0 text-primary hover:underline font-label text-label-md"><span data-design-text-token="label-md">Go to</span></button>
+              </li>
+              <li class="px-5 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="x-circle" class="w-4 h-4 text-danger shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">Rule VAL-002 failed: PO number missing</span>
+                </div>
+                <button type="button" class="shrink-0 text-primary hover:underline font-label text-label-md"><span data-design-text-token="label-md">Go to</span></button>
+              </li>
+              <li class="px-5 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="copy" class="w-4 h-4 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">1 possible duplicate match with INV-1039 (94%)</span>
+                </div>
+                <button type="button" class="shrink-0 text-primary hover:underline font-label text-label-md"><span data-design-text-token="label-md">Go to</span></button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- 2. Tabs Card -->
+          <section class="bg-surface border border-border rounded-lg overflow-hidden">
+            <div role="tablist" aria-label="Invoice sections" class="px-3 py-2 border-b border-border flex items-center gap-1 overflow-x-auto">
+              <button type="button" role="tab" aria-selected="true" data-detail-tab="fields" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm bg-info-bg text-primary font-label text-label-md shrink-0"><span data-design-text-token="label-md">Fields</span></button>
+              <button type="button" role="tab" aria-selected="false" data-detail-tab="line-items" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0"><span data-design-text-token="label-md">Line items</span><span data-design-text-token="label-md" class="tabular-nums">2</span></button>
+              <button type="button" role="tab" aria-selected="false" data-detail-tab="validation" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0"><span data-design-text-token="label-md">Validation</span><span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger-bg text-danger tabular-nums">2</span></button>
+              <button type="button" role="tab" aria-selected="false" data-detail-tab="duplicates" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0"><span data-design-text-token="label-md">Duplicates</span><span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-warning-bg text-warning-text tabular-nums">1</span></button>
+              <button type="button" role="tab" aria-selected="false" data-detail-tab="payments" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0"><span data-design-text-token="label-md">Payments</span></button>
+              <button type="button" role="tab" aria-selected="false" data-detail-tab="activity" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0"><span data-design-text-token="label-md">Activity</span></button>
+              <button type="button" role="tab" aria-selected="false" data-detail-tab="confidence" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0"><span data-design-text-token="label-md">Confidence</span></button>
+            </div>
+
+            <!-- TAB 1: Fields -->
+            <div data-detail-panel="fields" class="p-5 flex flex-col gap-6">
+              <!-- Group: Vendor -->
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Vendor</h3>
+                <div class="border border-border rounded-md divide-y divide-border">
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-surface-canvas/50">
+                    <div class="min-w-0">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Vendor name</div>
+                      <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Acme Industrial Supplies</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">High 98%</span></span>
+                      <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-muted font-label text-label-md">Textract</span>
+                      <button type="button" aria-label="Jump to source highlight" class="p-1.5 rounded-md text-on-surface-muted hover:text-primary hover:bg-info-bg"><i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-danger-bg/20">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Vendor GSTIN</span>
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-danger" stroke-width="1.75" aria-hidden="true"></i>
+                      </div>
+                      <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">27AABCA4921M1Z4</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-danger-bg text-danger"><i data-lucide="alert-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Low 61%</span></span>
+                      <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-muted font-label text-label-md">Bedrock</span>
+                      <button type="button" aria-label="Jump to source highlight" class="p-1.5 rounded-md text-primary bg-info-bg"><i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group: Invoice -->
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Invoice</h3>
+                <div class="border border-border rounded-md divide-y divide-border">
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Invoice number</div>
+                      <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">INV-1042</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">High 99%</span></span>
+                      <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-muted font-label text-label-md">Textract</span>
+                      <button type="button" aria-label="Jump to source highlight" class="p-1.5 rounded-md text-on-surface-muted hover:text-primary"><i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Invoice date</div>
+                      <div class="flex items-center gap-2">
+                        <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">12 Nov 2026</span>
+                        <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">history (1)</a>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-warning-bg text-warning-text"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-warning" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Medium 82%</span></span>
+                      <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-muted font-label text-label-md">Manual</span>
+                      <button type="button" aria-label="Jump to source highlight" class="p-1.5 rounded-md text-on-surface-muted hover:text-primary"><i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-danger-bg/20">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Purchase order</span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md text-danger">· Required by VAL-002</span>
+                      </div>
+                      <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Click to enter value (reason required)</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-neutral-bg text-neutral"><i data-lucide="minus-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Not available</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group: Amounts & Tax -->
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Amounts &amp; Tax</h3>
+                <div class="border border-border rounded-md divide-y divide-border">
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">IGST (18%)</div>
+                      <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">₹18,991.53</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">High 96%</span></span>
+                      <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-muted font-label text-label-md">Textract</span>
+                      <button type="button" aria-label="Jump to source highlight" class="p-1.5 rounded-md text-on-surface-muted hover:text-primary"><i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                  <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total amount</div>
+                      <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">₹1,24,500.00</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">High 99%</span></span>
+                      <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface-container text-on-surface-muted font-label text-label-md">Textract</span>
+                      <button type="button" aria-label="Jump to source highlight" class="p-1.5 rounded-md text-primary bg-info-bg"><i data-lucide="map-pin" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: Line items -->
+            <div data-detail-panel="line-items" hidden class="p-5">
+              <div class="border border-border rounded-md overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-border bg-surface-canvas">
+                      <th class="py-2.5 px-3 font-table text-table-header text-on-surface-muted"><span data-design-text-token="table-header">Description</span></th>
+                      <th class="py-2.5 px-3 text-right font-table text-table-header text-on-surface-muted"><span data-design-text-token="table-header">Qty</span></th>
+                      <th class="py-2.5 px-3 text-right font-table text-table-header text-on-surface-muted"><span data-design-text-token="table-header">Unit price</span></th>
+                      <th class="py-2.5 px-3 text-right font-table text-table-header text-on-surface-muted"><span data-design-text-token="table-header">Discount</span></th>
+                      <th class="py-2.5 px-3 text-right font-table text-table-header text-on-surface-muted"><span data-design-text-token="table-header">Tax</span></th>
+                      <th class="py-2.5 px-3 text-right font-table text-table-header text-on-surface-muted"><span data-design-text-token="table-header">Line total</span></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border">
+                    <tr>
+                      <td class="py-2.5 px-3 font-body text-body-md"><span data-design-text-token="body-md">CNC Carbide Inserts (Box)</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">20</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">₹3,750.00</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">₹0.00</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">₹13,500.00</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-medium tabular-nums"><span data-design-text-token="body-medium">₹88,500.00</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2.5 px-3 font-body text-body-md"><span data-design-text-token="body-md">Hydraulic Coolant 200L</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">2</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">₹15,254.24</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">₹0.00</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-md tabular-nums"><span data-design-text-token="body-md">₹5,491.53</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-medium tabular-nums"><span data-design-text-token="body-medium">₹36,000.00</span></td>
+                    </tr>
+                  </tbody>
+                  <tfoot class="border-t border-border bg-surface-canvas">
+                    <tr>
+                      <td colspan="4" class="py-2.5 px-3 font-body text-body-medium"><span data-design-text-token="body-medium">Totals</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-medium tabular-nums"><span data-design-text-token="body-medium">₹18,991.53</span></td>
+                      <td class="py-2.5 px-3 text-right font-body text-body-medium tabular-nums"><span data-design-text-token="body-medium">₹1,24,500.00</span></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 3: Validation -->
+            <div data-detail-panel="validation" hidden class="p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-danger-bg border border-danger/20">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-surface text-danger border border-danger/20"><i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Invalid</span></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-danger">Approval is blocked until all error rules pass.</span>
+                </div>
+              </div>
+              <ul class="border border-border rounded-md divide-y divide-border">
+                <li class="px-4 py-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">VAL-002 · Purchase order required</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Expected: non-empty PO · Actual: missing</div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-danger-bg text-danger"><i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Error</span></span>
+                </li>
+                <li class="px-4 py-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">VAL-004 · Line items sum matches subtotal</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Expected: ₹1,05,508.47 · Actual: ₹1,05,508.47</div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Valid</span></span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- TAB 4: Duplicates -->
+            <div data-detail-panel="duplicates" hidden class="p-5 flex flex-col gap-4">
+              <div class="grid grid-cols-2 gap-4 border border-border rounded-md p-4">
+                <div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">This invoice</div>
+                  <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums mt-1">INV-1042 · ₹1,24,500.00</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Acme Industrial Supplies · 12 Nov 2026</div>
+                </div>
+                <div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Matched invoice (94% similarity)</div>
+                  <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums mt-1">INV-1039 · ₹1,24,500.00</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Same vendor, same total, date within 3 days</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-end gap-3">
+                <button type="button" class="inline-flex items-center h-input-height px-3.5 rounded-md bg-surface text-on-surface border border-input-border"><span data-design-text-token="label-lg" class="font-label text-label-lg">Not a duplicate</span></button>
+                <button type="button" class="inline-flex items-center h-input-height px-3.5 rounded-md bg-danger text-on-danger"><span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm duplicate</span></button>
+              </div>
+            </div>
+
+            <!-- TAB 5: Payments -->
+            <div data-detail-panel="payments" hidden class="p-5 flex items-center justify-between gap-4">
+              <div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Paid ₹0.00 · Outstanding ₹1,24,500.00</div>
+                <div data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">No payments allocated yet.</div>
+              </div>
+              <button type="button" disabled title="Approve invoice before recording payment" class="inline-flex items-center h-input-height px-3.5 rounded-md bg-primary text-on-primary opacity-50 cursor-not-allowed"><span data-design-text-token="label-lg" class="font-label text-label-lg">Record payment</span></button>
+            </div>
+
+            <!-- TAB 6: Activity -->
+            <div data-detail-panel="activity" hidden class="p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Priya Nair corrected Invoice date</span><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">14:05</span></div>
+              <div class="flex items-center justify-between text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Demo AI adapter completed extraction</span><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">14:03</span></div>
+              <div class="flex items-center justify-between text-on-surface"><span data-design-text-token="body-md" class="font-body text-body-md">Priya Nair uploaded inv_1042_acme_dec.pdf</span><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">14:02</span></div>
+            </div>
+
+            <!-- TAB 7: Confidence -->
+            <div data-detail-panel="confidence" hidden class="p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between"><span data-design-text-token="body-md" class="font-body text-body-md">Overall extraction confidence</span><span data-design-text-token="body-medium" class="font-body text-body-medium text-success tabular-nums">91%</span></div>
+              <div class="flex items-center justify-between"><span data-design-text-token="body-md" class="font-body text-body-md">Lowest field: Vendor GSTIN</span><span data-design-text-token="body-medium" class="font-body text-body-medium text-danger tabular-nums">61%</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

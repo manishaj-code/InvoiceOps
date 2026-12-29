@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Command Palette (Min 2 Chars &amp; Loading)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (256px Expanded) -->
+    <aside aria-label="Primary navigation" class="w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span></div>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar">
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span>
+            </a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar">
+              <span class="flex items-center gap-3">
+                <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span>
+              </span>
+              <span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">10</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-on-sidebar/10">
+        <div class="px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Background Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5">
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface-muted">Workspace</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </li>
+            <li aria-current="page"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Dashboard</span></li>
+          </ol>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center gap-2 h-9 pl-1 pr-2">
+            <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border">
+              <span data-design-text-token="label-md" class="font-label text-label-md">PN</span>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+      <main class="flex-1 p-page-margin bg-surface-canvas"></main>
+    </div>
+
+    <!-- Backdrop showing both edge states: Min 2 Characters & Loading -->
+    <div class="fixed inset-0 bg-on-surface/40 flex items-start justify-center pt-16 px-6 gap-6 z-50">
+      <!-- State 1: Minimum 2 Characters -->
+      <div role="dialog" aria-modal="true" aria-label="Command palette minimum characters state" class="w-full rounded-lg bg-surface border border-border shadow-md overflow-hidden" style="max-width: 520px;">
+        <div class="flex items-center gap-3 px-4 h-12 border-b border-border">
+          <i data-lucide="search" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <input type="text" value="a" aria-label="Search query" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface focus:ring-0 focus:outline-none">
+          <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">Esc</kbd>
+        </div>
+
+        <div class="px-4 py-3 bg-info-bg border-b border-border flex items-center gap-2.5 text-info">
+          <i data-lucide="info" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Type at least 2 characters to search invoices and vendors.</span>
+        </div>
+
+        <div class="divide-y divide-border">
+          <div class="py-2 px-2">
+            <div class="px-2.5 py-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Go to</span>
+            </div>
+            <a href="#" class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-md bg-surface-container text-on-surface">
+              <div class="flex items-center gap-3">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Dashboard</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface border border-border font-label text-label-md text-on-surface-muted">g</kbd>
+                <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface border border-border font-label text-label-md text-on-surface-muted">d</kbd>
+              </div>
+            </a>
+            <a href="#" class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-md text-on-surface">
+              <div class="flex items-center gap-3">
+                <i data-lucide="file-text" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Invoices</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">g</kbd>
+                <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">i</kbd>
+              </div>
+            </a>
+          </div>
+          <div class="py-2 px-2">
+            <div class="px-2.5 py-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Actions</span>
+            </div>
+            <a href="#" class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-md text-on-surface">
+              <div class="flex items-center gap-3">
+                <i data-lucide="upload" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Upload invoices</span>
+              </div>
+              <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">u</kbd>
+            </a>
+          </div>
+        </div>
+
+        <div class="px-4 py-2.5 bg-surface-container border-t border-border flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">↑↓ Navigate · ↵ Open</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">1 / 2 chars minimum</span>
+        </div>
+      </div>
+
+      <!-- State 2: Loading Results -->
+      <div role="dialog" aria-modal="true" aria-label="Command palette loading state" class="w-full rounded-lg bg-surface border border-border shadow-md overflow-hidden" style="max-width: 520px;">
+        <div class="flex items-center gap-3 px-4 h-12 border-b border-border">
+          <i data-lucide="loader-2" class="w-4 h-4 text-primary animate-spin shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <input type="text" value="ac" aria-label="Search query loading" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface focus:ring-0 focus:outline-none">
+          <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">Esc</kbd>
+        </div>
+
+        <div class="p-4 space-y-5" aria-busy="true">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Invoices</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Searching…</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3 p-2 rounded-md border border-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-4 h-4 rounded bg-surface-container animate-pulse"></div>
+                  <div class="space-y-1.5">
+                    <div class="h-3.5 w-28 rounded bg-surface-container animate-pulse"></div>
+                    <div class="h-3 w-44 rounded bg-surface-container animate-pulse"></div>
+                  </div>
+                </div>
+                <div class="h-3.5 w-20 rounded bg-surface-container animate-pulse"></div>
+              </div>
+              <div class="flex items-center justify-between gap-3 p-2 rounded-md border border-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-4 h-4 rounded bg-surface-container animate-pulse"></div>
+                  <div class="space-y-1.5">
+                    <div class="h-3.5 w-24 rounded bg-surface-container animate-pulse"></div>
+                    <div class="h-3 w-36 rounded bg-surface-container animate-pulse"></div>
+                  </div>
+                </div>
+                <div class="h-3.5 w-20 rounded bg-surface-container animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-muted">Vendors</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Searching…</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 p-2 rounded-md border border-border">
+              <div class="flex items-center gap-3">
+                <div class="w-4 h-4 rounded bg-surface-container animate-pulse"></div>
+                <div class="space-y-1.5">
+                  <div class="h-3.5 w-40 rounded bg-surface-container animate-pulse"></div>
+                  <div class="h-3 w-28 rounded bg-surface-container animate-pulse"></div>
+                </div>
+              </div>
+              <div class="h-3.5 w-10 rounded bg-surface-container animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 py-2.5 bg-surface-container border-t border-border flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Searching invoices &amp; vendors…</span>
+          <kbd class="inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface border border-border font-label text-label-md text-on-surface-muted">Esc</kbd>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</body></html>

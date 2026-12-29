@@ -1,0 +1,87 @@
+name: invoiceops
+
+# Database and file storage are Supabase-hosted; apply migrations with `npm run prisma:migrate`.
+services:
+  frontend:
+    # Static files only: deliberately receives no .env, so no secret can reach it.
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:3000/api}
+    ports:
+      - '8080:80'
+    depends_on:
+      - backend
+    networks: [app]
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    env_file: .env
+    environment:
+      PORT: '3000'
+      AI_SERVICE_URL: http://ai-service:8000
+    ports:
+      - '3000:3000'
+    depends_on:
+      ai-service:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [app]
+
+  ai-service:
+    build:
+      context: ./services/ai-document-service
+      args:
+        INSTALL_LOCAL: ${INSTALL_LOCAL:-yes}
+    # Listed one by one (values interpolated from .env) so this service never receives
+    # database credentials, the JWT secret or the storage key.
+    environment:
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET}
+      AI_MODE: ${AI_MODE:-demo}
+      # yes: AWS pipeline, no: local pipeline, empty: AI_MODE decides (docs/31).
+      AWS_LIVE: ${AWS_LIVE:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_TIMEOUT_SECONDS: ${GROQ_TIMEOUT_SECONDS:-15}
+      LOCAL_MAX_PAGES: ${LOCAL_MAX_PAGES:-10}
+      LOCAL_EXTRACT_TIMEOUT_SECONDS: ${LOCAL_EXTRACT_TIMEOUT_SECONDS:-120}
+      LOCAL_MAX_CONCURRENCY: ${LOCAL_MAX_CONCURRENCY:-1}
+      LOCAL_MAX_IMAGE_PIXELS: ${LOCAL_MAX_IMAGE_PIXELS:-40000000}
+      LOCAL_RENDER_DPI: ${LOCAL_RENDER_DPI:-200}
+      AWS_REGION: ${AWS_REGION:-}
+      BEDROCK_REGION: ${BEDROCK_REGION:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      TEXTRACT_S3_BUCKET: ${TEXTRACT_S3_BUCKET:-}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-}
+      BEDROCK_TIMEOUT_SECONDS: ${BEDROCK_TIMEOUT_SECONDS:-30}
+      BEDROCK_MAX_RETRIES: ${BEDROCK_MAX_RETRIES:-3}
+    ports:
+      # Loopback only, for development. Containers reach it over the compose network.
+      - '127.0.0.1:8000:8000'
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [app]
+
+networks:
+  app:

@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — App Shell (Collapsed Rail)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (72px Collapsed Icon Rail) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="w-sidebar-collapsed shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Logo -->
+        <div class="h-topbar-height flex items-center justify-center border-b border-on-sidebar/10">
+          <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0" title="InvoiceOps">
+            <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <!-- Navigation Icon Groups -->
+        <nav class="px-3 py-5 flex flex-col items-center gap-4">
+          <!-- WORKSPACE -->
+          <div class="flex flex-col items-center gap-1 w-full">
+            <a href="#" aria-current="page" aria-label="Dashboard" title="Dashboard" class="relative flex items-center justify-center w-10 h-10 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="Invoices" title="Invoices" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="Review queue (12)" title="Review queue (12)" class="relative flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="clipboard-check" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="absolute top-0.5 right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums">12</span>
+            </a>
+          </div>
+
+          <div class="w-8 border-t border-on-sidebar/15" aria-hidden="true"></div>
+
+          <!-- MONEY -->
+          <div class="flex flex-col items-center gap-1 w-full">
+            <a href="#" aria-label="Vendors" title="Vendors" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="building-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="Payments" title="Payments" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="credit-card" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="Reconciliation" title="Reconciliation" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="arrow-left-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="w-8 border-t border-on-sidebar/15" aria-hidden="true"></div>
+
+          <!-- INSIGHTS -->
+          <div class="flex flex-col items-center gap-1 w-full">
+            <a href="#" aria-label="Reports" title="Reports" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="w-8 border-t border-on-sidebar/15" aria-hidden="true"></div>
+
+          <!-- ADMIN -->
+          <div class="flex flex-col items-center gap-1 w-full">
+            <a href="#" aria-label="Users" title="Users" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" aria-label="Organization" title="Organization" class="flex items-center justify-center w-10 h-10 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="settings" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Block: Base Currency Badge + Expand Toggle -->
+      <div class="p-3 border-t border-on-sidebar/10 flex flex-col items-center gap-2">
+        <span data-design-text-token="label-md" title="Apex Manufacturing · Base currency: INR (₹)" class="inline-flex items-center justify-center w-10 h-6 rounded-sm bg-sidebar-active text-on-sidebar font-label text-label-md tabular-nums">INR</span>
+        <button type="button" aria-label="Expand sidebar" title="Expand sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-on-sidebar hover:bg-sidebar-active/60 hover:text-on-primary transition-colors duration-state-change">
+          <i data-lucide="panel-left-open" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (56px White) -->
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <!-- Left: Breadcrumbs -->
+        <!-- COMPONENT: breadcrumb-standard -->
+        <nav data-component-id="breadcrumb-standard" data-component-type="breadcrumb" data-component-variant="standard" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5">
+              <a href="#" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="body-medium">Workspace</span>
+              </a>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </li>
+            <li aria-current="page" class="flex items-center">
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Dashboard</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Right: Search (Ctrl K), Upload invoices, Notifications, Avatar menu -->
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-72">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search invoices, vendors, or payments</span>
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4" stroke-width="1.75"></i>
+            </span>
+            <input type="search" placeholder="Search invoices, vendors..." class="w-full h-input-height pl-9 pr-14 rounded-md bg-surface border border-input-border text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted pointer-events-none">Ctrl K</kbd>
+          </label>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <i data-lucide="upload" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload invoices</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-on-surface-muted border border-border hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger text-on-danger font-label text-label-md tabular-nums">3</span>
+          </button>
+
+          <!-- Avatar Menu Trigger -->
+          <div class="relative">
+            <button id="avatar-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" class="inline-flex items-center gap-2 h-9 pl-1 pr-2 rounded-md hover:bg-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <!-- COMPONENT: avatar-initials -->
+              <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Priya Nair" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PN</span>
+              </div>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="avatar-menu-dropdown" role="menu" hidden class="absolute right-0 mt-1.5 w-44 rounded-md bg-surface border border-border py-1 z-20">
+              <a href="#" role="menuitem" class="flex items-center gap-2 px-3 py-2 font-body text-body-md text-on-surface hover:bg-surface-container">
+                <i data-lucide="user" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-md">Profile</span>
+              </a>
+              <a href="#" role="menuitem" class="flex items-center gap-2 px-3 py-2 font-body text-body-md text-danger hover:bg-danger-bg">
+                <i data-lucide="log-out" class="w-4 h-4 text-danger" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-md">Sign out</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Slim Amber Environment Strip -->
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+
+      <!-- Empty Content Area -->
+      <main aria-label="Main content" class="flex-1 p-page-margin bg-surface-canvas">
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const trigger = document.getElementById('avatar-menu-trigger');
+      const menu = document.getElementById('avatar-menu-dropdown');
+      if (trigger && menu) {
+        trigger.addEventListener('click', () => {
+          const isOpen = !menu.hasAttribute('hidden');
+          if (isOpen) {
+            menu.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          } else {
+            menu.removeAttribute('hidden');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+            menu.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

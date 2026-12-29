@@ -1,0 +1,866 @@
+// InvoiceOps – Prisma 6 schema (Supabase PostgreSQL). See docs/07-database-design.md.
+// DATABASE_URL = pooled runtime URL, DIRECT_URL = direct/session URL for migrations (copy from Supabase dashboard).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ───────────── Enums ─────────────
+enum Role {
+  ADMIN
+  ACCOUNTANT
+  APPROVER
+}
+
+enum ProcessingStatus {
+  UPLOADED
+  QUEUED
+  PROCESSING
+  SUCCEEDED
+  FAILED
+}
+
+enum ReviewStatus {
+  NOT_REVIEWED
+  NEEDS_REVIEW
+  REVIEWED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PARTIALLY_PAID
+  PAID
+  OVERPAID
+  VOID
+}
+
+enum ValidationStatus {
+  VALID
+  WARNING
+  INVALID
+  NEEDS_REVIEW
+}
+
+enum JobStatus {
+  PENDING
+  RUNNING
+  WAITING
+  SUCCEEDED
+  FAILED
+  DEAD
+}
+
+enum JobStage {
+  STAGE_S3
+  START_TEXTRACT
+  POLL_TEXTRACT
+  NORMALIZE
+  PERSIST
+  CLEANUP
+}
+
+enum DuplicateKind {
+  EXACT_DOCUMENT
+  EXACT_INVOICE
+  POTENTIAL
+}
+
+enum DuplicateDecision {
+  PENDING
+  CONFIRMED_DUPLICATE
+  DISMISSED
+}
+
+enum FieldSource {
+  TEXTRACT
+  BEDROCK
+  MANUAL
+  LOCAL_OCR
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  CHEQUE
+  CARD
+  CASH
+  OTHER
+}
+
+enum PaymentRecordStatus {
+  RECORDED
+  VOID
+}
+
+enum MatchClass {
+  EXACT_MATCH
+  PROBABLE_MATCH
+  PARTIAL_MATCH
+  UNMATCHED
+  AMOUNT_MISMATCH
+  POSSIBLE_DUPLICATE_PAYMENT
+}
+
+enum MatchStatus {
+  SUGGESTED
+  CONFIRMED
+  REJECTED
+  REVERSED
+}
+
+/// Where a bank statement's rows came from: an uploaded CSV, or typed in by hand.
+enum StatementSource {
+  CSV
+  MANUAL
+}
+
+enum TxnReconState {
+  UNMATCHED
+  SUGGESTED
+  PARTIALLY_MATCHED
+  MATCHED
+}
+
+/// How an invoice reached InvoiceOps.
+enum InvoiceSource {
+  MANUAL
+  EMAIL
+}
+
+enum EmailMessageStatus {
+  PENDING
+  IMPORTED
+  HELD
+  FAILED
+  REJECTED
+  IGNORED
+}
+
+enum EmailAttachmentStatus {
+  PENDING
+  STORED
+  IMPORTED
+  IGNORED
+  FAILED
+}
+
+enum ProviderMode {
+  LIVE
+  DEMO
+  LOCAL
+}
+
+enum NormalizeState {
+  NOT_RUN
+  UNAVAILABLE
+  SUCCEEDED
+  FAILED
+}
+
+enum ApprovalAction {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  RESUBMITTED
+  REOPENED
+}
+
+/// How the mail connection is encrypted. There is no plain-text option.
+enum MailSecurity {
+  TLS
+  STARTTLS
+}
+
+// ───────────── Identity & tenancy ─────────────
+model Organization {
+  id                 String   @id @default(uuid()) @db.Uuid
+  name               String
+  baseCurrency       String   @default("USD") @db.VarChar(3)
+  locale             String   @default("en-US")
+  moneyScale         Int      @default(2)
+  roundingTolerance  Decimal  @default(0.01) @db.Decimal(18, 4)
+  confidenceHigh     Int      @default(90)
+  confidenceLow      Int      @default(70)
+  dateToleranceDays  Int      @default(3)
+  taxRegime          String   @default("GENERIC")
+  requireSegregation Boolean  @default(true)
+  requireLineItems   Boolean  @default(false)
+  isDemo             Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  members        OrganizationMember[]
+  vendors        Vendor[]
+  customers      Customer[]
+  invoices       Invoice[]
+  payments       Payment[]
+  bankStatements BankStatement[]
+  bankTxns       BankTransaction[]
+  auditLogs      AuditLog[]
+  chatEntries    AssistantChatEntry[]
+  emailMailbox   EmailMailbox?
+  emailMessages  EmailMessage[]
+}
+
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  email             String    @unique
+  name              String
+  passwordHash      String
+  isActive          Boolean   @default(true)
+  failedLogins      Int       @default(0)
+  lockedUntil       DateTime?
+  // Start of the lockout window (5 failures in 15 minutes).
+  lastFailedLoginAt DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  memberships OrganizationMember[]
+  auditLogs   AuditLog[]
+  chatEntries AssistantChatEntry[]
+}
+
+model OrganizationMember {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  organizationId String   @db.Uuid
+  role           Role
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  user         User         @relation(fields: [userId], references: [id])
+  organization Organization @relation(fields: [organizationId], references: [id])
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+// ───────────── Parties ─────────────
+model Vendor {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @db.Uuid
+  name           String
+  normalizedName String
+  address        String?
+  email          String?
+  phone          String?
+  gstin          String?
+  taxRegNo       String?
+  currency       String?   @db.VarChar(3)
+  isActive       Boolean   @default(true)
+  mergedIntoId   String?   @db.Uuid
+  isDemo         Boolean   @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  invoices     Invoice[]
+  payments     Payment[]
+
+  @@index([organizationId, normalizedName])
+  @@index([organizationId, gstin])
+}
+
+model Customer {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  name           String
+  normalizedName String
+  address        String?
+  gstin          String?
+  taxId          String?
+  contact        String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  invoices     Invoice[]
+
+  @@index([organizationId, normalizedName])
+}
+
+// ───────────── Invoices ─────────────
+model Invoice {
+  id                String    @id @default(uuid()) @db.Uuid
+  organizationId    String    @db.Uuid
+  vendorId          String?   @db.Uuid
+  customerId        String?   @db.Uuid
+  invoiceNumber     String?
+  invoiceNumberNorm String?
+  invoiceDate       DateTime? @db.Date
+  dueDate           DateTime? @db.Date
+  currency          String?   @db.VarChar(3)
+  poNumber          String?
+  paymentTerms      String?
+  invoiceType       String?
+  taxRegime         String?
+
+  // Money: null = not present on document (never coerced to zero)
+  subtotal         Decimal? @db.Decimal(18, 2)
+  discount         Decimal? @db.Decimal(18, 2)
+  taxableAmount    Decimal? @db.Decimal(18, 2)
+  taxTotal         Decimal? @db.Decimal(18, 2)
+  shipping         Decimal? @db.Decimal(18, 2)
+  totalAmount      Decimal? @db.Decimal(18, 2)
+  amountPaidStated Decimal? @db.Decimal(18, 2)
+  balanceDueStated Decimal? @db.Decimal(18, 2)
+  allocatedAmount  Decimal  @default(0) @db.Decimal(18, 2) // cache of Σ active allocations
+
+  processingStatus ProcessingStatus @default(UPLOADED)
+  reviewStatus     ReviewStatus     @default(NOT_REVIEWED)
+  approvalStatus   ApprovalStatus   @default(PENDING)
+  paymentStatus    PaymentStatus    @default(UNPAID)
+
+  source        InvoiceSource @default(MANUAL)
+  submittedById String?   @db.Uuid
+  version       Int       @default(1)
+  isDemo        Boolean   @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  vendor       Vendor?      @relation(fields: [vendorId], references: [id])
+  customer     Customer?    @relation(fields: [customerId], references: [id])
+
+  document            InvoiceDocument?
+  emailAttachment     EmailAttachment?
+  extractions         InvoiceExtraction[]
+  fields              InvoiceField[]
+  lineItems           InvoiceLineItem[]
+  taxes               InvoiceTax[]
+  validations         InvoiceValidation[]
+  approvals           Approval[]
+  adjustments         InvoiceAdjustment[]
+  jobs                ProcessingJob[]
+  allocations         PaymentAllocation[]
+  duplicatesAsSubject DuplicateDetection[] @relation("DupSubject")
+  duplicatesAsMatch   DuplicateDetection[] @relation("DupMatched")
+
+  @@index([organizationId, processingStatus, reviewStatus, approvalStatus, paymentStatus])
+  @@index([organizationId, vendorId, invoiceNumberNorm])
+  @@index([organizationId, createdAt])
+}
+
+model InvoiceDocument {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @db.Uuid
+  invoiceId      String    @unique @db.Uuid
+  storageKey     String
+  fileName       String
+  mimeType       String
+  sizeBytes      Int
+  sha256         String
+  pageCount      Int?
+  s3StagingKey   String?
+  s3DeletedAt    DateTime?
+  createdAt      DateTime  @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@index([organizationId, sha256])
+}
+
+model InvoiceExtraction {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String         @db.Uuid
+  invoiceId      String         @db.Uuid
+  attempt        Int
+  providerMode   ProviderMode
+  providerJobId  String?
+  operation      String? // StartExpenseAnalysis | AnalyzeExpense | DEMO_FIXTURE
+  rawResponse    Json? // raw Textract pages (or versioned storage ref in rawResponseRef)
+  rawResponseRef String?
+  pagesComplete  Boolean        @default(false)
+  pageCount      Int?
+  warnings       Json?
+  normalizeState NormalizeState @default(NOT_RUN)
+  bedrockModelId String?
+  bedrockRegion  String?
+  promptVersion  String?
+  normalizedJson Json?
+  normalizeMeta  Json?
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  createdAt      DateTime       @default(now())
+
+  invoice Invoice        @relation(fields: [invoiceId], references: [id])
+  fields  InvoiceField[]
+
+  @@unique([invoiceId, attempt])
+  @@index([organizationId])
+}
+
+model InvoiceField {
+  id              String      @id @default(uuid()) @db.Uuid
+  organizationId  String      @db.Uuid
+  invoiceId       String      @db.Uuid
+  extractionId    String?     @db.Uuid
+  fieldKey        String
+  group           String
+  rawText         String?
+  extractedValue  String?
+  normalizedValue String?
+  currentValue    String?
+  source          FieldSource
+  confidence      Decimal?    @db.Decimal(5, 2) // Textract-provided only; null = not available
+  page            Int?
+  bbox            Json? // {left,top,width,height} normalised 0-1, original Textract geometry
+  polygon         Json?
+  evidence        Json?
+  transformation  String?
+  reviewRequired  Boolean     @default(false)
+  correctedById   String?     @db.Uuid
+  correctedAt     DateTime?
+  reviewedById    String?     @db.Uuid // a person confirmed the reading as it stands
+  reviewedAt      DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  invoice     Invoice            @relation(fields: [invoiceId], references: [id])
+  extraction  InvoiceExtraction? @relation(fields: [extractionId], references: [id])
+  corrections FieldCorrection[]
+
+  @@unique([invoiceId, fieldKey])
+  @@index([organizationId])
+}
+
+model FieldCorrection {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  fieldId        String   @db.Uuid
+  previousValue  String?
+  newValue       String?
+  reason         String?
+  userId         String   @db.Uuid
+  createdAt      DateTime @default(now())
+
+  field InvoiceField @relation(fields: [fieldId], references: [id])
+
+  @@index([fieldId])
+}
+
+model InvoiceLineItem {
+  id             String      @id @default(uuid()) @db.Uuid
+  organizationId String      @db.Uuid
+  invoiceId      String      @db.Uuid
+  lineNo         Int
+  description    String?
+  quantity       Decimal?    @db.Decimal(18, 4)
+  unit           String?
+  unitPrice      Decimal?    @db.Decimal(18, 4)
+  discount       Decimal?    @db.Decimal(18, 2)
+  taxRate        Decimal?    @db.Decimal(9, 4)
+  taxAmount      Decimal?    @db.Decimal(18, 2)
+  lineTotal      Decimal?    @db.Decimal(18, 2)
+  page           Int?
+  bbox           Json?
+  confidence     Decimal?    @db.Decimal(5, 2)
+  cells          Json? // per-cell raw text/confidence/geometry
+  source         FieldSource @default(TEXTRACT)
+  reviewRequired Boolean     @default(false)
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@unique([invoiceId, lineNo])
+  @@index([organizationId])
+}
+
+model InvoiceTax {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  invoiceId      String   @db.Uuid
+  kind           String // CGST | SGST | IGST | VAT | OTHER
+  label          String?
+  rate           Decimal? @db.Decimal(9, 4)
+  amount         Decimal? @db.Decimal(18, 2)
+  page           Int?
+  bbox           Json?
+  confidence     Decimal? @db.Decimal(5, 2)
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId])
+}
+
+model InvoiceValidation {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @db.Uuid
+  invoiceId      String           @db.Uuid
+  status         ValidationStatus
+  results        Json
+  runAt          DateTime         @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId, runAt])
+}
+
+model DuplicateDetection {
+  id               String            @id @default(uuid()) @db.Uuid
+  organizationId   String            @db.Uuid
+  invoiceId        String            @db.Uuid
+  matchedInvoiceId String            @db.Uuid
+  kind             DuplicateKind
+  score            Decimal           @db.Decimal(5, 4)
+  reasons          Json
+  decision         DuplicateDecision @default(PENDING)
+  decidedById      String?           @db.Uuid
+  decidedAt        DateTime?
+  createdAt        DateTime          @default(now())
+
+  invoice        Invoice @relation("DupSubject", fields: [invoiceId], references: [id])
+  matchedInvoice Invoice @relation("DupMatched", fields: [matchedInvoiceId], references: [id])
+
+  @@unique([invoiceId, matchedInvoiceId, kind])
+  @@index([organizationId, decision])
+}
+
+model Approval {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String         @db.Uuid
+  invoiceId      String         @db.Uuid
+  action         ApprovalAction
+  userId         String         @db.Uuid
+  comment        String?
+  idempotencyKey String?
+  createdAt      DateTime       @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@unique([invoiceId, idempotencyKey])
+  @@index([organizationId, invoiceId])
+}
+
+model InvoiceAdjustment {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  invoiceId      String   @db.Uuid
+  amount         Decimal  @db.Decimal(18, 2) // signed; positive reduces outstanding
+  reason         String
+  approvedById   String   @db.Uuid
+  createdAt      DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@index([invoiceId])
+}
+
+// ───────────── Payments ─────────────
+model Payment {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String              @db.Uuid
+  paymentNumber  String
+  vendorId       String?             @db.Uuid
+  paymentDate    DateTime            @db.Date
+  amount         Decimal             @db.Decimal(18, 2)
+  currency       String              @db.VarChar(3)
+  reference      String?
+  method         PaymentMethod       @default(BANK_TRANSFER)
+  bankTxnRef     String?
+  status         PaymentRecordStatus @default(RECORDED)
+  notes          String?
+  // Client key of the request that recorded the payment; a retry returns it.
+  idempotencyKey String?
+  createdById    String              @db.Uuid
+  isDemo         Boolean             @default(false)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  organization Organization          @relation(fields: [organizationId], references: [id])
+  vendor       Vendor?               @relation(fields: [vendorId], references: [id])
+  allocations  PaymentAllocation[]
+  matches      ReconciliationMatch[]
+
+  @@unique([organizationId, paymentNumber])
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, vendorId])
+  @@index([organizationId, reference])
+}
+
+model PaymentAllocation {
+  id                  String    @id @default(uuid()) @db.Uuid
+  organizationId      String    @db.Uuid
+  paymentId           String    @db.Uuid
+  invoiceId           String    @db.Uuid
+  amount              Decimal   @db.Decimal(18, 2) // > 0, enforced by CHECK in migration
+  isOverpaymentCredit Boolean   @default(false)
+  idempotencyKey      String?
+  createdById         String    @db.Uuid
+  reversedAt          DateTime?
+  reversedById        String?   @db.Uuid
+  reversalReason      String?
+  createdAt           DateTime  @default(now())
+
+  payment Payment @relation(fields: [paymentId], references: [id])
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@unique([paymentId, invoiceId, idempotencyKey])
+  @@index([invoiceId])
+  @@index([paymentId])
+}
+
+// ───────────── Bank & reconciliation ─────────────
+model BankStatement {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  fileName       String
+  source         StatementSource @default(CSV)
+  // CSV statements only: the stored file, its hash and the chosen column mapping.
+  storageKey     String?
+  sha256         String?
+  accountLabel   String?
+  currency       String?  @db.VarChar(3)
+  columnMapping  Json?
+  rowCount       Int      @default(0)
+  importedRows   Int      @default(0)
+  skippedRows    Int      @default(0)
+  importErrors   Json?
+  importedById   String   @db.Uuid
+  isDemo         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  organization    Organization      @relation(fields: [organizationId], references: [id])
+  transactions    BankTransaction[]
+  reconciliations Reconciliation[]
+  // partial unique on (organizationId, COALESCE(accountLabel, '')) WHERE source = 'MANUAL' added in raw SQL migration
+
+  @@unique([organizationId, sha256])
+}
+
+model BankTransaction {
+  id             String        @id @default(uuid()) @db.Uuid
+  organizationId String        @db.Uuid
+  statementId    String        @db.Uuid
+  externalTxnId  String?
+  rowFingerprint String
+  rowNumber      Int
+  txnDate        DateTime      @db.Date
+  description    String?
+  reference      String?
+  debit          Decimal?      @db.Decimal(18, 2)
+  credit         Decimal?      @db.Decimal(18, 2)
+  signedAmount   Decimal       @db.Decimal(18, 2) // credit - debit; negative = outgoing
+  currency       String        @db.VarChar(3)
+  rawRow         Json
+  reconState     TxnReconState @default(UNMATCHED)
+  createdAt      DateTime      @default(now())
+
+  organization Organization          @relation(fields: [organizationId], references: [id])
+  statement    BankStatement         @relation(fields: [statementId], references: [id])
+  matches      ReconciliationMatch[]
+  // partial unique on (organizationId, externalTxnId) WHERE externalTxnId IS NOT NULL added in raw SQL migration
+
+  @@unique([organizationId, rowFingerprint])
+  @@index([organizationId, reconState])
+  @@index([statementId])
+}
+
+model Reconciliation {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  statementId    String   @db.Uuid
+  params         Json
+  summary        Json?
+  runById        String   @db.Uuid
+  runAt          DateTime @default(now())
+
+  statement BankStatement         @relation(fields: [statementId], references: [id])
+  matches   ReconciliationMatch[]
+
+  @@index([organizationId, statementId])
+}
+
+model ReconciliationMatch {
+  id                String      @id @default(uuid()) @db.Uuid
+  organizationId    String      @db.Uuid
+  reconciliationId  String?     @db.Uuid
+  bankTransactionId String      @db.Uuid
+  paymentId         String?     @db.Uuid
+  status            MatchStatus @default(SUGGESTED)
+  matchClass        MatchClass
+  score             Decimal     @db.Decimal(5, 2)
+  reasons           Json
+  matchedAmount     Decimal?    @db.Decimal(18, 2)
+  notes             String?
+  decidedById       String?     @db.Uuid
+  decidedAt         DateTime?
+  reversedAt        DateTime?
+  reversedById      String?     @db.Uuid
+  reversalReason    String?
+  createdAt         DateTime    @default(now())
+
+  reconciliation  Reconciliation? @relation(fields: [reconciliationId], references: [id])
+  bankTransaction BankTransaction @relation(fields: [bankTransactionId], references: [id])
+  payment         Payment?        @relation(fields: [paymentId], references: [id])
+  // partial unique on (bankTransactionId, paymentId) WHERE status IN ('SUGGESTED','CONFIRMED') added in raw SQL migration
+
+  @@index([organizationId, status])
+  @@index([bankTransactionId])
+  @@index([paymentId])
+}
+
+// ───────────── Email intake ─────────────
+/// One mailbox per organisation. The password is AES-256-GCM encrypted (contracts §18).
+model EmailMailbox {
+  id                String       @id @default(uuid()) @db.Uuid
+  organizationId    String       @unique @db.Uuid
+  provider          String       @default("IMAP")
+  host              String
+  port              Int
+  security          MailSecurity
+  emailAddress      String
+  passwordEncrypted String
+  folder            String       @default("INBOX")
+  intervalMinutes   Int          @default(15)
+  allowedSenders    String[]
+  enabled           Boolean      @default(false)
+  enabledAt         DateTime?
+  // Cleared whenever a connection setting changes; intake needs it to be set.
+  testedAt          DateTime?
+  lastCheckAt       DateTime?
+  lastSuccessAt     DateTime?
+  lastError         String?
+  // IMAP checkpoint: only messages with a UID above lastUid are ever imported.
+  uidValidity       BigInt?
+  lastUid           BigInt?
+  // Bumped by every change, so a slow connection test cannot apply to newer settings.
+  configVersion     Int          @default(1)
+  leaseUntil        DateTime?
+  lockedBy          String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+}
+
+// ───────────── Audit & jobs ─────────────
+model AuditLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  actorId        String?  @db.Uuid
+  action         String
+  entityType     String
+  entityId       String?
+  before         Json?
+  after          Json?
+  correlationId  String?
+  ip             String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  actor        User?        @relation(fields: [actorId], references: [id])
+
+  @@index([organizationId, entityType, entityId])
+  @@index([organizationId, createdAt])
+}
+
+// One question to the assistant and the cards it answered with, kept per user so the chat can
+// be read again by date. Cards are stored as shown (a record of what was said at the time).
+model AssistantChatEntry {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  userId         String   @db.Uuid
+  question       String
+  cards          Json
+  interpreter    String?
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id])
+  user         User         @relation(fields: [userId], references: [id])
+
+  @@index([organizationId, userId, createdAt])
+}
+
+model ProcessingJob {
+  id             String        @id @default(uuid()) @db.Uuid
+  organizationId String        @db.Uuid
+  invoiceId      String        @db.Uuid
+  kind           String        @default("EXTRACT_INVOICE")
+  attempt        Int           @default(1)
+  status         JobStatus     @default(PENDING)
+  stage          JobStage      @default(STAGE_S3)
+  attempts       Int           @default(0) // worker tries within this job
+  maxAttempts    Int           @default(5)
+  nextRunAt      DateTime      @default(now())
+  leaseUntil     DateTime?
+  lockedBy       String?
+  providerJobId  String?
+  providerMode   ProviderMode?
+  jobToken       String        @default(uuid()) // idempotency token for Textract ClientRequestToken
+  startedAt      DateTime?
+  deadlineAt     DateTime?
+  lastError      String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@unique([invoiceId, kind, attempt])
+  @@index([status, nextRunAt])
+  @@index([organizationId])
+}
+
+/// One email seen by intake. Kept after Disconnect, so it has no link to the mailbox.
+model EmailMessage {
+  id             String             @id @default(uuid()) @db.Uuid
+  organizationId String             @db.Uuid
+  // Hash of the Message-ID (or of sender, date, subject and sizes): never imported twice.
+  messageKey     String
+  messageId      String?
+  uid            BigInt
+  uidValidity    BigInt
+  sender         String
+  subject        String
+  receivedAt     DateTime
+  // The sender domain's DMARC check failed: held even when the sender is allowed.
+  dmarcFailed    Boolean            @default(false)
+  status         EmailMessageStatus @default(PENDING)
+  reason         String?
+  attempts       Int                @default(0)
+  nextRetryAt    DateTime?
+  // Set when a person released or rejected the email.
+  decidedById    String?            @db.Uuid
+  decidedAt      DateTime?
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  organization Organization      @relation(fields: [organizationId], references: [id])
+  attachments  EmailAttachment[]
+
+  @@unique([organizationId, messageKey])
+  @@index([organizationId, status, receivedAt])
+}
+
+model EmailAttachment {
+  id             String                @id @default(uuid()) @db.Uuid
+  organizationId String                @db.Uuid
+  emailMessageId String                @db.Uuid
+  partId         String
+  fileName       String
+  mimeType       String
+  sizeBytes      Int
+  sha256         String?
+  storageKey     String?
+  status         EmailAttachmentStatus @default(PENDING)
+  reason         String?
+  invoiceId      String?               @unique @db.Uuid
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  message EmailMessage @relation(fields: [emailMessageId], references: [id])
+  invoice Invoice?     @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, emailMessageId])
+}

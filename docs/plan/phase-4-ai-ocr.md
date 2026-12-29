@@ -1,0 +1,43 @@
+# Phase 4 – AI & OCR (sessions 4A, 4B, 4C, 4D)
+
+Before 4A: verify AWS SDK facts against current official docs listed at the end of the master prompt (Textract Start/GetExpenseAnalysis, limits, Bedrock Converse + structured output support for the chosen model/region). Record findings in docs/11 and docs/12.
+
+## Session 4A – AI service: Textract client, mapper, demo adapter
+**Read:** contracts §8,9; docs/10, 11; `services/ai-document-service`.
+**Entry check:** `npm run test:ai` green; `/health` works.
+**Deliverables**
+1. `app/schemas`: Pydantic models for `ExpenseResult`, request/response of each internal route (contracts §9).
+2. `app/services/staging.py` (S3 put/delete, SSE, key `staging/{jobToken}/{sha256}.{ext}`), `app/extractors/textract_client.py` (`start`, `get` with full NextToken pagination, status mapping, error classification retryable vs non-retryable, `ClientRequestToken`), `app/extractors/textract_mapper.py` (Type→fieldKey table + label-regex rules for GSTIN/CGST/SGST/IGST/VAT/shipping/discount per docs/10; null for missing; confidence/geometry verbatim; line items cells; multi-page).
+3. Routes: `POST /internal/textract/expense-jobs` (multipart: file, jobToken, mimeType), `GET /internal/textract/expense-jobs/{id}`, `DELETE /internal/textract/expense-jobs/{id}/staging`. `AI_MODE=live` without AWS config → 503; **no silent demo fallback**.
+4. `app/extractors/demo_adapter.py`: fixture-driven (`app/extractors/demo_fixtures/*.json` synthetic Textract-shaped responses keyed by sha256 of the demo PDFs from 2B; includes digital, scanned-style, multipage, missing-field, low-confidence, wrong-total, duplicate rescan); unknown sha → `DEMO_NO_FIXTURE`; every response `providerMode:"DEMO"`.
+5. Tests (botocore Stubber, labelled stubbed): pagination across 3 pages, SUCCEEDED/PARTIAL_SUCCESS/FAILED, throttling classification, mapper cases (TC-OCR-01..08), missing geometry → null.
+**Verification:** `npm run test:ai` paste output. If AWS creds exist: run `scripts/live_smoke.py` Textract part and record result; else record "not live-verified".
+
+## Session 4B – Bedrock normalizer + real worker pipeline
+**Read:** docs/12, 05 (sequence), contracts §8,9; phase-3 worker section.
+**Deliverables**
+From 4A: worker retries only when `error.details.retryable`; persist `stagingKey` and pass it as `?key=` to the staging delete; Nova 2 Lite has no structured outputs and may need `BEDROCK_MODEL_ID=us.amazon.nova-2-lite-v1:0` (docs/12); AWS session credentials in `.env` were expired on 2026-12-16, so re-run the Textract live smoke once renewed.
+0. AI-mode banner (deferred from 2B): expose the AI provider mode to the web app and show "Demo AI adapter – not live AWS" in `AppLayout` when it is demo.
+1. AI service: `app/normalizers/bedrock_normalizer.py` (Converse, fixed versioned system prompt, doc text only inside JSON data, capability probe for structured outputs else plain-JSON + strict Pydantic, grounding check of `sourceRefs`, numeric re-parse check, ungrounded values dropped+flagged, bounded retries, timeout, one repair retry), `POST /internal/bedrock/normalize`. Not configured → 503 `BEDROCK_NOT_CONFIGURED`; demo mode → deterministic fixture normalization flagged `providerMode:"DEMO"` (no invention). Tests incl. prompt-injection fixture and invalid JSON.
+2. Backend worker handlers (replace no-ops): register them in `StageRegistry` with `startsProcessing: true` (the runner then moves QUEUED→PROCESSING and audits it), remove the placeholder and `PIPELINE_NOT_IMPLEMENTED`, set `deadlineAt` and `providerMode` on the job, keep `lastError` free of internal detail (the API returns it). Jobs deferred by 3A are picked up within 5 minutes. `AiClient` (timeouts, secret header, retry mapping to AI_SERVICE_UNAVAILABLE), stage machine STAGE_S3/START_TEXTRACT (download from storage → call start → **persist providerJobId + stage + deadline before polling**), POLL_TEXTRACT (backoff 2s→30s jitter, deadline `TEXTRACT_MAX_WAIT_SECONDS`), NORMALIZE (skip with `normalizeState=UNAVAILABLE` if AI says not configured), PERSIST (calls 4C service), CLEANUP (staging delete, `s3DeletedAt`). Processing/review status transitions + audit events (`invoice.process_started/succeeded/failed`). Failures → job FAILED/DEAD with `lastError`, invoice processing FAILED.
+3. Restart-resume test: kill/recreate worker mid POLL, job continues using persisted JobId (integration test with a fake AI server).
+**Verification:** backend + ai tests; end-to-end with demo adapter: upload demo PDF → job reaches CLEANUP/PERSIST boundary (PERSIST handler stub allowed only until 4C within same working tree — 4C must be next).
+
+## Session 4C – Persistence, projection, extraction API
+**Read:** contracts §8; docs/07, 10, 18.
+**From 4B:** replace `extraction/stages/persist.stage.ts` (it only waits) so it persists and returns `{type:'next', stage:'CLEANUP'}`; then remove `PERSIST_PENDING_REASON`. The `InvoiceExtraction` row already exists (`ExtractionStore`: `rawResponse` holds the whole `ExpenseResult`, `normalizedJson` the grounded normalization), so deliverable 1 builds fields, line items and taxes from it. The job-success step (processing SUCCEEDED, review NEEDS_REVIEW, `invoice.process_succeeded`) already runs after CLEANUP in `JobRunnerService.succeed`. The >1 MB raw offload needs a decision: the bucket only accepts PDF/JPEG/PNG (`scripts/storage-check.mjs`), so allow `application/json` or keep it in the database.
+**Deliverables**
+1. `ExtractionPersistenceService` (single transaction): InvoiceExtraction (attempt, providerMode, jobId, operation, raw JSON — if >1 MB store in Supabase bucket `…/raw/` and keep `rawResponseRef`), InvoiceField rows (rawText, extractedValue, normalizedValue, currentValue by precedence, source, confidence, page, bbox, polygon, evidence, transformation, reviewRequired), InvoiceLineItem (+cells), InvoiceTax; vendor/customer resolution suggestions (exact GSTIN/normalised-name match → link; similar → `reviewRequired`, never auto-merge); union-bbox derivation for multi-ref normalised fields (`derived:"union"`).
+2. `InvoiceProjectionService`: fieldKey→Invoice columns (Money.parse, ISO dates via org locale rules, null stays null), re-run after corrections.
+3. After persist: set `reviewStatus=NEEDS_REVIEW`, `processingStatus=SUCCEEDED`; (validation + duplicate runs hooked in 5A via an `InvoiceProcessedEvent` — define the event now and emit it; 5A subscribes).
+4. API: `GET /invoices/:id/extraction` → `{providerMode, operation, jobId, pagesComplete, warnings, normalize:{state,modelId,region,promptVersion,meta}, fields[], lineItems[], taxes[], summary:{fieldsNeedingReview, fieldsWithoutLocation, totalFields}}` (no invoice-wide accuracy %); raw JSON only for ADMIN via `?raw=1`.
+5. Tests: persistence from demo-adapter result, precedence, null≠0, projection, isolation, idempotent re-persist for same attempt.
+**Verification:** run full pipeline with demo adapter and inspect DB rows (record counts); `npm run test:backend`.
+
+**As built (4C):** raw responses stay in the database (no bucket change). `InvoiceEvents.emitProcessed` fires from PERSIST, while the invoice is still PROCESSING; processing SUCCEEDED and review NEEDS_REVIEW are set after CLEANUP. Tax rows are built by `InvoiceProjectionService` from the `tax.*` fields. Audit action `invoice.extraction_saved` added.
+
+## Session 4D – Frontend extraction & traceability
+**Read:** docs/18, 19 (screens 8–11), contracts §8.
+**Deliverables:** Extracted Fields tab (groups Invoice/Vendor/Bill To/Financial/Tax; label, current value, original-vs-corrected marker, confidence pill per org thresholds or "Not available", source indicator; honest banner "N of M fields have a source location"), Line Items tab (cells traceable), Confidence tab (distribution of provider scores, fields below threshold, note that it is a provider signal), provider/Bedrock panel (model ID, state, transformations, "Normalization unavailable / Demo adapter" states), click field → viewer jumps to page + `HighlightLayer`; click box → selects field; fields without bbox → "Source location unavailable". Summary strip replaces "87% confidence".
+**From 3C:** pass `highlights` to `DocumentViewer` in `features/invoices/detail/DocumentPanel.tsx`; box → field selection (`onSelect`) is not built yet and `HighlightLayer` is click-through. Replace the `NotExtracted` state in `InvoiceDetailPage`. Verify Textract geometry on a rotated page.
+**Verification:** component tests (field click → active box; missing bbox message; multipage nav); manual walk-through with demo invoice incl. step 10 of the demo (click invoice number → highlight); `npm run build`.

@@ -1,0 +1,11 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts", "cjs"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".int-spec.ts$",
+  "testTimeout": 60000,
+  "setupFiles": ["<rootDir>/setup-env-int.ts"],
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  }
+}

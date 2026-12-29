@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceOps – Advanced Functionality Ideas (Extraction &amp; Automation)</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --mute:#5b6675; --line:#dde2e9; --accent:#2457d6;
+          --s:#1f8f4e; --m:#b7791f; --l:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 Inter, "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:24px 32px; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  header p { margin:4px 0; color:var(--mute); max-width:980px; }
+  main { max-width:1000px; margin:0 auto; padding:24px 32px 64px; }
+  .note { background:#fff8e6; border:1px solid #f0d58a; border-radius:8px; padding:12px 16px; margin:0 0 20px; font-size:14px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 20px; position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:5; }
+  .bar select, .bar input, .bar button { font:inherit; padding:7px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .bar button { cursor:pointer; background:var(--accent); color:#fff; border-color:var(--accent); }
+  .count { color:var(--mute); margin-left:auto; font-size:14px; }
+  h2 { font-size:20px; margin:36px 0 4px; }
+  h2 small { color:var(--mute); font-weight:400; font-size:13px; }
+  .intro { color:var(--mute); margin:0 0 14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:0 0 16px; }
+  .card h3 { margin:2px 0 6px; font-size:17px; }
+  .id { color:var(--mute); font-size:12px; font-weight:600; letter-spacing:.04em; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 10px; }
+  .tag { font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); background:#f1f3f6; }
+  .e-S { color:var(--s); border-color:var(--s); background:#eaf6ef; }
+  .e-M { color:var(--m); border-color:var(--m); background:#fbf3e3; }
+  .e-L { color:var(--l); border-color:var(--l); background:#fbeceb; }
+  .v-H { color:#1b4fcf; border-color:#1b4fcf; background:#eaf0fd; }
+  .st-liked { color:#6b3fa0; border-color:#6b3fa0; background:#f3ecfa; }
+  .st-new { color:#0b7a75; border-color:#0b7a75; background:#e6f5f4; }
+  .sum { margin:0 0 10px; font-size:15.5px; }
+  dl { margin:0; display:grid; grid-template-columns:150px 1fr; gap:8px 16px; }
+  dt { font-size:12px; font-weight:700; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; padding-top:3px; }
+  dd { margin:0; }
+  dd ul, dd ol { margin:0; padding-left:20px; }
+  dd li { margin:2px 0; }
+  .ex { background:#f3f6fb; border-left:3px solid var(--accent); padding:8px 12px; border-radius:0 6px 6px 0; }
+  .decide { display:flex; gap:8px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); }
+  .decide select, .decide input { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  .decide input { flex:1; min-width:0; }
+  .card[data-d="yes"] { border-left:4px solid var(--s); }
+  .card[data-d="later"] { border-left:4px solid var(--m); }
+  .card[data-d="no"] { border-left:4px solid var(--l); opacity:.7; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:14px; margin:0 0 8px; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f1f3f6; }
+  @media (max-width:700px){ dl{grid-template-columns:1fr;} dt{padding-top:6px;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>InvoiceOps – Advanced Functionality Ideas</h1>
+  <p>Only the two areas you chose: <b>Extraction and learning</b> and <b>Automation and workflow</b>. The other categories (risk and fraud, matching, cash insight, integrations) were removed.</p>
+  <p>This is a decision list. <b>Nothing is built and no code was changed.</b> For each idea choose <b>Yes</b>, <b>Later</b> or <b>No</b> and add a note; choices are saved in this browser only (use <b>Copy summary</b> to share).</p>
+</header>
+<main>
+
+<div class="note">
+  <b>How to read the cards.</b> <span class="tag st-liked">Liked, expanded</span> = an idea from the first list that you liked, now explained in detail.
+  <span class="tag st-new">New</span> = added in this round. Every card says what it reuses from InvoiceOps today (checked against the database schema and the folders), what it needs, how it stays safe, and how we would know it worked.
+  Effort is a rough size: <b>S</b> ≈ 1 session, <b>M</b> ≈ 2–3, <b>L</b> ≈ 4 or more. “Rarely found in open source” is from my general knowledge, not a fresh survey: verify before you call anything unique.
+</div>
+
+<h2>What InvoiceOps stores today <small>(the base every idea builds on)</small></h2>
+<table>
+  <tr><th>Already available</th><th>What it makes possible</th></tr>
+  <tr><td>Every extracted field keeps raw text, extracted value, normalized value, current value, confidence (where the provider gives one), page, bounding box, source and a “review required” flag.</td><td>Show where a value came from, measure accuracy, learn from changes.</td></tr>
+  <tr><td>Every user correction is saved with the previous value, the new value, a reason, who and when.</td><td>This is the training signal for learning ideas. No new capture is needed.</td></tr>
+  <tr><td>Each extraction keeps the raw provider response, the language-model ID and region, the prompt version and the normalized result. Two pipelines exist: AWS (Textract + Bedrock) and local (text layer + OCR).</td><td>Compare engines, replay old documents, track quality by prompt version.</td></tr>
+  <tr><td>Vendors have a normalized name, tax numbers and currency; invoices link to vendors; vendors can be merged.</td><td>Per-vendor memory and history.</td></tr>
+  <tr><td>Approvals record SUBMITTED, APPROVED, REJECTED, RESUBMITTED, REOPENED with user, comment and an idempotency key; a review queue and a validation rule engine (arithmetic, currency, mandatory, tax, review) exist; a background job worker exists.</td><td>Rules, routing and automation hooks.</td></tr>
+  <tr><td>Not found: a bank-account field on vendors, a notifications store in the backend, an inbound email source, approval levels.</td><td>Ideas that need these say so under “Needs”.</td></tr>
+</table>
+
+<div class="bar">
+  <select id="fCat"></select>
+  <select id="fStatus"><option value="">Liked and new</option><option value="liked">Liked, expanded</option><option value="new">New only</option></select>
+  <select id="fEffort"><option value="">Any effort</option><option>S</option><option>M</option><option>L</option></select>
+  <select id="fDec"><option value="">Any decision</option><option value="">Undecided only</option><option value="yes">Yes</option><option value="later">Later</option><option value="no">No</option></select>
+  <input id="fText" placeholder="Search…">
+  <button id="copy">Copy summary</button>
+  <span class="count" id="count"></span>
+</div>
+
+<div id="out"></div>
+
+<h2>Suggested order <small>(my recommendation, change freely)</small></h2>
+<table>
+  <tr><th>Step</th><th>Ideas</th><th>Why this order</th></tr>
+  <tr><td>1 – Measure</td><td>D1 Accuracy dashboard, C4 Calibrated confidence</td><td>Accuracy has never been measured. These give the numbers every other idea is judged by, and they need no new capture.</td></tr>
+  <tr><td>2 – Learn</td><td>C1 Per-vendor learning, C3 Two-engine cross-check, C8 Line-item memory</td><td>Make extraction visibly better with use, using data already stored.</td></tr>
+  <tr><td>3 – Save review time</td><td>D7 Review copilot, D9 Grouped fixes, D2 Auto-approval in shadow mode</td><td>Cut the daily effort of the reviewer; shadow mode proves the rules before anything is automatic.</td></tr>
+  <tr><td>4 – Widen the inputs</td><td>D4 Email intake, C5 Document triage, C9 Languages</td><td>Bigger changes with outside services or real samples; decide after steps 1–3 show value.</td></tr>
+</table>
+
+</main>
+
+<script>
+/* Data only (no application code). Fields: id, cat, status, title, sum, problem, how[], example, needs, safety, measure, ask[], reuses, effort, value */
+const EXTRACTION = "Extraction and learning";
+const AUTOMATION = "Automation and workflow";
+const IDEAS = [
+
+/* ================= EXTRACTION AND LEARNING ================= */
+{id:"C1", cat:EXTRACTION, status:"liked", title:"Per-vendor learning from corrections",
+ sum:"When a reviewer fixes a field, the system remembers the fix for that vendor and applies it to the next invoice, showing a small 'learned from your earlier correction' hint.",
+ problem:"Today a correction fixes one invoice only. If a vendor prints 'Inv Ref' for the invoice number or writes dates day-first, the same fix is repeated on every invoice from that vendor.",
+ how:["Group saved corrections by vendor and field (for example vendor X, field invoice date).",
+      "When the same change appears a set number of times (suggested: 2), create a 'hint', for example 'label Inv Ref = invoice number' or 'date format is DD/MM/YYYY'.",
+      "On the next invoice from that vendor, apply the hint after extraction, mark the field 'suggested by learning' and keep it in review until a person accepts it.",
+      "A person can accept, ignore or switch a hint off; every use is logged."],
+ example:"Vendor 'Acme Supplies' prints 'Ref No.' and the system reads it as a PO number. The reviewer moves it to invoice number twice. From the third invoice, 'Ref No.' is read as the invoice number and shown with the hint.",
+ needs:"One new table of hints per organization and vendor (field, kind of hint, times seen, active flag). The corrections table already holds the evidence.",
+ safety:"Hints only suggest; the field stays 'review required'. Hints are per organization and per vendor, never shared across organizations. An admin can see, disable and reset every hint. Original extracted values are never overwritten.",
+ measure:"Share of fields from known vendors accepted without change, before and after learning (from the accuracy dashboard D1).",
+ ask:["How many repeats before a hint is created (2 or 3)?","Should learning also apply to amounts, or only to labels and date and number formats?","Who may disable a hint: any accountant or only admins?"],
+ reuses:"FieldCorrection (previous and new value, user), InvoiceField (raw text, source), vendors, review flag, local extractor label tables and the Bedrock prompt (hints can be passed as context).",
+ effort:"M", value:"H"},
+
+{id:"C2", cat:EXTRACTION, status:"new", title:"Layout memory for each vendor (local mode)",
+ sum:"Remember where each vendor puts its fields on the page, so the local extractor reads known layouts almost like a template, without writing a template by hand.",
+ problem:"The local extractor uses general rules and English labels (docs/30 item 15), so a vendor with an unusual layout is read badly every time, even after being corrected.",
+ how:["After an invoice is reviewed, store a 'layout fingerprint': rough positions of the key fields as fractions of the page, plus the labels that sat next to them.",
+      "On a new invoice, compare its text and positions with the vendor's stored fingerprints; if they match closely, look in those zones first.",
+      "If the match is weak, fall back to the normal rules and say so in the processing summary.",
+      "Corrections update the fingerprint, so a layout improves as it is used."],
+ example:"Vendor 'Nova Parts' puts the invoice number in a box at the top right with no label. After one reviewed invoice, the next one is read from that box with the stored position as evidence.",
+ needs:"A fingerprint table (vendor, page size, field zones, labels, times confirmed). Positions already exist as saved bounding boxes on fields.",
+ safety:"Used only to find a candidate value; the existing checks (arithmetic, tax, format) still run. A value from a layout match is flagged as such and can be turned off per vendor.",
+ measure:"Local-mode accuracy on repeat vendors compared with first invoices of the same vendors.",
+ ask:["Should layout memory also help AWS mode, or stay a local-mode feature?","How many confirmed invoices before a layout is trusted?"],
+ reuses:"InvoiceField bounding boxes and page, local extractor (field_rules, local_labels, local_tables), vendor link, accuracy report in docs/32.",
+ effort:"L", value:"H"},
+
+{id:"C3", cat:EXTRACTION, status:"new", title:"Two-engine cross-check",
+ sum:"Read the same invoice with two independent methods (for example Textract + Bedrock and the local reader) and send only the fields where they disagree to review. Where both agree, trust goes up.",
+ problem:"One engine's confidence is only that engine's opinion. A confident but wrong value passes silently. You already own two pipelines, so agreement between them is a free quality signal.",
+ how:["Run the second engine on the same file (as a background job, so it never delays the first result).",
+      "Compare field by field after normalization: same number, same date, same total.",
+      "Agreement → mark 'confirmed by two engines'. Disagreement → mark 'review required' and show both values with their sources.",
+      "Offer it as a setting: always, only for large totals, or only for new vendors."],
+ example:"Textract reads the total as 1,250.00 and the local reader reads 1,250.00. Agreed. For another invoice they read 1,250.00 and 1,260.00, so only that field is sent to review with both candidates visible.",
+ needs:"A second extraction attempt stored per invoice (the extraction table already has an attempt number and provider mode) and a comparison step.",
+ safety:"Never auto-picks a winner when they disagree. Cost control: the setting limits how often the second engine runs. Documents are processed under the same organization rules as today.",
+ measure:"Number of wrong values caught that single-engine confidence would have passed (measured on corrected invoices).",
+ ask:["Is the extra processing cost acceptable?","Should the comparison use only AWS and local, or also a second language-model pass?"],
+ reuses:"Both pipelines, InvoiceExtraction (attempt, provider mode), field normalization, the review flag, the extraction detail view.",
+ effort:"M", value:"H"},
+
+{id:"C4", cat:EXTRACTION, status:"new", title:"Calibrated confidence",
+ sum:"Turn raw confidence numbers into real probabilities learned from your own corrections, so '95%' truly means about 95 out of 100 are right.",
+ problem:"Provider confidence is not a promise. The local reader gives no confidence for most fields, and reviewers cannot tell which 'review required' flags matter.",
+ how:["For each field and provider, compare past confidence with whether a person later changed the value.",
+      "Build a simple table: 'for this field, at this confidence band, it was right 91% of the time'.",
+      "Show the calibrated figure beside the value and use it to set the review threshold per field instead of one global rule.",
+      "Update the table on a schedule as more invoices are reviewed."],
+ example:"Textract says 88% for the due date, but historically due dates at that level are right 99% of the time, so they skip review. Totals at 97% are right only 93% of the time, so they get a check.",
+ needs:"Only data already stored (confidence, corrections). A small summary table refreshed by a job.",
+ safety:"Starts in 'show only' mode; changing which fields skip review needs an admin switch and keeps a minimum for money fields.",
+ measure:"Reviewer time per invoice and the share of wrong values that still reach approval, before and after.",
+ ask:["Do you want money fields always reviewed regardless of the score?","How many reviewed invoices are needed before a score is shown (suggested: 50 per field)?"],
+ reuses:"InvoiceField confidence and review flag, FieldCorrection, reports module, accuracy dashboard D1.",
+ effort:"M", value:"H"},
+
+{id:"C5", cat:EXTRACTION, status:"liked", title:"Document triage at upload: type, splitting and quality",
+ sum:"Before extraction, check what the file really is: invoice, credit note, quotation, statement, receipt, delivery note, or junk; split one PDF that holds several invoices; and detect blur, skew and rotation.",
+ problem:"A scanned bundle with five invoices becomes one confusing record; a quotation or statement is treated as an invoice; rotated pages are a known gap (docs/30). The reviewer finds out late.",
+ how:["Quick check at upload: page count, resolution, blur, skew and rotation; correct rotation on a working copy only.",
+      "Classify each page by type using layout cues and key words (words such as 'Quotation', 'Statement of account', 'Credit note'; presence of an invoice number and total).",
+      "Detect where a new invoice starts inside a multi-page file and offer to split it into separate invoice records, with a preview to confirm.",
+      "Show clear messages such as 'page 3 looks like a statement, not an invoice' or 'please rescan, page 2 is too blurry'."],
+ example:"A 9-page scan is uploaded. Triage finds three invoices (pages 1–3, 4–7, 8–9) and a cover letter on page 1. The user confirms the split and three invoices are created.",
+ needs:"A pre-processing step in the document service and a small 'split suggestion' screen. The original file is never changed.",
+ safety:"Always shows the proposed split for confirmation; the original stays stored unchanged; classification is a suggestion with the reason shown.",
+ measure:"Share of uploads that need no manual re-upload or manual splitting; failures caused by rotation or poor quality.",
+ ask:["How common are multi-invoice PDFs and scans in your clients' files?","Should non-invoice documents be refused or filed in a separate list?"],
+ reuses:"Upload service and limits, document service (image_check, page_images, pdf_text), invoice document storage, processing summary and failure messages.",
+ effort:"L", value:"H"},
+
+{id:"C6", cat:EXTRACTION, status:"liked", title:"Ask the document, with the source highlighted",
+ sum:"A reviewer types a question about the open invoice, such as 'what are the payment terms?', and gets the answer with the exact place highlighted on the page.",
+ problem:"Reviewers scroll through pages hunting for terms, PO numbers, bank details or special notes that are not in the standard fields.",
+ how:["The question and only the text of that one invoice (with positions) are sent to the language model.",
+      "The model must answer by quoting text that exists in the document and naming the lines it used.",
+      "The system checks that the quote really exists in the extracted text; the page then highlights the matching box.",
+      "If nothing is found the answer is 'not found in this document', never a guess."],
+ example:"Question: 'Is there an early payment discount?'  Answer: '2% if paid within 10 days' with the sentence highlighted at the bottom of page 1.",
+ needs:"A small endpoint and a panel in the invoice detail view. Document text and boxes are already stored.",
+ safety:"Scope is one invoice the user can already open. Answers are accepted only when the quoted text is found in the document (the same grounding idea the extraction already uses). Nothing is written to invoice data.",
+ measure:"Share of questions with a verified highlighted source; reviewer time on exceptions.",
+ ask:["Should the answer be able to fill a field (for example copy the PO number into the form) after the reviewer clicks?","Only in AWS mode, since local mode has no language model?"],
+ reuses:"Source traceability and bounding boxes, document grounding checks, Bedrock client, invoice detail viewer, the assistant's interpreter pattern.",
+ effort:"M", value:"M"},
+
+{id:"C7", cat:EXTRACTION, status:"liked", title:"Suggested accounting category and cost centre",
+ sum:"Suggest a ledger account, category or cost centre for each line and for the invoice, based on the vendor's history and the line text.",
+ problem:"After extraction, accountants still code every invoice by hand, usually the same way for the same vendor.",
+ how:["Keep a list of categories and cost centres per organization (imported or typed).",
+      "Suggest by history first: 'the last 8 invoices from this vendor were coded Office Supplies'.",
+      "For new vendors or lines, ask the language model to choose from the organization's list only, based on the line text.",
+      "The accountant accepts or changes; the choice feeds the history."],
+ example:"A line 'Printer toner x4' from a new vendor is suggested as 'Office Supplies' with the reason 'similar lines were coded this way'.",
+ needs:"A category list, a category field on lines and invoices, and a history query. The chart of accounts must come from the client.",
+ safety:"Chooses only from the organization's own list; shown as a suggestion with its reason; never posts anywhere.",
+ measure:"Share of suggestions accepted unchanged.",
+ ask:["Does the client have a chart of accounts we can import?","Coding at line level or only at invoice level?"],
+ reuses:"InvoiceLineItem, vendor history, Bedrock client, correction history pattern from C1.",
+ effort:"M", value:"H"},
+
+{id:"C8", cat:EXTRACTION, status:"new", title:"Line-item normalization and item memory",
+ sum:"Clean up line items (units, quantities, descriptions) and match them to a growing item catalogue, so the same product from different vendors or months is recognised.",
+ problem:"Descriptions vary ('A4 Paper 500', 'Paper A4 ream'), units differ ('box', 'bx', 'pack'), and tables are the weakest part of local extraction (docs/32).",
+ how:["Normalize units and number formats on each line (for example 'bx' → 'box') with a per-organization unit list.",
+      "Build an item catalogue from reviewed lines: description variants map to one canonical item.",
+      "On a new line, propose the canonical item and show 'seen 6 times, last price 12.40'.",
+      "Use the catalogue for price-change notes and for category suggestions in C7."],
+ example:"Three vendors describe the same paper differently. All map to 'Copier paper A4, ream', and a new invoice shows the price is 9% higher than the last one.",
+ needs:"An item catalogue and variant table per organization; unit list.",
+ safety:"Matching is a suggestion; the original description is always kept; merges can be undone.",
+ measure:"Share of lines matched to a catalogue item; line-item fields accepted without change.",
+ ask:["Is line-level detail important to your clients, or only invoice totals?","Should prices across vendors be compared?"],
+ reuses:"InvoiceLineItem, line builder, reports, local table reader.",
+ effort:"L", value:"M"},
+
+{id:"C9", cat:EXTRACTION, status:"liked", title:"Multi-language invoices",
+ sum:"Read invoices in other languages, map their labels to the standard fields, and keep the original wording for traceability.",
+ problem:"The local reader knows English labels only (docs/30 item 15), and numbers and dates differ by country.",
+ how:["Detect the document language from the text.",
+      "In AWS mode, let the language model map foreign labels to field keys; in local mode add a label table per language (start with the languages your clients use).",
+      "Handle number and date formats per language (1.250,00 versus 1,250.00; DD.MM.YYYY).",
+      "Show the original text beside the mapped value and mark the detected language."],
+ example:"A German invoice with 'Rechnungsnummer' and '1.250,00 €' is read correctly, and the original words stay visible beside each field.",
+ needs:"Label tables or prompt changes, plus real sample invoices in each language to test with.",
+ safety:"Original text is preserved; ambiguous number formats are sent to review rather than guessed.",
+ measure:"Accuracy on a small set of real invoices per language.",
+ ask:["Which languages and countries come first?","Can you provide sample invoices?"],
+ reuses:"Bedrock normalizer and prompt, local_labels, field normalization, validation of currency and dates.",
+ effort:"L", value:"M"},
+
+{id:"C10", cat:EXTRACTION, status:"new", title:"Reference set and regression check for extraction changes",
+ sum:"Keep a set of verified invoices, and re-run them whenever the prompt, model, rules or learning change, to see exactly what got better or worse before it goes live.",
+ problem:"Extraction accuracy is not measured (docs/30 item 3). Any prompt or rule change is a guess, and a change that helps one layout can silently hurt another.",
+ how:["Mark reviewed invoices as 'reference' (their final values are the answer key).",
+      "A run button replays the stored raw responses and documents through the current prompt and rules, without touching real invoices.",
+      "Show a comparison: fields now right, fields now wrong, per vendor and per provider.",
+      "Block a release or prompt change when accuracy falls below the agreed level."],
+ example:"A new prompt version raises totals from 96% to 98% but drops dates from 97% to 91%; the report shows which vendors changed, so the change is fixed before release.",
+ needs:"A 'reference' flag and a results table. Raw provider responses and prompt versions are already stored.",
+ safety:"Runs on copies and writes only to its own results table. Reference data stays within the organization.",
+ measure:"Accuracy per field, provider, vendor and prompt version over time.",
+ ask:["Which invoices (and how many) can be treated as the reference set?","Is this an internal quality tool or a feature clients see?"],
+ reuses:"InvoiceExtraction (raw response, prompt version, model ID), FieldCorrection, both pipelines, reports.",
+ effort:"M", value:"H"},
+
+/* ================= AUTOMATION AND WORKFLOW ================= */
+{id:"D1", cat:AUTOMATION, status:"liked", title:"Accuracy and straight-through dashboard",
+ sum:"One screen that shows how much of the work the system does without a person: fields accepted unchanged, invoices approved with no edits, time from upload to approval, and where people still step in.",
+ problem:"Nobody can say today how accurate extraction is or how much time automation saves. That blocks every decision about trusting it more.",
+ how:["Count, per field, how often the extracted value was kept versus corrected (from saved corrections).",
+      "Show the straight-through rate: invoices that went from upload to approved with no edit and no flag.",
+      "Break down by vendor, provider (AWS or local), document type and week; show the worst fields and vendors first.",
+      "Show review and approval turnaround times using the existing approval records."],
+ example:"'This month: 84% of fields unchanged; 41% of invoices touched by nobody except the approver; slowest step: waiting for approval, median 2.3 days.'",
+ needs:"Report queries and one page; no new capture.",
+ safety:"Counts only reviewed invoices so numbers are not inflated; org-scoped like every other report.",
+ measure:"The dashboard itself is the measurement; it also gives the baseline for C1, C3, C4 and D2.",
+ ask:["Which three numbers matter most to the client?","Should the accountant see it, or only admins?"],
+ reuses:"InvoiceField, FieldCorrection, Approval, reports module and dashboard charts.",
+ effort:"S", value:"H"},
+
+{id:"D2", cat:AUTOMATION, status:"liked", title:"Safe auto-approval with shadow mode",
+ sum:"Let an admin define rules under which low-risk invoices are approved without a person, and first run those rules in 'shadow mode' that only reports what it would have done.",
+ problem:"Every invoice waits for a human, including trivial ones from long-trusted vendors.",
+ how:["Admin builds a rule from conditions: vendor is trusted, total below a limit, validation clean, no duplicate, extraction fully agreed (C3) or high calibrated confidence (C4), vendor seen at least N times.",
+      "Shadow mode: for a trial period the rule only records 'would have auto-approved' beside the human decision.",
+      "The report shows agreement: how often the human approved the same invoices and any case where the human rejected one the rule would have passed.",
+      "When the admin switches a rule to live, approvals are recorded with the rule name and a reason, and a random share is still sent to a person as a sample check."],
+ example:"Rule: 'Vendors seen 10+ times, total under 500, no validation issues'. After 4 weeks of shadow mode it agreed with people on 98% of 212 invoices, so the admin turns it on with a 10% sample audit.",
+ needs:"A rules settings screen, a rule-result table, and an approval action recorded as 'by rule'. Default: off.",
+ safety:"Off by default; shadow mode first; money limit is mandatory; a sample of auto-approved invoices still gets human review; every automatic approval has an audit row; an admin can pause all rules at once. Needs the client's approval policy.",
+ measure:"Share of invoices approved by rule, and the error rate found in sample audits.",
+ ask:["What limits and conditions does the client's policy allow?","Who is allowed to create or switch on rules?","What sample percentage for audit?"],
+ reuses:"Approval service and actions, validation results, duplicates, review flag, audit log, D1 dashboard.",
+ effort:"M", value:"H"},
+
+{id:"D3", cat:AUTOMATION, status:"liked", title:"Multi-step approvals with delegation and reminders",
+ sum:"Approval chains by amount or vendor group (for example under 1,000 one approver, over 10,000 two approvers), a stand-in when someone is away, and automatic reminders and escalation.",
+ problem:"Approval is single-step today (docs/30 item 6). There is no way to model a real policy, and late approvals are only noticed by chance.",
+ how:["Admin defines chains: conditions (amount range, vendor, department) → ordered list of approver roles or people.",
+      "The invoice moves step by step; each step is recorded in the existing approval history.",
+      "A user sets a delegate and dates for an absence; the delegate sees the item and the record says 'on behalf of'.",
+      "A scheduled job reminds approvers after a set time and escalates to a manager after a longer time."],
+ example:"A 12,500 invoice needs the department head and then the finance controller. The head is on leave, so the delegate approves 'on behalf of'. After 3 days without the controller, a reminder is sent; after 5, it escalates.",
+ needs:"Approval-step and delegation tables, changes to the submit and decide services, a reminder job, and a notifications store (none found in the backend).",
+ safety:"A person can never approve their own submission; delegation has a start and end date; every step and delegation is audited; open invoices need a defined migration to the new model.",
+ measure:"Median approval time and the share of invoices that needed a reminder or escalation.",
+ ask:["What approval policy should it follow?","Is a second approver ever required for the same user who submitted?","Should reminders go by email, in-app, or both?"],
+ reuses:"Approval and ApprovalAction, queue service, roles, worker for scheduled jobs.",
+ effort:"L", value:"H"},
+
+{id:"D4", cat:AUTOMATION, status:"liked", title:"Invoice intake by email",
+ sum:"Give each organization a dedicated address. Invoices attached to emails sent to it are uploaded and extracted automatically.",
+ problem:"Most invoices arrive by email. Someone has to save the attachment and upload it by hand.",
+ how:["Each organization gets a unique address (for example a random token at your mail domain).",
+      "An inbound mail service hands each message to the existing upload service, one invoice per attachment.",
+      "Only allowed senders (an allow-list of vendors or domains) are accepted; others go to a 'held' list for a person to release.",
+      "The sender, subject and time are stored with the document, and the sender can optionally get an automatic receipt."],
+ example:"A vendor emails the invoice PDF to the organization's address. A minute later it appears in the invoice list as 'Processing', labelled 'from email'.",
+ needs:"An inbound email service (for example an AWS mail service), a webhook endpoint and a settings page. This is an outside account and domain decision.",
+ safety:"Sender allow-list, file type and size checks (the existing upload validation), virus scan, rate limit, and never trusting the email body as instructions. Held messages are visible.",
+ measure:"Share of invoices that arrive by email, and the time from email to extracted.",
+ ask:["Which mail service and domain will be used?","Allow any sender, or only known vendors?"],
+ reuses:"InvoiceUploadService (validation, storage, duplicate flag, job queue and audit), organizations, vendors.",
+ effort:"M", value:"H"},
+
+{id:"D5", cat:AUTOMATION, status:"liked", title:"Approve from email or chat",
+ sum:"Send an approver a message with the key facts and a secure one-time link that opens the invoice with Approve and Reject ready.",
+ problem:"Approvers must log in and find the invoice, so approvals wait.",
+ how:["When an invoice reaches an approver, send a message with vendor, amount, due date and any warnings.",
+      "The link carries a signed, short-lived, single-use token for that approver and invoice.",
+      "Opening it still requires sign-in (or a second check) and then shows the normal decision panel; the decision is recorded like any other.",
+      "Optionally the same message can go to a team chat tool."],
+ example:"'Acme invoice 3,420 due 5 Jan. 1 warning: total differs from line sum.'  [Open invoice]",
+ needs:"An outbound email service and a notifications store; builds naturally on D3's reminders.",
+ safety:"Link expires, works once, is bound to the user, and never approves by itself; role and organization checks stay the same.",
+ measure:"Median time from submission to decision.",
+ ask:["Email only, or also a chat tool?","Allow approve directly from the link, or only open the invoice?"],
+ reuses:"Decision service and idempotency key, queue service, roles.",
+ effort:"M", value:"M"},
+
+{id:"D6", cat:AUTOMATION, status:"liked", title:"Recurring and missing-invoice alerts",
+ sum:"Learn each vendor's rhythm (monthly rent, quarterly licence) and alert when an expected invoice does not arrive or its amount changes unusually.",
+ problem:"Missed bills and silent price changes are noticed only when a vendor complains or at month-end.",
+ how:["From past invoices find vendors with a regular interval and a stable amount range.",
+      "A daily job lists 'expected but not received' invoices a few days after the usual date.",
+      "On arrival, note changes such as 'up 8% from the last 6 invoices'.",
+      "Users can confirm, mute or end a pattern."],
+ example:"'Office rent normally arrives around the 3rd. Nothing received by the 8th.'",
+ needs:"A pattern table per vendor and a daily job; a place to show the alerts.",
+ safety:"Needs enough history (suggested: 4+ invoices); patterns are suggestions the user confirms; muting is per vendor.",
+ measure:"Alerts that were real versus muted, and missed invoices found early.",
+ ask:["Is this valuable for your clients' vendor mix?","Where should alerts appear: dashboard, bell, email?"],
+ reuses:"Invoices and vendors history, worker, dashboard.",
+ effort:"M", value:"M"},
+
+{id:"D7", cat:AUTOMATION, status:"new", title:"Review copilot: a one-paragraph brief for every invoice",
+ sum:"Before a reviewer opens an invoice, show a short brief: what this invoice is, what looks fine, exactly what needs checking, and a suggested next step.",
+ problem:"Reviewers must read the whole screen to find out why an invoice is flagged. The reasons exist (validation, duplicates, confidence) but are spread around.",
+ how:["Collect the facts already stored: validation issues, duplicate links, low-confidence or learned fields, vendor history (usual amount range), approval history.",
+      "Build the brief from those facts with fixed wording, and optionally let the language model rephrase it more naturally without adding facts.",
+      "Show a ranked checklist: 'Check total (differs from line sum by 12.00)', 'Due date learned from earlier correction'.",
+      "One click jumps to the field and its highlighted place on the document."],
+ example:"'Acme Supplies, 3,420.00 USD, usual range 3,000–3,600. Checks: tax total differs by 12.00 (see line 4). Suggested: correct line 4 quantity, then submit.'",
+ needs:"A brief builder over existing data and a panel in the review queue and invoice detail. No new capture.",
+ safety:"The brief is built from stored facts; any wording from the model may not add numbers or claims. It changes nothing; the reviewer still decides.",
+ measure:"Reviewer time per invoice and how often the first suggested check was the real issue.",
+ ask:["Fixed wording only, or model-written in AWS mode?","Show it to approvers as well?"],
+ reuses:"Validation results, duplicate detection, field flags, vendor history, source traceability, the assistant's rule-and-model pattern.",
+ effort:"M", value:"H"},
+
+{id:"D8", cat:AUTOMATION, status:"new", title:"Smart routing, assignment and deadline clocks",
+ sum:"Automatically send each invoice to the right person and queue, rank the review queue by urgency, and show a deadline clock so nothing goes overdue unseen.",
+ problem:"The review queue is one list. Urgent invoices (due soon, large, early-payment discount) are not separated from routine ones, and nobody owns a specific invoice.",
+ how:["Set simple routing rules: by vendor, amount, or issue type → named user or group.",
+      "Score urgency from due date, amount and any discount, and sort the queue by it.",
+      "Show a clock: 'due in 3 days; 1 day left to approve to pay on time'.",
+      "Balance workload by showing how many each reviewer already holds."],
+ example:"An invoice due in 4 days for 8,000 jumps to the top of the senior reviewer's queue, ahead of ten small ones due next month.",
+ needs:"An assignee on invoices, routing rule settings, and a urgency calculation.",
+ safety:"Assignment never bypasses roles; reassignment is audited; a reviewer cannot see invoices outside their organization or role.",
+ measure:"Invoices paid late because approval was late (should fall).",
+ ask:["Is there more than one reviewer per organization in practice?","Which rule inputs matter first: amount, vendor, due date?"],
+ reuses:"Queue service, roles, invoice due dates and totals, audit log.",
+ effort:"M", value:"M"},
+
+{id:"D9", cat:AUTOMATION, status:"new", title:"Fix once, apply to many (grouped review)",
+ sum:"Group flagged invoices by the same problem and let the reviewer fix or approve the whole group in one action, with a preview of every change.",
+ problem:"If one vendor's 15 invoices all share the same issue (for example missing PO, wrong currency symbol), the reviewer repeats the same fix 15 times.",
+ how:["Group the review queue by issue type and vendor: '15 invoices from Acme: currency read as blank'.",
+      "The reviewer applies one correction to the group; the system shows a table of exactly what will change on each invoice.",
+      "Each invoice gets its own correction record with the same reason, so the audit trail is intact.",
+      "Excluded invoices can be unticked before applying."],
+ example:"Fifteen invoices lack a currency. The reviewer sets 'USD' for the group after seeing all fifteen in a preview.",
+ needs:"A grouped view in the review queue and a bulk-correct endpoint that reuses the single-invoice correction rule.",
+ safety:"Preview and confirmation before applying; every invoice is corrected through the same checks and audit as a manual edit; money fields excluded by default.",
+ measure:"Reviewer actions per 100 invoices.",
+ ask:["Which fields may be changed in bulk?","Cap on group size for one action?"],
+ reuses:"Corrections service, review queue, audit log, validation re-run.",
+ effort:"M", value:"H"},
+
+{id:"D10", cat:AUTOMATION, status:"new", title:"Query-the-vendor exception flow",
+ sum:"When an invoice cannot be accepted (missing PO, wrong total, unreadable), hold it and send the vendor a ready-made request that says exactly what to fix, then track the reply.",
+ problem:"Problem invoices end up in an email thread nobody tracks. The system shows 'needs review' but not 'waiting on vendor'.",
+ how:["Reviewer chooses 'Query vendor' and picks reasons from a list (missing PO, total mismatch, unreadable, tax number missing) with the exact fields filled in.",
+      "A message is prepared from a template and sent to the vendor's saved email; the invoice moves to 'On hold – waiting for vendor'.",
+      "A corrected invoice that arrives (D4) is linked to the held one; the old one is closed as replaced.",
+      "A timer reminds the team if there is no reply after a set time."],
+ example:"'Invoice 4471: the total (1,250.00) differs from the sum of lines (1,262.00). Please send a corrected invoice.'",
+ needs:"An 'on hold' status, a message template, outbound email (shared with D5), and a link between old and replacement invoices.",
+ safety:"Template-based wording with the reviewer's confirmation before sending; vendor email comes from the vendor record; every send is audited.",
+ measure:"Time on hold and the share of queries answered.",
+ ask:["Should vendors reply by email only, or later through a portal?","Who may send messages to vendors?"],
+ reuses:"Vendor email field, validation issues as the reasons, duplicates (to link the replacement), audit log.",
+ effort:"M", value:"M"},
+
+{id:"D11", cat:AUTOMATION, status:"new", title:"Month-end close assistant",
+ sum:"At month-end, produce a checklist of what blocks closing the books: unreviewed invoices, unapproved invoices, unpaid approved invoices due this month, unmatched bank lines, and invoices that probably exist but have not arrived (accrual list).",
+ problem:"Closing is a manual hunt across five screens, and late invoices are forgotten.",
+ how:["On a chosen date range, count each blocking item and link to the filtered list.",
+      "Add an 'expected but not received' list from vendor patterns (D6) for accruals.",
+      "Track the checklist: who is responsible and what is done.",
+      "Export the close summary for the accountant."],
+ example:"'Close for November: 6 unreviewed invoices, 3 awaiting approval, 11 bank lines unmatched, 2 expected invoices not received.'",
+ needs:"A report page and a small close-checklist table; counts come from existing data.",
+ safety:"Read-only except the checklist; org-scoped; no financial posting.",
+ measure:"Days to close and items found late.",
+ ask:["Is month-end close part of the client's process, or quarter-end?","Which items must the checklist include?"],
+ reuses:"Reports, dashboard counts, reconciliation state, vendor patterns from D6.",
+ effort:"M", value:"M"}
+];
+
+const CATS = [EXTRACTION, AUTOMATION];
+const KEY = "invoiceops.newfunctionality.decisions.v2";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+
+const $ = id => document.getElementById(id);
+$("fCat").innerHTML = '<option value="">Both areas</option>' + CATS.map(c => `<option>${c}</option>`).join("");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const li = a => "<ul>" + a.map(x => `<li>${x}</li>`).join("") + "</ul>";
+const ol = a => "<ol>" + a.map(x => `<li>${x}</li>`).join("") + "</ol>";
+function persist() { localStorage.setItem(KEY, JSON.stringify(saved)); }
+
+function card(i) {
+  const s = saved[i.id] || {d:"", n:""};
+  return `<article class="card" data-id="${i.id}" data-d="${s.d}">
+    <span class="id">${i.id} · ${i.cat}</span>
+    <h3>${i.title}</h3>
+    <div class="tags">
+      <span class="tag ${i.status==="liked"?"st-liked":"st-new"}">${i.status==="liked"?"Liked, expanded":"New"}</span>
+      <span class="tag e-${i.effort}">Effort ${i.effort}</span>
+      ${i.value==="H"?'<span class="tag v-H">High value</span>':'<span class="tag">Medium value</span>'}
+    </div>
+    <p class="sum">${i.sum}</p>
+    <dl>
+      <dt>Problem today</dt><dd>${i.problem}</dd>
+      <dt>How it works</dt><dd>${ol(i.how)}</dd>
+      <dt>Example</dt><dd class="ex">${i.example}</dd>
+      <dt>Needs</dt><dd>${i.needs}</dd>
+      <dt>Safety and control</dt><dd>${i.safety}</dd>
+      <dt>Reuses today</dt><dd>${i.reuses}</dd>
+      <dt>Success measure</dt><dd>${i.measure}</dd>
+      <dt>Decide with client</dt><dd>${li(i.ask)}</dd>
+    </dl>
+    <div class="decide">
+      <select data-k="d"><option value="">Undecided</option>
+        <option value="yes"${s.d==="yes"?" selected":""}>Yes – build</option>
+        <option value="later"${s.d==="later"?" selected":""}>Later</option>
+        <option value="no"${s.d==="no"?" selected":""}>No</option></select>
+      <input data-k="n" placeholder="Note / who decides" value="${esc(s.n)}">
+    </div></article>`;
+}
+
+function render() {
+  const c = $("fCat").value, st = $("fStatus").value, e = $("fEffort").value, d = $("fDec").value, t = $("fText").value.toLowerCase();
+  const undecidedOnly = $("fDec").selectedIndex === 1;
+  const list = IDEAS.filter(i => {
+    const dec = (saved[i.id] || {}).d || "";
+    return (!c || i.cat === c) && (!st || i.status === st) && (!e || i.effort === e)
+      && (!d || dec === d) && (!undecidedOnly || dec === "")
+      && (!t || (i.title + i.sum + i.problem + i.reuses).toLowerCase().includes(t));
+  });
+  const intro = {
+    [EXTRACTION]: "Make the numbers on the screen more correct, and make the system better the more it is used.",
+    [AUTOMATION]: "Make the work around the invoice faster: fewer touches, fewer waits, fewer places to look."
+  };
+  let html = "";
+  for (const cat of CATS) {
+    const rows = list.filter(i => i.cat === cat);
+    if (rows.length) html += `<h2>${cat} <small>(${rows.length})</small></h2><p class="intro">${intro[cat]}</p>${rows.map(card).join("")}`;
+  }
+  $("out").innerHTML = html || "<p>No ideas match these filters.</p>";
+  const n = k => Object.values(saved).filter(v => v.d === k).length;
+  $("count").textContent = `${IDEAS.length} ideas · Yes ${n("yes")} · Later ${n("later")} · No ${n("no")}`;
+}
+
+$("out").addEventListener("input", ev => {
+  const el = ev.target, card_ = el.closest(".card"); if (!card_) return;
+  const id = card_.dataset.id, k = el.dataset.k;
+  saved[id] = saved[id] || {d:"", n:""};
+  saved[id][k] = el.value; persist();
+  if (k === "d") { card_.dataset.d = el.value; render(); }
+});
+["fCat","fStatus","fEffort","fDec"].forEach(id => $(id).addEventListener("change", render));
+$("fText").addEventListener("input", render);
+
+$("copy").addEventListener("click", () => {
+  const lines = IDEAS.map(i => {
+    const s = saved[i.id] || {d:"", n:""};
+    return `${i.id}\t${i.title}\t${s.d || "undecided"}\t${s.n}`;
+  });
+  navigator.clipboard.writeText("ID\tIdea\tDecision\tNote\n" + lines.join("\n"))
+    .then(() => { $("copy").textContent = "Copied"; setTimeout(() => $("copy").textContent = "Copy summary", 1500); });
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Settings · Organization</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside aria-label="Primary navigation" class="hidden lg:flex w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0"><i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i></div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span></a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><span class="flex items-center gap-3"><i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span></span><span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">10</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Money</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="building-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Vendors</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="credit-card" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Payments</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reconciliation</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Insights</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reports</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Admin</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="users" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Users</span></a>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="settings" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Organization</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-on-sidebar/10 flex items-center justify-between gap-2">
+        <div class="min-w-0 px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+        <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-sidebar shrink-0"><i data-lucide="panel-left-close" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5"><a href="#" class="font-body text-body-medium text-on-surface-muted"><span data-design-text-token="body-medium">Settings</span></a><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></li>
+            <li aria-current="page" class="flex items-center"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Organization</span></li>
+          </ol>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-surface border border-border flex items-center justify-center text-on-surface-muted"><i data-lucide="bell" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></div>
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border"><span data-design-text-token="label-md" class="font-label text-label-md">PN</span></div>
+        </div>
+      </header>
+
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+
+      <main class="flex-1 p-page-margin bg-surface-canvas flex flex-col gap-6 pb-24">
+        <div>
+          <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Settings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Configure currency, extraction thresholds, tax regime, and approval controls.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 items-start">
+          <!-- Left Sub-navigation -->
+          <nav aria-label="Settings sections" class="w-full md:w-52 shrink-0 flex flex-col gap-1">
+            <a href="#" class="flex items-center gap-2.5 h-9 px-3 rounded-md text-on-surface-muted hover:bg-surface-container font-body text-body-medium">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium">Users</span>
+            </a>
+            <a href="#" aria-current="page" class="flex items-center gap-2.5 h-9 px-3 rounded-md bg-info-bg text-primary font-label text-label-lg">
+              <i data-lucide="building" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Organization</span>
+            </a>
+            <a href="#" class="flex items-center gap-2.5 h-9 px-3 rounded-md text-on-surface-muted hover:bg-surface-container font-body text-body-medium">
+              <i data-lucide="user-circle" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium">Profile</span>
+            </a>
+          </nav>
+
+          <!-- Forms (max-width 768px) -->
+          <div class="w-full max-w-3xl flex flex-col gap-5">
+            <!-- Card 1: Money & locale -->
+            <section class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Money &amp; locale</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                  <label for="org-currency" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Base currency</label>
+                  <select id="org-currency" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+                    <option selected>INR (₹) — Indian Rupee</option>
+                    <option>USD ($) — US Dollar</option>
+                  </select>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Used for dashboard totals and default reporting.</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="org-locale" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Locale</label>
+                  <select id="org-locale" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+                    <option selected>en-IN (1,24,500.00)</option>
+                    <option>en-US (124,500.00)</option>
+                  </select>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Controls number grouping and date formatting.</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="org-decimals" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Decimal places</label>
+                  <input id="org-decimals" type="number" value="2" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md tabular-nums">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Precision applied to invoice and payment amounts.</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="org-rounding" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rounding tolerance</label>
+                  <input id="org-rounding" type="text" value="1.00" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md tabular-nums">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">The largest difference treated as rounding.</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Card 2: Extraction & review -->
+            <section class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Extraction &amp; review</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="flex flex-col gap-1">
+                  <label for="org-conf-high" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">High confidence (%)</label>
+                  <input id="org-conf-high" type="number" value="85" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md tabular-nums">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Fields at or above this pass without review.</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="org-conf-low" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Low confidence (%)</label>
+                  <input id="org-conf-low" type="number" value="60" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md tabular-nums">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Fields below this are flagged as low confidence.</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="org-date-tol" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Date tolerance (days)</label>
+                  <input id="org-date-tol" type="number" value="3" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md tabular-nums">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Window used when matching bank transactions.</span>
+                </div>
+              </div>
+
+              <!-- Mini Legend for High / Medium / Low zones -->
+              <div class="bg-surface-container/60 border border-border rounded-md p-3 flex flex-col gap-2">
+                <div class="w-full h-2 rounded-full overflow-hidden flex">
+                  <div class="bg-danger h-full" style="width: 60%;"></div>
+                  <div class="bg-warning h-full" style="width: 25%;"></div>
+                  <div class="bg-success h-full" style="width: 15%;"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface tabular-nums"><span class="w-2.5 h-2.5 rounded-full bg-danger" aria-hidden="true"></span><span data-design-text-token="label-md">Low (&lt;60%)</span></span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface tabular-nums"><span class="w-2.5 h-2.5 rounded-full bg-warning" aria-hidden="true"></span><span data-design-text-token="label-md">Medium (60–84%)</span></span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface tabular-nums"><span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span><span data-design-text-token="label-md">High (85–100%)</span></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Card 3: Tax -->
+            <section class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Tax</h2>
+              <div class="flex flex-col gap-1 max-w-sm">
+                <label for="org-tax" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tax regime</label>
+                <select id="org-tax" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+                  <option selected>India GST</option>
+                  <option>US Sales Tax</option>
+                  <option>None</option>
+                </select>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Enables GSTIN format validation and tax summary grouping.</span>
+              </div>
+            </section>
+
+            <!-- Card 4: Controls -->
+            <section class="bg-surface border border-border rounded-lg p-6 flex flex-col gap-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Controls</h2>
+              <div class="flex items-center justify-between gap-4 pb-3 border-b border-border">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Segregation of duties (approver ≠ submitter)</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Blocks users from approving invoices they submitted for approval.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Segregation of duties" class="relative inline-flex items-center h-6 w-11 rounded-full bg-primary p-0.5 shrink-0">
+                  <span class="inline-block w-5 h-5 rounded-full bg-surface translate-x-5"></span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex flex-col">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Require line items</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Validation fails if an invoice has no extracted or entered line items.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="false" aria-label="Require line items" class="relative inline-flex items-center h-6 w-11 rounded-full bg-surface-container border border-input-border p-0.5 shrink-0">
+                  <span class="inline-block w-5 h-5 rounded-full bg-surface border border-input-border"></span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sticky Save Bar (when dirty) -->
+      <div class="sticky bottom-0 z-30 bg-surface border-t border-border px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-warning-text">
+          <i data-lucide="dot" class="w-5 h-5 text-warning" stroke-width="2" aria-hidden="true"></i>
+          <span data-design-text-token="body-medium" class="font-body text-body-medium">Unsaved changes</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="inline-flex items-center h-input-height px-4 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container font-label text-label-lg"><span data-design-text-token="label-lg">Discard</span></button>
+          <button type="button" class="inline-flex items-center h-input-height px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"><span data-design-text-token="label-lg">Save settings</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</body></html>

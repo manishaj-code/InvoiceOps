@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Sign in (Submitting)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile / Tablet (<1024px) Compact Logo Header -->
+    <header class="lg:hidden h-topbar-height bg-sidebar text-on-primary px-6 flex items-center gap-2.5 shrink-0">
+      <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+        <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+      </div>
+      <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary">InvoiceOps</span>
+    </header>
+
+    <!-- Desktop (>=1024px) Left 45% Navy Brand Panel -->
+    <aside aria-label="InvoiceOps overview" class="hidden lg:flex flex-col justify-between bg-sidebar text-on-sidebar p-12 min-h-[1024px] shrink-0" style="width: 45%;" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary">InvoiceOps</span>
+      </div>
+
+      <div class="flex flex-col gap-8 max-w-md">
+        <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-primary text-balance">Invoices in, payments matched.</h1>
+
+        <ul class="flex flex-col gap-5">
+          <li class="flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-md bg-sidebar-active flex items-center justify-center shrink-0">
+              <i data-lucide="scan-text" class="w-4 h-4 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-sidebar pt-1">AI extraction with source highlighting</span>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-md bg-sidebar-active flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-sidebar pt-1">Human review before approval</span>
+          </li>
+          <li class="flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-md bg-sidebar-active flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-left-right" class="w-4 h-4 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-sidebar pt-1">Bank reconciliation with explained matches</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/60">Accounts-payable control workspace</span>
+      </div>
+    </aside>
+
+    <!-- Right 55% White Panel with Centered 400px Form (Submitting State) -->
+    <main class="flex-1 bg-surface flex items-center justify-center p-6 sm:p-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-full flex flex-col gap-6" style="max-width: 400px;">
+        <div class="flex flex-col gap-1.5">
+          <h2 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Sign in</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Enter your work email and password to continue.</p>
+        </div>
+
+        <form class="flex flex-col gap-4" onsubmit="return false;">
+          <!-- Email (Disabled) -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</span>
+            <input type="email" value="priya.nair@apexmfg.in" disabled class="h-input-height px-3 rounded-md bg-surface-container border border-input-border text-on-surface-muted font-body text-body-md cursor-not-allowed opacity-75">
+          </label>
+
+          <!-- Password (Disabled) -->
+          <div class="flex flex-col gap-1.5">
+            <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" value="password123" disabled class="w-full h-input-height pl-3 pr-10 rounded-md bg-surface-container border border-input-border text-on-surface-muted font-body text-body-md cursor-not-allowed opacity-75">
+              <button type="button" disabled aria-label="Show password" class="absolute right-2.5 inline-flex items-center justify-center w-6 h-6 rounded-sm text-on-surface-muted opacity-50 cursor-not-allowed">
+                <i data-lucide="eye" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submitting Primary Button with Spinner -->
+          <!-- COMPONENT: button-primary-disabled -->
+          <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="submit" disabled aria-busy="true" title="Signing in to your workspace" class="w-full inline-flex items-center justify-center gap-2 h-input-height px-4 mt-1 rounded-md bg-primary text-on-primary opacity-75 cursor-not-allowed">
+            <i data-lucide="loader-2" class="w-4 h-4 animate-spin" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Signing in...</span>
+          </button>
+        </form>
+
+        <div class="flex items-center justify-center gap-1.5 pt-1">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">New to InvoiceOps?</span>
+          <a href="#" class="font-body text-body-medium text-primary hover:text-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="body-medium">Create an account</span>
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

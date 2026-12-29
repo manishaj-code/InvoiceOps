@@ -1,0 +1,1263 @@
+{
+  "name": "HCS-10190-two-pages",
+  "note": "Synthetic demo fixture, not Textract output",
+  "sha256": "4daf387c77cc270ae2523f332ccc9a089af0b3ff032f8842777d401d531f54cf",
+  "responses": [
+    {
+      "DocumentMetadata": {
+        "Pages": 2
+      },
+      "JobStatus": "SUCCEEDED",
+      "NextToken": "page-2",
+      "ExpenseDocuments": [
+        {
+          "ExpenseIndex": 1,
+          "SummaryFields": [
+            {
+              "Type": {
+                "Text": "VENDOR_NAME",
+                "Confidence": 99.1
+              },
+              "ValueDetection": {
+                "Text": "Harbor Cloud Services Inc",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.084034,
+                    "Top": 0.070162,
+                    "Width": 0.353042,
+                    "Height": 0.019774
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.084034,
+                      "Y": 0.070162
+                    },
+                    {
+                      "X": 0.437076,
+                      "Y": 0.070162
+                    },
+                    {
+                      "X": 0.437076,
+                      "Y": 0.089936
+                    },
+                    {
+                      "X": 0.084034,
+                      "Y": 0.089936
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "VENDOR_ADDRESS",
+                "Confidence": 99.1
+              },
+              "ValueDetection": {
+                "Text": "200 Sample Quay, Testport, WA 98000",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.084034,
+                    "Top": 0.098361,
+                    "Width": 0.293328,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.084034,
+                      "Y": 0.098361
+                    },
+                    {
+                      "X": 0.377362,
+                      "Y": 0.098361
+                    },
+                    {
+                      "X": 0.377362,
+                      "Y": 0.109347
+                    },
+                    {
+                      "X": 0.084034,
+                      "Y": 0.109347
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "INVOICE_RECEIPT_ID",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Invoice No:",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.672269,
+                    "Top": 0.103112,
+                    "Width": 0.084067,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.672269,
+                      "Y": 0.103112
+                    },
+                    {
+                      "X": 0.756336,
+                      "Y": 0.103112
+                    },
+                    {
+                      "X": 0.756336,
+                      "Y": 0.114098
+                    },
+                    {
+                      "X": 0.672269,
+                      "Y": 0.114098
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "HCS-10190",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.761008,
+                    "Top": 0.103112,
+                    "Width": 0.087798,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.761008,
+                      "Y": 0.103112
+                    },
+                    {
+                      "X": 0.848806,
+                      "Y": 0.103112
+                    },
+                    {
+                      "X": 0.848806,
+                      "Y": 0.114098
+                    },
+                    {
+                      "X": 0.761008,
+                      "Y": 0.114098
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "INVOICE_RECEIPT_DATE",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Invoice Date:",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.672269,
+                    "Top": 0.119739,
+                    "Width": 0.098084,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.672269,
+                      "Y": 0.119739
+                    },
+                    {
+                      "X": 0.770353,
+                      "Y": 0.119739
+                    },
+                    {
+                      "X": 0.770353,
+                      "Y": 0.130725
+                    },
+                    {
+                      "X": 0.672269,
+                      "Y": 0.130725
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "2026-12-11",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.775025,
+                    "Top": 0.119739,
+                    "Width": 0.08595,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.775025,
+                      "Y": 0.119739
+                    },
+                    {
+                      "X": 0.860975,
+                      "Y": 0.119739
+                    },
+                    {
+                      "X": 0.860975,
+                      "Y": 0.130725
+                    },
+                    {
+                      "X": 0.775025,
+                      "Y": 0.130725
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "DUE_DATE",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Due Date:",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.672269,
+                    "Top": 0.136366,
+                    "Width": 0.075664,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.672269,
+                      "Y": 0.136366
+                    },
+                    {
+                      "X": 0.747933,
+                      "Y": 0.136366
+                    },
+                    {
+                      "X": 0.747933,
+                      "Y": 0.147352
+                    },
+                    {
+                      "X": 0.672269,
+                      "Y": 0.147352
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "2027-01-10",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.752605,
+                    "Top": 0.136366,
+                    "Width": 0.08595,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.752605,
+                      "Y": 0.136366
+                    },
+                    {
+                      "X": 0.838555,
+                      "Y": 0.136366
+                    },
+                    {
+                      "X": 0.838555,
+                      "Y": 0.147352
+                    },
+                    {
+                      "X": 0.752605,
+                      "Y": 0.147352
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "PAYMENT_TERMS",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Payment Terms:",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.672269,
+                    "Top": 0.152993,
+                    "Width": 0.123277,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.672269,
+                      "Y": 0.152993
+                    },
+                    {
+                      "X": 0.795546,
+                      "Y": 0.152993
+                    },
+                    {
+                      "X": 0.795546,
+                      "Y": 0.163979
+                    },
+                    {
+                      "X": 0.672269,
+                      "Y": 0.163979
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "Net 30",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.800218,
+                    "Top": 0.152993,
+                    "Width": 0.049513,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.800218,
+                      "Y": 0.152993
+                    },
+                    {
+                      "X": 0.849731,
+                      "Y": 0.152993
+                    },
+                    {
+                      "X": 0.849731,
+                      "Y": 0.163979
+                    },
+                    {
+                      "X": 0.800218,
+                      "Y": 0.163979
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "OTHER",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Currency:",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.672269,
+                    "Top": 0.16962,
+                    "Width": 0.07284,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.672269,
+                      "Y": 0.16962
+                    },
+                    {
+                      "X": 0.745109,
+                      "Y": 0.16962
+                    },
+                    {
+                      "X": 0.745109,
+                      "Y": 0.180606
+                    },
+                    {
+                      "X": 0.672269,
+                      "Y": 0.180606
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "USD",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.749782,
+                    "Top": 0.16962,
+                    "Width": 0.035479,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.749782,
+                      "Y": 0.16962
+                    },
+                    {
+                      "X": 0.785261,
+                      "Y": 0.16962
+                    },
+                    {
+                      "X": 0.785261,
+                      "Y": 0.180606
+                    },
+                    {
+                      "X": 0.749782,
+                      "Y": 0.180606
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "RECEIVER_NAME",
+                "Confidence": 99.1
+              },
+              "ValueDetection": {
+                "Text": "Demo Org (InvoiceOps)",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.084034,
+                    "Top": 0.213563,
+                    "Width": 0.177445,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.084034,
+                      "Y": 0.213563
+                    },
+                    {
+                      "X": 0.261479,
+                      "Y": 0.213563
+                    },
+                    {
+                      "X": 0.261479,
+                      "Y": 0.224549
+                    },
+                    {
+                      "X": 0.084034,
+                      "Y": 0.224549
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            },
+            {
+              "Type": {
+                "Text": "RECEIVER_ADDRESS",
+                "Confidence": 99.1
+              },
+              "ValueDetection": {
+                "Text": "1 Illustration Avenue, Demoville, CO 80000",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.084034,
+                    "Top": 0.23019,
+                    "Width": 0.321328,
+                    "Height": 0.010986
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.084034,
+                      "Y": 0.23019
+                    },
+                    {
+                      "X": 0.405362,
+                      "Y": 0.23019
+                    },
+                    {
+                      "X": 0.405362,
+                      "Y": 0.241176
+                    },
+                    {
+                      "X": 0.084034,
+                      "Y": 0.241176
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 1
+            }
+          ],
+          "LineItemGroups": [
+            {
+              "LineItemGroupIndex": 1,
+              "LineItems": [
+                {
+                  "LineItemExpenseFields": [
+                    {
+                      "Type": {
+                        "Text": "ITEM"
+                      },
+                      "ValueDetection": {
+                        "Text": "Cloud hosting, November",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.084034,
+                            "Top": 0.302637,
+                            "Width": 0.189613,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.084034,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.273647,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.273647,
+                              "Y": 0.313623
+                            },
+                            {
+                              "X": 0.084034,
+                              "Y": 0.313623
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    },
+                    {
+                      "Type": {
+                        "Text": "QUANTITY"
+                      },
+                      "ValueDetection": {
+                        "Text": "1",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.537815,
+                            "Top": 0.302637,
+                            "Width": 0.009345,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.537815,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.313623
+                            },
+                            {
+                              "X": 0.537815,
+                              "Y": 0.313623
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    },
+                    {
+                      "Type": {
+                        "Text": "UNIT_PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "1200.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.655462,
+                            "Top": 0.302637,
+                            "Width": 0.060739,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.655462,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.716201,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.716201,
+                              "Y": 0.313623
+                            },
+                            {
+                              "X": 0.655462,
+                              "Y": 0.313623
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    },
+                    {
+                      "Type": {
+                        "Text": "PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "1200.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.823529,
+                            "Top": 0.302637,
+                            "Width": 0.060739,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.823529,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.884268,
+                              "Y": 0.302637
+                            },
+                            {
+                              "X": 0.884268,
+                              "Y": 0.313623
+                            },
+                            {
+                              "X": 0.823529,
+                              "Y": 0.313623
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    }
+                  ]
+                },
+                {
+                  "LineItemExpenseFields": [
+                    {
+                      "Type": {
+                        "Text": "ITEM"
+                      },
+                      "ValueDetection": {
+                        "Text": "Backup storage, TB",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.084034,
+                            "Top": 0.324014,
+                            "Width": 0.147597,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.084034,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.231631,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.231631,
+                              "Y": 0.335
+                            },
+                            {
+                              "X": 0.084034,
+                              "Y": 0.335
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    },
+                    {
+                      "Type": {
+                        "Text": "QUANTITY"
+                      },
+                      "ValueDetection": {
+                        "Text": "4",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.537815,
+                            "Top": 0.324014,
+                            "Width": 0.009345,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.537815,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.335
+                            },
+                            {
+                              "X": 0.537815,
+                              "Y": 0.335
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    },
+                    {
+                      "Type": {
+                        "Text": "UNIT_PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "22.50",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.655462,
+                            "Top": 0.324014,
+                            "Width": 0.04205,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.655462,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.697512,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.697512,
+                              "Y": 0.335
+                            },
+                            {
+                              "X": 0.655462,
+                              "Y": 0.335
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    },
+                    {
+                      "Type": {
+                        "Text": "PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "90.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.823529,
+                            "Top": 0.324014,
+                            "Width": 0.04205,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.823529,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.865579,
+                              "Y": 0.324014
+                            },
+                            {
+                              "X": 0.865579,
+                              "Y": 0.335
+                            },
+                            {
+                              "X": 0.823529,
+                              "Y": 0.335
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "DocumentMetadata": {
+        "Pages": 2
+      },
+      "JobStatus": "SUCCEEDED",
+      "ExpenseDocuments": [
+        {
+          "ExpenseIndex": 2,
+          "SummaryFields": [
+            {
+              "Type": {
+                "Text": "SUBTOTAL",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Subtotal",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.655462,
+                    "Top": 0.135513,
+                    "Width": 0.06783,
+                    "Height": 0.012084
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.655462,
+                      "Y": 0.135513
+                    },
+                    {
+                      "X": 0.723292,
+                      "Y": 0.135513
+                    },
+                    {
+                      "X": 0.723292,
+                      "Y": 0.147597
+                    },
+                    {
+                      "X": 0.655462,
+                      "Y": 0.147597
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "1674.00",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.823529,
+                    "Top": 0.135513,
+                    "Width": 0.066813,
+                    "Height": 0.012084
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.823529,
+                      "Y": 0.135513
+                    },
+                    {
+                      "X": 0.890342,
+                      "Y": 0.135513
+                    },
+                    {
+                      "X": 0.890342,
+                      "Y": 0.147597
+                    },
+                    {
+                      "X": 0.823529,
+                      "Y": 0.147597
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 2,
+              "Currency": {
+                "Code": "USD"
+              }
+            },
+            {
+              "Type": {
+                "Text": "TOTAL",
+                "Confidence": 99.1
+              },
+              "LabelDetection": {
+                "Text": "Total USD",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.655462,
+                    "Top": 0.156891,
+                    "Width": 0.085264,
+                    "Height": 0.012084
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.655462,
+                      "Y": 0.156891
+                    },
+                    {
+                      "X": 0.740726,
+                      "Y": 0.156891
+                    },
+                    {
+                      "X": 0.740726,
+                      "Y": 0.168975
+                    },
+                    {
+                      "X": 0.655462,
+                      "Y": 0.168975
+                    }
+                  ]
+                }
+              },
+              "ValueDetection": {
+                "Text": "1674.00",
+                "Confidence": 99.1,
+                "Geometry": {
+                  "BoundingBox": {
+                    "Left": 0.823529,
+                    "Top": 0.156891,
+                    "Width": 0.066813,
+                    "Height": 0.012084
+                  },
+                  "Polygon": [
+                    {
+                      "X": 0.823529,
+                      "Y": 0.156891
+                    },
+                    {
+                      "X": 0.890342,
+                      "Y": 0.156891
+                    },
+                    {
+                      "X": 0.890342,
+                      "Y": 0.168975
+                    },
+                    {
+                      "X": 0.823529,
+                      "Y": 0.168975
+                    }
+                  ]
+                }
+              },
+              "PageNumber": 2,
+              "Currency": {
+                "Code": "USD"
+              }
+            }
+          ],
+          "LineItemGroups": [
+            {
+              "LineItemGroupIndex": 1,
+              "LineItems": [
+                {
+                  "LineItemExpenseFields": [
+                    {
+                      "Type": {
+                        "Text": "ITEM"
+                      },
+                      "ValueDetection": {
+                        "Text": "Priority support",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.084034,
+                            "Top": 0.076983,
+                            "Width": 0.113008,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.084034,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.197042,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.197042,
+                              "Y": 0.087969
+                            },
+                            {
+                              "X": 0.084034,
+                              "Y": 0.087969
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    },
+                    {
+                      "Type": {
+                        "Text": "QUANTITY"
+                      },
+                      "ValueDetection": {
+                        "Text": "1",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.537815,
+                            "Top": 0.076983,
+                            "Width": 0.009345,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.537815,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.087969
+                            },
+                            {
+                              "X": 0.537815,
+                              "Y": 0.087969
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    },
+                    {
+                      "Type": {
+                        "Text": "UNIT_PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "300.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.655462,
+                            "Top": 0.076983,
+                            "Width": 0.051395,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.655462,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.706857,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.706857,
+                              "Y": 0.087969
+                            },
+                            {
+                              "X": 0.655462,
+                              "Y": 0.087969
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    },
+                    {
+                      "Type": {
+                        "Text": "PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "300.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.823529,
+                            "Top": 0.076983,
+                            "Width": 0.051395,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.823529,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.874924,
+                              "Y": 0.076983
+                            },
+                            {
+                              "X": 0.874924,
+                              "Y": 0.087969
+                            },
+                            {
+                              "X": 0.823529,
+                              "Y": 0.087969
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    }
+                  ]
+                },
+                {
+                  "LineItemExpenseFields": [
+                    {
+                      "Type": {
+                        "Text": "ITEM"
+                      },
+                      "ValueDetection": {
+                        "Text": "Domain renewals",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.084034,
+                            "Top": 0.098361,
+                            "Width": 0.129815,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.084034,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.213849,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.213849,
+                              "Y": 0.109347
+                            },
+                            {
+                              "X": 0.084034,
+                              "Y": 0.109347
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    },
+                    {
+                      "Type": {
+                        "Text": "QUANTITY"
+                      },
+                      "ValueDetection": {
+                        "Text": "6",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.537815,
+                            "Top": 0.098361,
+                            "Width": 0.009345,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.537815,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.54716,
+                              "Y": 0.109347
+                            },
+                            {
+                              "X": 0.537815,
+                              "Y": 0.109347
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    },
+                    {
+                      "Type": {
+                        "Text": "UNIT_PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "14.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.655462,
+                            "Top": 0.098361,
+                            "Width": 0.04205,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.655462,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.697512,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.697512,
+                              "Y": 0.109347
+                            },
+                            {
+                              "X": 0.655462,
+                              "Y": 0.109347
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    },
+                    {
+                      "Type": {
+                        "Text": "PRICE"
+                      },
+                      "ValueDetection": {
+                        "Text": "84.00",
+                        "Confidence": 99.1,
+                        "Geometry": {
+                          "BoundingBox": {
+                            "Left": 0.823529,
+                            "Top": 0.098361,
+                            "Width": 0.04205,
+                            "Height": 0.010986
+                          },
+                          "Polygon": [
+                            {
+                              "X": 0.823529,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.865579,
+                              "Y": 0.098361
+                            },
+                            {
+                              "X": 0.865579,
+                              "Y": 0.109347
+                            },
+                            {
+                              "X": 0.823529,
+                              "Y": 0.109347
+                            }
+                          ]
+                        }
+                      },
+                      "PageNumber": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Byte-exact demo assets: PDF offsets and sha256 must survive checkout.
+demo/** -text
+# cmd.exe needs CRLF to run batch files reliably.
+*.bat text eol=crlf

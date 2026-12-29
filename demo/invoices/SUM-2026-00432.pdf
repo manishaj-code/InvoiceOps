@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1492 >>
+stream
+BT /F1 9 Tf 50 800 Td (DEMO DOCUMENT - fictional data, not a real invoice) Tj ET
+BT /F1 18 Tf 50 770 Td (Summit Office Supplies LLC) Tj ET
+BT /F1 10 Tf 50 752 Td (14 Fictional Ridge Road, Demoville, CO 80000) Tj ET
+BT /F1 10 Tf 50 738 Td (billing@summit-office.invalid) Tj ET
+BT /F1 20 Tf 400 770 Td (INVOICE) Tj ET
+BT /F1 10 Tf 400 748 Td (Invoice No: SUM-2026-00432) Tj ET
+BT /F1 10 Tf 400 734 Td (Invoice Date: 2026-12-09) Tj ET
+BT /F1 10 Tf 400 720 Td (Due Date: 2027-01-08) Tj ET
+BT /F1 10 Tf 400 706 Td (Payment Terms: Net 30) Tj ET
+BT /F1 10 Tf 400 692 Td (Currency: USD) Tj ET
+BT /F1 11 Tf 50 670 Td (Bill To:) Tj ET
+BT /F1 10 Tf 50 655 Td (Demo Org \(InvoiceOps\)) Tj ET
+BT /F1 10 Tf 50 641 Td (1 Illustration Avenue, Demoville, CO 80000) Tj ET
+BT /F1 10 Tf 50 600 Td (Description) Tj ET
+BT /F1 10 Tf 320 600 Td (Qty) Tj ET
+BT /F1 10 Tf 390 600 Td (Unit Price) Tj ET
+BT /F1 10 Tf 490 600 Td (Amount) Tj ET
+BT /F1 10 Tf 50 580 Td (Laptop docking stations) Tj ET
+BT /F1 10 Tf 320 580 Td (5) Tj ET
+BT /F1 10 Tf 390 580 Td (129.00) Tj ET
+BT /F1 10 Tf 490 580 Td (645.00) Tj ET
+BT /F1 10 Tf 50 562 Td (Wireless keyboards) Tj ET
+BT /F1 10 Tf 320 562 Td (10) Tj ET
+BT /F1 10 Tf 390 562 Td (39.50) Tj ET
+BT /F1 10 Tf 490 562 Td (395.00) Tj ET
+BT /F1 11 Tf 390 530 Td (Subtotal) Tj ET
+BT /F1 11 Tf 490 530 Td (1040.00) Tj ET
+BT /F1 11 Tf 390 512 Td (Sales Tax 8.25%) Tj ET
+BT /F1 11 Tf 490 512 Td (85.80) Tj ET
+BT /F1 11 Tf 390 494 Td (Total USD) Tj ET
+BT /F1 11 Tf 490 494 Td (1125.80) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1855
+%%EOF

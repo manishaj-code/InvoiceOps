@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Dashboard (Approver)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (Approver Role: Dashboard, Invoices, Review queue, Vendors, Reports only; Admin group omitted) -->
+    <aside aria-label="Primary navigation" class="w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span></div>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span></a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><span class="flex items-center gap-3"><i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span></span><span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">12</span></a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Money</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="building-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Vendors</span></a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Insights</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reports</span></a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-sidebar/10 flex items-center justify-between gap-2">
+        <div class="min-w-0 px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+        <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-sidebar hover:bg-sidebar-active/60 shrink-0">
+          <i data-lucide="panel-left-close" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <nav data-component-id="breadcrumb-standard" data-component-type="breadcrumb" data-component-variant="standard" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5"><a href="#" class="font-body text-body-medium text-on-surface-muted"><span data-design-text-token="body-medium">Workspace</span></a><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></li>
+            <li aria-current="page" class="flex items-center"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Dashboard</span></li>
+          </ol>
+        </nav>
+        <div class="flex items-center gap-3">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-72">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search invoices or vendors</span>
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted flex items-center"><i data-lucide="search" class="w-4 h-4" stroke-width="1.75"></i></span>
+            <input type="search" placeholder="Search invoices, vendors..." class="w-full h-input-height pl-9 pr-14 rounded-md bg-surface border border-input-border text-on-surface font-body text-body-md">
+            <kbd class="absolute right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">Ctrl K</kbd>
+          </label>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover shrink-0">
+            <i data-lucide="upload" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload invoices</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-on-surface-muted border border-border shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger text-on-danger font-label text-label-md tabular-nums">3</span>
+          </button>
+          <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Rohan Mehta (Approver)" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">RM</span>
+          </div>
+        </div>
+      </header>
+
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+
+      <!-- Approver Dashboard Content (Approval-relevant actions & KPIs only) -->
+      <main class="flex-1 p-page-margin bg-surface-canvas flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Dashboard</h1>
+            <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-neutral-bg text-neutral">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Approver view</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div role="group" aria-label="Date range" class="inline-flex items-center h-input-height p-1 rounded-md bg-surface border border-input-border">
+              <button type="button" aria-pressed="true" class="h-7 px-2.5 rounded-sm bg-info-bg text-primary font-label text-label-md"><span data-design-text-token="label-md">Last 30 days</span></button>
+              <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted font-label text-label-md"><span data-design-text-token="label-md">This month</span></button>
+              <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted font-label text-label-md"><span data-design-text-token="label-md">Last quarter</span></button>
+              <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted font-label text-label-md"><span data-design-text-token="label-md">This year</span></button>
+              <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted font-label text-label-md"><span data-design-text-token="label-md">Custom</span></button>
+            </div>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-surface text-on-surface border border-input-border">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Filters</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ROW 1: Approval-relevant actions only -->
+        <section aria-labelledby="approver-actions-heading" class="flex flex-col gap-3">
+          <h2 id="approver-actions-heading" data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Needs your action</h2>
+          <div class="grid grid-cols-3 gap-4 items-stretch">
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-info-bg text-info flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></div>
+                <div class="min-w-0"><div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">8</div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Waiting for approval</div></div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-warning-bg text-warning flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></div>
+                <div class="min-w-0"><div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">12</div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Needs review</div></div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-warning-bg text-warning flex items-center justify-center shrink-0"><i data-lucide="copy" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></div>
+                <div class="min-w-0"><div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">2</div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Possible duplicates</div></div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- ROW 2: Approval-relevant KPIs only (Total invoices, Total amount, Approved) -->
+        <section aria-label="Approval metrics" class="grid grid-cols-3 gap-4 items-stretch">
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40">
+            <div class="flex items-center justify-between"><div class="w-10 h-10 rounded-md bg-info-bg text-info flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i></div><i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></div>
+            <div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total invoices</div><div data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums mt-1">148</div></div>
+          </a>
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40">
+            <div class="flex items-center justify-between"><div class="w-10 h-10 rounded-md bg-info-bg text-info flex items-center justify-center"><i data-lucide="indian-rupee" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i></div><i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></div>
+            <div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total amount</div><div class="flex flex-col gap-0.5 mt-1"><div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">₹18,42,500.00</div><div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface-muted tabular-nums">$46,820.00</div></div></div>
+          </a>
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40">
+            <div class="flex items-center justify-between"><div class="w-10 h-10 rounded-md bg-success-bg text-success flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i></div><i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></div>
+            <div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Approved</div><div data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums mt-1">94</div></div>
+          </a>
+        </section>
+
+        <!-- Recent invoices awaiting or cleared -->
+        <section class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="px-5 py-4 border-b border-border flex items-center justify-between">
+            <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Recent invoices</h2>
+            <a href="#" class="font-body text-body-medium text-primary hover:text-primary-hover"><span data-design-text-token="body-medium">View all</span></a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface-canvas/50">
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase">Invoice</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase">Vendor</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase text-right">Total</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase">Stage</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase text-right">Added</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr><td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1042</a></td><td class="px-5 py-3.5 font-body text-body-md text-on-surface">Acme Industrial Supplies</td><td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">₹1,24,500.00</td><td class="px-5 py-3.5"><span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Approved</span></span></td><td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">18 Dec 2026</td></tr>
+                <tr><td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1041</a></td><td class="px-5 py-3.5 font-body text-body-md text-on-surface">Northwind Traders</td><td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">$12,450.00</td><td class="px-5 py-3.5"><span data-component-id="chip-warning" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-warning-bg text-warning-text"><i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-warning" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Needs review</span></span></td><td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">17 Dec 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">These figures include demo seed records.</p>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

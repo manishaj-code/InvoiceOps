@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Approve INV-1042 Dialog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dimmed Background Workspace -->
+    <div aria-hidden="true" class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between">
+        <span data-design-text-token="body-medium" class="font-body text-body-medium tabular-nums">Invoices › INV-1042</span>
+        <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary"><span data-design-text-token="label-md" class="font-label text-label-md">RM</span></div>
+      </header>
+      <div class="p-6">
+        <div class="bg-surface border border-border rounded-lg p-6 h-96"></div>
+      </div>
+    </div>
+
+    <!-- Modal Backdrop & Approve Dialog -->
+    <div role="dialog" aria-modal="true" aria-labelledby="approve-dialog-title" class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface border border-border rounded-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-border flex items-center justify-between">
+          <h1 id="approve-dialog-title" data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">Approve INV-1042?</h1>
+          <button type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-muted hover:bg-surface-container"><i data-lucide="x" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="p-6 flex flex-col gap-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">Acme Industrial Supplies · ₹1,24,500.00. Approving marks this invoice ready for payment.</p>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Comment (optional)</span>
+            <textarea rows="3" placeholder="Add an optional approval note..." class="w-full px-3 py-2 rounded-md bg-surface border border-input-border font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+          </label>
+        </div>
+
+        <div class="px-6 py-4 bg-surface-canvas border-t border-border flex items-center justify-end gap-3">
+          <button type="button" class="inline-flex items-center justify-center h-input-height px-4 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
+          <button type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover"><i data-lucide="check" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm approval</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

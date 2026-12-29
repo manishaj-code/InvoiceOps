@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Something went wrong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Usable Sidebar -->
+    <aside aria-label="Primary navigation" class="hidden lg:flex w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0"><i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i></div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span></a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><span class="flex items-center gap-3"><i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span></span><span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">10</span></a>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Money</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="building-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Vendors</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="credit-card" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Payments</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reconciliation</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-on-sidebar/10 flex items-center justify-between gap-2">
+        <div class="min-w-0 px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+        <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-sidebar shrink-0"><i data-lucide="panel-left-close" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface-muted">Unexpected error</span>
+        <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border"><span data-design-text-token="label-md" class="font-label text-label-md">PN</span></div>
+      </header>
+
+      <main class="flex-1 p-page-margin bg-surface-canvas flex items-center justify-center">
+        <section class="w-full max-w-md bg-surface border border-border rounded-lg p-8 flex flex-col items-center text-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-danger-bg text-danger flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-6 h-6" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Something went wrong</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">An unexpected error prevented this view from loading.</p>
+          </div>
+          <a href="#" class="inline-flex items-center gap-2 h-input-height px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            <span data-design-text-token="label-lg">Go to dashboard</span>
+          </a>
+
+          <!-- Collapsible technical detail + Request ID -->
+          <details class="w-full text-left border-t border-border pt-4 mt-1">
+            <summary class="cursor-pointer font-label text-label-md text-on-surface-muted hover:text-on-surface">Technical details</summary>
+            <div class="mt-2.5 bg-surface-container border border-border rounded-md p-3 flex flex-col gap-1">
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Request ID: req_8f92a10c4b7e</div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">HTTP 500 · Unexpected upstream response at /api/v1/reports</div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

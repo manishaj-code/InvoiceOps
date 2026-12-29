@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1128 >>
+stream
+BT /F1 9 Tf 50 800 Td (DEMO DOCUMENT - fictional data, not a real invoice) Tj ET
+BT /F1 18 Tf 50 770 Td (Northwind Facility Care Ltd) Tj ET
+BT /F1 10 Tf 50 752 Td (31 Example Court, Faketown, NJ 07000) Tj ET
+BT /F1 10 Tf 50 738 Td (finance@northwind-care.invalid) Tj ET
+BT /F1 20 Tf 400 770 Td (INVOICE) Tj ET
+BT /F1 10 Tf 400 748 Td (Invoice No: NFC-2261) Tj ET
+BT /F1 10 Tf 400 734 Td (Invoice Date: 2026-12-12) Tj ET
+BT /F1 10 Tf 400 692 Td (Currency: USD) Tj ET
+BT /F1 11 Tf 50 670 Td (Bill To:) Tj ET
+BT /F1 10 Tf 50 655 Td (Demo Org \(InvoiceOps\)) Tj ET
+BT /F1 10 Tf 50 641 Td (1 Illustration Avenue, Demoville, CO 80000) Tj ET
+BT /F1 10 Tf 50 600 Td (Description) Tj ET
+BT /F1 10 Tf 320 600 Td (Qty) Tj ET
+BT /F1 10 Tf 390 600 Td (Unit Price) Tj ET
+BT /F1 10 Tf 490 600 Td (Amount) Tj ET
+BT /F1 10 Tf 50 580 Td (Window cleaning, both floors) Tj ET
+BT /F1 10 Tf 320 580 Td (1) Tj ET
+BT /F1 10 Tf 390 580 Td (385.00) Tj ET
+BT /F1 10 Tf 490 580 Td (385.00) Tj ET
+BT /F1 11 Tf 390 548 Td (Subtotal) Tj ET
+BT /F1 11 Tf 490 548 Td (385.00) Tj ET
+BT /F1 11 Tf 390 530 Td (Total USD) Tj ET
+BT /F1 11 Tf 490 530 Td (385.00) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1491
+%%EOF

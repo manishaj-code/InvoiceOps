@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — INV-1042 (Compact &lt;1280px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const btns = document.querySelectorAll('[data-pane-switch]');
+      const docPane = document.getElementById('pane-document');
+      const dataPane = document.getElementById('pane-data');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-pane-switch');
+          btns.forEach((b) => {
+            const active = b.getAttribute('data-pane-switch') === target;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'h-8 px-4 rounded-sm bg-info-bg text-primary font-label text-label-md'
+              : 'h-8 px-4 rounded-sm text-on-surface-muted font-label text-label-md';
+          });
+          if (docPane && dataPane) {
+            docPane.hidden = target !== 'document';
+            dataPane.hidden = target !== 'data';
+          }
+        });
+      });
+    });
+  </script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Bar (Compact <1280px) -->
+    <header class="h-topbar-height bg-surface border-b border-border px-5 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <button type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-on-surface hover:bg-surface-container"><i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i></button>
+        <nav data-component-id="breadcrumb-standard" data-component-type="breadcrumb" data-component-variant="standard" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5"><a href="#" class="font-body text-body-medium text-on-surface-muted"><span data-design-text-token="body-medium">Invoices</span></a><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i></li>
+            <li aria-current="page" class="flex items-center"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">INV-1042</span></li>
+          </ol>
+        </nav>
+      </div>
+      <div role="img" aria-label="Priya Nair" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border"><span data-design-text-token="label-md" class="font-label text-label-md">PN</span></div>
+    </header>
+
+    <div role="status" class="bg-warning-bg border-b border-warning/20 px-5 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+      <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+      <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+    </div>
+
+    <!-- Sticky Header Band (Submitted state, Approve disabled for submitter) -->
+    <section class="sticky top-0 z-20 bg-surface border-b border-border px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-col gap-0.5">
+        <div class="flex items-center gap-2.5">
+          <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface tabular-nums">INV-1042</h1>
+          <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-info-bg text-info"><i data-lucide="send" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md">Submitted</span></span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">Acme Industrial Supplies · 12 Nov 2026 · ₹1,24,500.00</p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" disabled title="You submitted this invoice, so someone else must approve it" class="inline-flex items-center justify-center gap-2 h-input-height px-4 rounded-md bg-primary text-on-primary opacity-50 cursor-not-allowed">
+          <i data-lucide="check" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Approve</span>
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-4 rounded-md bg-surface text-danger border border-danger hover:bg-danger-bg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Reject</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Document | Data Segmented Switch (<1280px) -->
+    <div class="px-5 pt-4 flex items-center justify-between gap-4">
+      <div role="tablist" aria-label="Workspace view" class="inline-flex items-center p-1 rounded-md bg-surface border border-border gap-1">
+        <button type="button" role="tab" aria-selected="false" data-pane-switch="document" class="h-8 px-4 rounded-sm text-on-surface-muted font-label text-label-md"><span data-design-text-token="label-md">Document</span></button>
+        <button type="button" role="tab" aria-selected="true" data-pane-switch="data" class="h-8 px-4 rounded-sm bg-info-bg text-primary font-label text-label-md"><span data-design-text-token="label-md">Data</span></button>
+      </div>
+    </div>
+
+    <main class="flex-1 p-5 flex flex-col gap-4">
+      <!-- Data Pane (default active on <1280px) -->
+      <div id="pane-data" class="flex flex-col gap-4">
+        <!-- Disabled-reason callout -->
+        <div role="note" class="bg-warning-bg border border-warning/25 rounded-lg px-4 py-3 flex items-center gap-2.5 text-warning-text">
+          <i data-lucide="info" class="w-4 h-4 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="body-md" class="font-body text-body-md">You submitted this invoice, so someone else must approve it.</span>
+        </div>
+
+        <section class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+          <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Extracted fields</h2>
+          <div class="border border-border rounded-md divide-y divide-border">
+            <div class="px-4 py-3 flex items-center justify-between">
+              <div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Vendor</div><div data-design-text-token="body-medium" class="font-body text-body-medium">Acme Industrial Supplies</div></div>
+              <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">High 98%</span></span>
+            </div>
+            <div class="px-4 py-3 flex items-center justify-between">
+              <div><div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total amount</div><div data-design-text-token="body-medium" class="font-body text-body-medium tabular-nums">₹1,24,500.00</div></div>
+              <span class="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-success-bg text-success"><i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">High 99%</span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Document Pane (hidden until switched) -->
+      <div id="pane-document" hidden class="bg-surface border border-border rounded-lg p-6">
+        <div data-design-text-token="card-title" class="font-title text-card-title">INV-1042 Document Preview</div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-1">Acme Industrial Supplies · ₹1,24,500.00</p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

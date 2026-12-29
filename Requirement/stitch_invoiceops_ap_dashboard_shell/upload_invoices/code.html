@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Upload invoices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (256px Expanded) -->
+    <aside aria-label="Primary navigation" class="hidden lg:flex w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span>
+            </a>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span>
+            </a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span>
+              </span>
+              <span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">12</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Money</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="building-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Vendors</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="credit-card" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Payments</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reconciliation</span></a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Insights</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Reports</span></a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Admin</span></div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="users" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Users</span></a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50"><i data-lucide="settings" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Organization</span></a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-sidebar/10 flex items-center justify-between gap-2">
+        <div class="min-w-0 px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+        <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-sidebar hover:bg-sidebar-active/60 shrink-0">
+          <i data-lucide="panel-left-close" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <nav data-component-id="breadcrumb-standard" data-component-type="breadcrumb" data-component-variant="standard" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5">
+              <a href="#" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface"><span data-design-text-token="body-medium">Workspace</span></a>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </li>
+            <li class="flex items-center gap-1.5">
+              <a href="#" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface"><span data-design-text-token="body-medium">Invoices</span></a>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </li>
+            <li aria-current="page" class="flex items-center"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Upload invoices</span></li>
+          </ol>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-72">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search invoices, vendors, or payments</span>
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted flex items-center"><i data-lucide="search" class="w-4 h-4" stroke-width="1.75"></i></span>
+            <input type="search" placeholder="Search invoices, vendors..." class="w-full h-input-height pl-9 pr-14 rounded-md bg-surface border border-input-border text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted">Ctrl K</kbd>
+          </label>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-on-surface-muted border border-border shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger text-on-danger font-label text-label-md tabular-nums">3</span>
+          </button>
+          <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Priya Nair" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border">
+            <span data-design-text-token="label-md" class="font-label text-label-md">PN</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Environment Strip -->
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+
+      <!-- Main Content (Single Column, max-width 900px) -->
+      <main class="flex-1 p-page-margin bg-surface-canvas">
+        <div class="w-full mx-auto flex flex-col gap-6" style="max-width: 900px;">
+          <!-- Page Header -->
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Upload invoices</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Upload PDF or image invoices for AI extraction, duplicate checks, and review.</p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 h-input-height px-3.5 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container transition-colors duration-state-change">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to invoices</span>
+            </a>
+          </div>
+
+          <!-- Card 1: Drop Zone -->
+          <section aria-label="File upload drop zone" class="bg-surface border border-border rounded-lg p-6">
+            <div class="border-2 border-dashed border-input-border rounded-lg bg-surface-canvas/40 px-6 py-10 flex flex-col items-center justify-center text-center gap-3 hover:border-primary transition-colors duration-state-change">
+              <div class="w-12 h-12 rounded-lg bg-info-bg text-primary flex items-center justify-center">
+                <i data-lucide="file-up" class="w-6 h-6" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-center gap-1 flex-wrap">
+                  <span data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Drop invoices here or</span>
+                  <button type="button" class="font-title text-card-title text-primary hover:text-primary-hover underline underline-offset-2">
+                    <span data-design-text-token="card-title">browse</span>
+                  </button>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">PDF, JPG, PNG · up to 10 MB each · up to 20 files</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: Upload Queue -->
+          <section aria-label="Upload queue" class="bg-surface border border-border rounded-lg overflow-hidden">
+            <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Upload queue</h2>
+                <span data-design-text-token="label-md" class="inline-flex items-center h-6 px-2.5 rounded-full bg-surface-container text-on-surface-muted font-label text-label-md tabular-nums">12 files</span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-surface text-on-surface-muted border border-input-border hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Clear completed</span>
+              </button>
+            </div>
+
+            <ul class="divide-y divide-border">
+              <!-- 1. Waiting (with remove X) -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-surface-container text-on-surface-muted flex items-center justify-center shrink-0">
+                    <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1049_northwind.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">1.8 MB</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-neutral w-0"></div></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span data-component-id="chip-neutral" data-component-type="chip" data-component-variant="neutral" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-neutral-bg text-neutral">
+                    <i data-lucide="clock" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Waiting</span>
+                  </span>
+                  <button type="button" aria-label="Remove inv_1049_northwind.pdf" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-container">
+                    <i data-lucide="x" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </li>
+
+              <!-- 2. Uploading 64% (progress bar) -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-info-bg text-info flex items-center justify-center shrink-0">
+                    <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1048_bluepeak.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">2.4 MB · 1.5 MB of 2.4 MB</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress" class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span data-component-id="chip-info" data-component-type="chip" data-component-variant="info" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-info-bg text-info">
+                    <i data-lucide="upload" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Uploading 64%</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 3. Saving… -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-info-bg text-info flex items-center justify-center shrink-0">
+                    <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1047_acme_dec.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">1.1 MB</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-info-bg text-info">
+                    <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Saving…</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 4. Uploaded (green) + Live processing chip: Queued -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-success-bg text-success flex items-center justify-center shrink-0">
+                    <i data-lucide="image" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1046_sterling.png</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">840 KB</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-neutral-bg text-neutral">
+                    <i data-lucide="clock" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Queued</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 5. Uploaded (green) + Live processing chip: Processing -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-success-bg text-success flex items-center justify-center shrink-0">
+                    <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1045_apex_freight.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">1.6 MB</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-info-bg text-info">
+                    <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Processing</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 6. Uploaded (green) + Live processing chip: Processed -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-success-bg text-success flex items-center justify-center shrink-0">
+                    <i data-lucide="image" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1044_metro_power.jpg</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">920 KB</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Processed</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 7. Possible duplicate (amber + link to matching invoice) -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 bg-warning-bg/30">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-warning-bg text-warning flex items-center justify-center shrink-0">
+                    <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1042_acme_copy.pdf</div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">1.4 MB ·</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-warning-text">Identical file already uploaded</span>
+                      <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline tabular-nums">View INV-1042</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-warning rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-warning-bg text-warning-text">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-warning" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Possible duplicate</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 8. Rejected (red, API reason) -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 bg-danger-bg/30">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-danger-bg text-danger flex items-center justify-center shrink-0">
+                    <i data-lucide="file-x" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">corrupt_scan_03.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-danger tabular-nums">410 KB · File type not supported</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-danger rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-danger-bg text-danger">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Rejected</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 9. Failed (with Try again button) -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-danger-bg text-danger flex items-center justify-center shrink-0">
+                    <i data-lucide="file-text" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">inv_1043_trident.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-danger tabular-nums">3.2 MB · Network timeout during upload</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block">
+                  <div class="h-1.5 w-full rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-danger rounded-full" style="width: 38%;"></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-danger-bg text-danger">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Failed</span>
+                  </span>
+                  <button type="button" class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Try again</span>
+                  </button>
+                </div>
+              </li>
+
+              <!-- 10. Invalid: Wrong type -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 bg-danger-bg/20">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-danger-bg text-danger flex items-center justify-center shrink-0">
+                    <i data-lucide="file-warning" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">vendors_q4.xlsx</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-danger tabular-nums">245 KB · Wrong file type. Only PDF, JPG, and PNG are allowed.</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-danger-bg text-danger">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Wrong type</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 11. Invalid: Too large -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 bg-danger-bg/20">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-danger-bg text-danger flex items-center justify-center shrink-0">
+                    <i data-lucide="file-warning" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">annual_ledger_scan.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-danger tabular-nums">14.2 MB · File too large. Maximum size is 10 MB.</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-danger-bg text-danger">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Too large</span>
+                  </span>
+                </div>
+              </li>
+
+              <!-- 12. Invalid: Too many -->
+              <li class="px-5 py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 bg-danger-bg/20">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-9 h-9 rounded-md bg-danger-bg text-danger flex items-center justify-center shrink-0">
+                    <i data-lucide="file-warning" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface truncate">extra_invoice_21.pdf</div>
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-danger tabular-nums">1.0 MB · Too many files. Maximum 20 files per batch.</div>
+                  </div>
+                </div>
+                <div class="w-32 hidden md:block"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-danger-bg text-danger">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Too many</span>
+                  </span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Batch Summary Bar -->
+            <div class="px-5 py-4 bg-surface-canvas/70 border-t border-border flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">5 uploaded · 1 possible duplicate · 1 rejected</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="#" class="inline-flex items-center justify-center h-input-height px-3.5 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View in invoices</span>
+                </a>
+                <a href="#" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Open first invoice</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

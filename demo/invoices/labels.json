@@ -1,0 +1,80 @@
+{
+  "SUM-2026-00432.pdf": {
+    "vendor.name": "Summit Office Supplies LLC",
+    "invoice.number": "SUM-2026-00432",
+    "invoice.date": "2026-12-09",
+    "invoice.dueDate": "2027-01-08",
+    "invoice.currency": "USD",
+    "customer.name": "Demo Org (InvoiceOps)",
+    "amount.subtotal": "1040.00",
+    "amount.total": "1125.80",
+    "lineItemCount": 2
+  },
+  "SUM-2026-00432-rescan.pdf": {
+    "vendor.name": "Summit Office Supplies LLC",
+    "invoice.number": "SUM-2026-00432",
+    "invoice.date": "2026-12-09",
+    "invoice.dueDate": "2027-01-08",
+    "invoice.currency": "USD",
+    "customer.name": "Demo Org (InvoiceOps)",
+    "amount.subtotal": "1040.00",
+    "amount.total": "1125.80",
+    "lineItemCount": 2
+  },
+  "CL-7902-wrong-total.pdf": {
+    "vendor.name": "Cedar Logistics Co",
+    "invoice.number": "CL-7902",
+    "invoice.date": "2026-12-08",
+    "invoice.dueDate": "2026-12-23",
+    "invoice.currency": "USD",
+    "customer.name": "Demo Org (InvoiceOps)",
+    "amount.subtotal": "500.00",
+    "amount.total": "591.25",
+    "lineItemCount": 1
+  },
+  "STS-26-27-152-gst.pdf": {
+    "vendor.name": "Saffron Tech Solutions Pvt Ltd",
+    "vendor.gstin": "29AAAAA0000A1ZY",
+    "invoice.number": "STS/26-27/152",
+    "invoice.date": "2026-12-10",
+    "invoice.dueDate": "2027-01-24",
+    "invoice.currency": "INR",
+    "customer.name": "Demo Org India Unit",
+    "amount.subtotal": "50400.00",
+    "amount.total": "59472.00",
+    "lineItemCount": 1
+  },
+  "HCS-10190-two-pages.pdf": {
+    "vendor.name": "Harbor Cloud Services Inc",
+    "invoice.number": "HCS-10190",
+    "invoice.date": "2026-12-11",
+    "invoice.dueDate": "2027-01-10",
+    "invoice.currency": "USD",
+    "customer.name": "Demo Org (InvoiceOps)",
+    "amount.subtotal": "1674.00",
+    "amount.total": "1674.00",
+    "lineItemCount": 4
+  },
+  "NFC-2261-missing-fields.pdf": {
+    "vendor.name": "Northwind Facility Care Ltd",
+    "invoice.number": "NFC-2261",
+    "invoice.date": "2026-12-12",
+    "invoice.currency": "USD",
+    "customer.name": "Demo Org (InvoiceOps)",
+    "amount.subtotal": "385.00",
+    "amount.total": "385.00",
+    "lineItemCount": 1
+  },
+  "IPW-0617-faded-scan.pdf": {
+    "vendor.name": "Indigo Print Works Pvt Ltd",
+    "vendor.gstin": "27BBBBB1111B1ZN",
+    "invoice.number": "IPW-0617",
+    "invoice.date": "2026-12-13",
+    "invoice.dueDate": "2027-01-12",
+    "invoice.currency": "INR",
+    "customer.name": "Demo Org India Unit",
+    "amount.subtotal": "14000.00",
+    "amount.total": "16520.00",
+    "lineItemCount": 1
+  }
+}

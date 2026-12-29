@@ -1,0 +1,834 @@
+{
+  "source": "demo adapter + demo-rules normalizer, STS-26-27-152-gst",
+  "result": {
+    "providerMode": "DEMO",
+    "pageCount": 1,
+    "fields": [
+      {
+        "ref": "d1-s1",
+        "fieldKey": "vendor.name",
+        "label": null,
+        "rawText": "Saffron Tech Solutions Pvt Ltd",
+        "type": "VENDOR_NAME",
+        "page": 1,
+        "bbox": {
+          "left": 0.084034,
+          "top": 0.070162,
+          "width": 0.408615,
+          "height": 0.019774
+        },
+        "polygon": [
+          {
+            "x": 0.084034,
+            "y": 0.070162
+          },
+          {
+            "x": 0.492649,
+            "y": 0.070162
+          },
+          {
+            "x": 0.492649,
+            "y": 0.089936
+          },
+          {
+            "x": 0.084034,
+            "y": 0.089936
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s2",
+        "fieldKey": "vendor.address",
+        "label": null,
+        "rawText": "5th Floor, Demo Tech Park, Bengaluru 560000",
+        "type": "VENDOR_ADDRESS",
+        "page": 1,
+        "bbox": {
+          "left": 0.084034,
+          "top": 0.098361,
+          "width": 0.348437,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.084034,
+            "y": 0.098361
+          },
+          {
+            "x": 0.432471,
+            "y": 0.098361
+          },
+          {
+            "x": 0.432471,
+            "y": 0.109347
+          },
+          {
+            "x": 0.084034,
+            "y": 0.109347
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s3",
+        "fieldKey": "vendor.gstin",
+        "label": "GSTIN:",
+        "rawText": "29AAAAA0000A1ZY",
+        "type": "OTHER",
+        "page": 1,
+        "bbox": {
+          "left": 0.144739,
+          "top": 0.131615,
+          "width": 0.152286,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.144739,
+            "y": 0.131615
+          },
+          {
+            "x": 0.297025,
+            "y": 0.131615
+          },
+          {
+            "x": 0.297025,
+            "y": 0.142601
+          },
+          {
+            "x": 0.144739,
+            "y": 0.142601
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s4",
+        "fieldKey": "invoice.number",
+        "label": "Invoice No:",
+        "rawText": "STS/26-27/152",
+        "type": "INVOICE_RECEIPT_ID",
+        "page": 1,
+        "bbox": {
+          "left": 0.761008,
+          "top": 0.103112,
+          "width": 0.113042,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.761008,
+            "y": 0.103112
+          },
+          {
+            "x": 0.87405,
+            "y": 0.103112
+          },
+          {
+            "x": 0.87405,
+            "y": 0.114098
+          },
+          {
+            "x": 0.761008,
+            "y": 0.114098
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s5",
+        "fieldKey": "invoice.date",
+        "label": "Invoice Date:",
+        "rawText": "2026-12-10",
+        "type": "INVOICE_RECEIPT_DATE",
+        "page": 1,
+        "bbox": {
+          "left": 0.775025,
+          "top": 0.119739,
+          "width": 0.08595,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.775025,
+            "y": 0.119739
+          },
+          {
+            "x": 0.860975,
+            "y": 0.119739
+          },
+          {
+            "x": 0.860975,
+            "y": 0.130725
+          },
+          {
+            "x": 0.775025,
+            "y": 0.130725
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s6",
+        "fieldKey": "invoice.dueDate",
+        "label": "Due Date:",
+        "rawText": "2027-01-24",
+        "type": "DUE_DATE",
+        "page": 1,
+        "bbox": {
+          "left": 0.752605,
+          "top": 0.136366,
+          "width": 0.08595,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.752605,
+            "y": 0.136366
+          },
+          {
+            "x": 0.838555,
+            "y": 0.136366
+          },
+          {
+            "x": 0.838555,
+            "y": 0.147352
+          },
+          {
+            "x": 0.752605,
+            "y": 0.147352
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s7",
+        "fieldKey": "invoice.paymentTerms",
+        "label": "Payment Terms:",
+        "rawText": "Net 45",
+        "type": "PAYMENT_TERMS",
+        "page": 1,
+        "bbox": {
+          "left": 0.800218,
+          "top": 0.152993,
+          "width": 0.049513,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.800218,
+            "y": 0.152993
+          },
+          {
+            "x": 0.849731,
+            "y": 0.152993
+          },
+          {
+            "x": 0.849731,
+            "y": 0.163979
+          },
+          {
+            "x": 0.800218,
+            "y": 0.163979
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s8",
+        "fieldKey": "invoice.currency",
+        "label": "Currency:",
+        "rawText": "INR",
+        "type": "OTHER",
+        "page": 1,
+        "bbox": {
+          "left": 0.749782,
+          "top": 0.16962,
+          "width": 0.028941,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.749782,
+            "y": 0.16962
+          },
+          {
+            "x": 0.778723,
+            "y": 0.16962
+          },
+          {
+            "x": 0.778723,
+            "y": 0.180606
+          },
+          {
+            "x": 0.749782,
+            "y": 0.180606
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s9",
+        "fieldKey": "customer.name",
+        "label": null,
+        "rawText": "Demo Org India Unit",
+        "type": "RECEIVER_NAME",
+        "page": 1,
+        "bbox": {
+          "left": 0.084034,
+          "top": 0.213563,
+          "width": 0.153176,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.084034,
+            "y": 0.213563
+          },
+          {
+            "x": 0.23721,
+            "y": 0.213563
+          },
+          {
+            "x": 0.23721,
+            "y": 0.224549
+          },
+          {
+            "x": 0.084034,
+            "y": 0.224549
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s10",
+        "fieldKey": "customer.address",
+        "label": null,
+        "rawText": "2 Illustration Road, Bengaluru 560000",
+        "type": "RECEIVER_ADDRESS",
+        "page": 1,
+        "bbox": {
+          "left": 0.084034,
+          "top": 0.23019,
+          "width": 0.282134,
+          "height": 0.010986
+        },
+        "polygon": [
+          {
+            "x": 0.084034,
+            "y": 0.23019
+          },
+          {
+            "x": 0.366168,
+            "y": 0.23019
+          },
+          {
+            "x": 0.366168,
+            "y": 0.241176
+          },
+          {
+            "x": 0.084034,
+            "y": 0.241176
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s11",
+        "fieldKey": "amount.subtotal",
+        "label": "Subtotal",
+        "rawText": "50400.00",
+        "type": "SUBTOTAL",
+        "page": 1,
+        "bbox": {
+          "left": 0.823529,
+          "top": 0.339789,
+          "width": 0.077092,
+          "height": 0.012084
+        },
+        "polygon": [
+          {
+            "x": 0.823529,
+            "y": 0.339789
+          },
+          {
+            "x": 0.900621,
+            "y": 0.339789
+          },
+          {
+            "x": 0.900621,
+            "y": 0.351873
+          },
+          {
+            "x": 0.823529,
+            "y": 0.351873
+          }
+        ],
+        "confidence": 99.1,
+        "currency": "INR"
+      },
+      {
+        "ref": "d1-s12",
+        "fieldKey": "tax.cgst",
+        "label": "CGST 9%",
+        "rawText": "4536.00",
+        "type": "TAX",
+        "page": 1,
+        "bbox": {
+          "left": 0.823529,
+          "top": 0.361166,
+          "width": 0.066813,
+          "height": 0.012084
+        },
+        "polygon": [
+          {
+            "x": 0.823529,
+            "y": 0.361166
+          },
+          {
+            "x": 0.890342,
+            "y": 0.361166
+          },
+          {
+            "x": 0.890342,
+            "y": 0.37325
+          },
+          {
+            "x": 0.823529,
+            "y": 0.37325
+          }
+        ],
+        "confidence": 99.1,
+        "currency": "INR"
+      },
+      {
+        "ref": "d1-s12-rate",
+        "fieldKey": "tax.cgst.rate",
+        "label": "CGST 9%",
+        "rawText": "9%",
+        "type": "TAX",
+        "page": 1,
+        "bbox": {
+          "left": 0.655462,
+          "top": 0.361166,
+          "width": 0.083212,
+          "height": 0.012084
+        },
+        "polygon": [
+          {
+            "x": 0.655462,
+            "y": 0.361166
+          },
+          {
+            "x": 0.738674,
+            "y": 0.361166
+          },
+          {
+            "x": 0.738674,
+            "y": 0.37325
+          },
+          {
+            "x": 0.655462,
+            "y": 0.37325
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s13",
+        "fieldKey": "tax.sgst",
+        "label": "SGST 9%",
+        "rawText": "4536.00",
+        "type": "TAX",
+        "page": 1,
+        "bbox": {
+          "left": 0.823529,
+          "top": 0.382544,
+          "width": 0.066813,
+          "height": 0.012084
+        },
+        "polygon": [
+          {
+            "x": 0.823529,
+            "y": 0.382544
+          },
+          {
+            "x": 0.890342,
+            "y": 0.382544
+          },
+          {
+            "x": 0.890342,
+            "y": 0.394628
+          },
+          {
+            "x": 0.823529,
+            "y": 0.394628
+          }
+        ],
+        "confidence": 99.1,
+        "currency": "INR"
+      },
+      {
+        "ref": "d1-s13-rate",
+        "fieldKey": "tax.sgst.rate",
+        "label": "SGST 9%",
+        "rawText": "9%",
+        "type": "TAX",
+        "page": 1,
+        "bbox": {
+          "left": 0.655462,
+          "top": 0.382544,
+          "width": 0.082195,
+          "height": 0.012084
+        },
+        "polygon": [
+          {
+            "x": 0.655462,
+            "y": 0.382544
+          },
+          {
+            "x": 0.737657,
+            "y": 0.382544
+          },
+          {
+            "x": 0.737657,
+            "y": 0.394628
+          },
+          {
+            "x": 0.655462,
+            "y": 0.394628
+          }
+        ],
+        "confidence": 99.1,
+        "currency": null
+      },
+      {
+        "ref": "d1-s14",
+        "fieldKey": "amount.total",
+        "label": "Total INR",
+        "rawText": "59472.00",
+        "type": "TOTAL",
+        "page": 1,
+        "bbox": {
+          "left": 0.823529,
+          "top": 0.403922,
+          "width": 0.077092,
+          "height": 0.012084
+        },
+        "polygon": [
+          {
+            "x": 0.823529,
+            "y": 0.403922
+          },
+          {
+            "x": 0.900621,
+            "y": 0.403922
+          },
+          {
+            "x": 0.900621,
+            "y": 0.416006
+          },
+          {
+            "x": 0.823529,
+            "y": 0.416006
+          }
+        ],
+        "confidence": 99.1,
+        "currency": "INR"
+      }
+    ],
+    "lineItems": [
+      {
+        "lineNo": 1,
+        "cells": [
+          {
+            "ref": "d1-g1-l1-c1",
+            "type": "ITEM",
+            "rawText": "Data migration services",
+            "page": 1,
+            "bbox": {
+              "left": 0.084034,
+              "top": 0.302637,
+              "width": 0.17558,
+              "height": 0.010986
+            },
+            "confidence": 99.1
+          },
+          {
+            "ref": "d1-g1-l1-c2",
+            "type": "QUANTITY",
+            "rawText": "12",
+            "page": 1,
+            "bbox": {
+              "left": 0.537815,
+              "top": 0.302637,
+              "width": 0.018689,
+              "height": 0.010986
+            },
+            "confidence": 99.1
+          },
+          {
+            "ref": "d1-g1-l1-c3",
+            "type": "UNIT_PRICE",
+            "rawText": "4200.00",
+            "page": 1,
+            "bbox": {
+              "left": 0.655462,
+              "top": 0.302637,
+              "width": 0.060739,
+              "height": 0.010986
+            },
+            "confidence": 99.1
+          },
+          {
+            "ref": "d1-g1-l1-c4",
+            "type": "PRICE",
+            "rawText": "50400.00",
+            "page": 1,
+            "bbox": {
+              "left": 0.823529,
+              "top": 0.302637,
+              "width": 0.070084,
+              "height": 0.010986
+            },
+            "confidence": 99.1
+          }
+        ]
+      }
+    ],
+    "warnings": [],
+    "rawPages": []
+  },
+  "normalization": {
+    "fields": [
+      {
+        "fieldKey": "vendor.name",
+        "extractedValue": "Saffron Tech Solutions Pvt Ltd",
+        "normalizedValue": "Saffron Tech Solutions Pvt Ltd",
+        "sourceRefs": [
+          "d1-s1"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "vendor.address",
+        "extractedValue": "5th Floor, Demo Tech Park, Bengaluru 560000",
+        "normalizedValue": "5th Floor, Demo Tech Park, Bengaluru 560000",
+        "sourceRefs": [
+          "d1-s2"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "vendor.gstin",
+        "extractedValue": "29AAAAA0000A1ZY",
+        "normalizedValue": "29AAAAA0000A1ZY",
+        "sourceRefs": [
+          "d1-s3"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "invoice.number",
+        "extractedValue": "STS/26-27/152",
+        "normalizedValue": "STS/26-27/152",
+        "sourceRefs": [
+          "d1-s4"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "invoice.date",
+        "extractedValue": "2026-12-10",
+        "normalizedValue": "2026-12-10",
+        "sourceRefs": [
+          "d1-s5"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "invoice.dueDate",
+        "extractedValue": "2027-01-24",
+        "normalizedValue": "2027-01-24",
+        "sourceRefs": [
+          "d1-s6"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "invoice.paymentTerms",
+        "extractedValue": "Net 45",
+        "normalizedValue": "Net 45",
+        "sourceRefs": [
+          "d1-s7"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "invoice.currency",
+        "extractedValue": "INR",
+        "normalizedValue": "INR",
+        "sourceRefs": [
+          "d1-s8"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "customer.name",
+        "extractedValue": "Demo Org India Unit",
+        "normalizedValue": "Demo Org India Unit",
+        "sourceRefs": [
+          "d1-s9"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "customer.address",
+        "extractedValue": "2 Illustration Road, Bengaluru 560000",
+        "normalizedValue": "2 Illustration Road, Bengaluru 560000",
+        "sourceRefs": [
+          "d1-s10"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "amount.subtotal",
+        "extractedValue": "50400.00",
+        "normalizedValue": "50400.00",
+        "sourceRefs": [
+          "d1-s11"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "tax.cgst",
+        "extractedValue": "4536.00",
+        "normalizedValue": "4536.00",
+        "sourceRefs": [
+          "d1-s12"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "tax.cgst.rate",
+        "extractedValue": "9%",
+        "normalizedValue": "9",
+        "sourceRefs": [
+          "d1-s12-rate"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "tax.sgst",
+        "extractedValue": "4536.00",
+        "normalizedValue": "4536.00",
+        "sourceRefs": [
+          "d1-s13"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "tax.sgst.rate",
+        "extractedValue": "9%",
+        "normalizedValue": "9",
+        "sourceRefs": [
+          "d1-s13-rate"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      },
+      {
+        "fieldKey": "amount.total",
+        "extractedValue": "59472.00",
+        "normalizedValue": "59472.00",
+        "sourceRefs": [
+          "d1-s14"
+        ],
+        "transformation": null,
+        "reviewRequired": false,
+        "note": null
+      }
+    ],
+    "lineItems": [
+      {
+        "lineNo": 1,
+        "fields": {
+          "description": "Data migration services",
+          "quantity": "12",
+          "unit": null,
+          "unitPrice": "4200.00",
+          "discount": null,
+          "taxRate": null,
+          "taxAmount": null,
+          "lineTotal": "50400.00"
+        },
+        "sourceRefs": [
+          "d1-g1-l1-c1",
+          "d1-g1-l1-c2",
+          "d1-g1-l1-c3",
+          "d1-g1-l1-c4"
+        ],
+        "reviewRequired": false
+      }
+    ],
+    "taxComponents": [],
+    "vendorCandidate": {
+      "name": "Saffron Tech Solutions Pvt Ltd",
+      "normalizedName": "Saffron Tech Solutions Pvt Ltd",
+      "sourceRefs": [
+        "d1-s1"
+      ]
+    },
+    "warnings": [],
+    "meta": {
+      "modelId": "demo-rules",
+      "region": "none",
+      "promptVersion": "normalize-v1",
+      "latencyMs": 0,
+      "inputTokens": null,
+      "outputTokens": null,
+      "structuredOutputs": null
+    }
+  }
+}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceOps – 3 Free Agentic Features</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#18202f;--mute:#59647a;--line:#dfe4ee;--a1:#3b5bdb;--a2:#e8590c;--a3:#0b7285;--ok:#2b8a3e;--bad:#c92a2a;--warn:#b35c00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0f1424,#26327a 60%,#5f3dc4);color:#fff;padding:40px 24px 30px}
+.w,main{max-width:1020px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:30px}
+header p{margin:0;opacity:.92}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+nav a{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:999px;padding:4px 14px}
+main{padding:8px 24px 56px}
+h2{font-size:23px;margin:0 0 6px}
+h3{font-size:12.5px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.note{background:#fff8e1;border:1px solid #ffe08a;border-radius:10px;padding:12px 16px;margin:18px 0}
+section{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--a1);border-radius:14px;padding:20px 24px 24px;margin:28px 0}
+#a2{border-top-color:var(--a2)}#a3{border-top-color:var(--a3)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line)}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef1f8;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));list-style:none;padding:0;margin:0;counter-reset:s}
+.flow li{counter-increment:s;background:#f6f8ff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.flow li::before{content:counter(s);display:block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-bottom:6px}
+.screen{background:#0f1424;color:#e8ecf7;border-radius:14px;padding:14px;font-size:13.5px}
+.bar{font-weight:700;margin-bottom:10px}
+.bar::before{content:"● ● ●";color:#5b6b9e;margin-right:10px;font-size:10px}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.panel{background:#182036;border:1px solid #2a3556;border-radius:10px;padding:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1e2846;border-radius:7px;padding:8px 10px;margin:6px 0;border-left:4px solid #4a5a8f}
+.row small{display:block;color:#9fb0d9}
+.row.ok{border-color:#51cf66}.row.bad{border-color:#ff6b6b}.row.warn{border-color:#fcc419}
+.btn{display:inline-block;background:#4263eb;border-radius:7px;padding:4px 11px;font-size:12.5px;white-space:nowrap}
+.ghost{background:transparent;border:1px solid #4a5a8f}
+.big{font-size:22px;font-weight:700}
+.muted{color:#9fb0d9}
+code{background:#eef1f8;border-radius:4px;padding:1px 5px;font-size:12.5px;overflow-wrap:anywhere}
+footer{color:var(--mute);font-size:13px;padding:24px;text-align:center}
+.simple{background:#f3f6ff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0}
+.simple p{margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>3 Free Agentic Features for InvoiceOps</h1>
+<p>No paid Groq, no Bedrock. Each runs on the app's own rules and data, and a person makes every decision.</p>
+<nav><a href="#compare">Compare</a><a href="#a1">1 · Reconciliation Investigator</a><a href="#a2">2 · Missing Bill Radar</a><a href="#a3">3 · Daily Work Agent</a></nav>
+</div></header>
+<main>
+
+<p class="note"><b>Suggestions only</b> (25 December 2026). Nothing is built or approved. Names, amounts and screens below are invented to show how it would work. These are rule-based agents: they decide their next step, but they do not understand free language or learn.</p>
+
+<h2>Start here: what is an "agent"?</h2>
+<p>A normal screen shows you data and waits. An agent is a helper that does the looking for you: it checks several things one after another, decides what to check next from what it found, and then tells you its answer. <b>You still click the button.</b></p>
+<div class="scroll"><table>
+<tr><th>Agent</th><th>Think of it as</th><th>In one line</th><th>You get</th></tr>
+<tr><td><b>1. Reconciliation Investigator</b></td><td>A detective</td><td>Money left the bank. It finds out which bills that money paid.</td><td>An answer with the proof</td></tr>
+<tr><td><b>2. Missing Bill Radar</b></td><td>A reminder calendar</td><td>A bill that comes every month has not come. It tells you.</td><td>A list of late bills</td></tr>
+<tr><td><b>3. Daily Work Agent</b></td><td>A personal assistant</td><td>Many things are pending. It tells you which to do first.</td><td>A numbered to-do list</td></tr>
+</table></div>
+
+<h2 id="compare">Compare</h2>
+<div class="scroll"><table>
+<tr><th>Agent</th><th>Question it answers</th><th>How agent-like</th><th>New tables</th><th>Rough effort</th></tr>
+<tr><td><b>1. Reconciliation Investigator</b></td><td>What did this bank payment pay?</td><td>Strong</td><td>None at first</td><td>3–4 sessions</td></tr>
+<tr><td><b>2. Missing Bill Radar</b></td><td>Which bill has not arrived?</td><td>Light</td><td>One small table</td><td>2–3 sessions</td></tr>
+<tr><td><b>3. Daily Work Agent</b></td><td>What should I do first today?</td><td>Medium</td><td>None</td><td>2–3 sessions</td></tr>
+</table></div>
+<p>Suggested order: 1, 2, 3. Effort is an estimate.</p>
+
+<section id="a1">
+<h2>1 · Reconciliation Investigator</h2>
+<p><b>Today:</b> matching pairs one bank row with one payment. Combined, part and short payments are worked out by hand.</p>
+
+<div class="simple">
+<p><b>In simple words.</b> Your bank statement says ₹2,37,800 was paid. No single bill has that amount. So which bills were paid? Today you sit with a calculator and try. This agent does the trying.</p>
+<p><b>The story in the example below.</b></p>
+<ul>
+<li>You owe Acme Supplies two bills: ₹1,47,500 and ₹94,400. Together ₹2,41,900.</li>
+<li>Your company paid only ₹2,37,800, which is ₹4,100 less.</li>
+<li>Why less? <b>TDS</b>: tax you hold back from the vendor and pay to the government for them. 2% of the amount before GST (₹2,05,000) is exactly ₹4,100.</li>
+<li>So the one bank payment settles both bills. Nothing is missing.</li>
+</ul>
+<p><b>What you do:</b> read the answer, then press <i>Confirm</i> or <i>Not this one</i>. If it cannot explain a payment, it says so and lists what it tried. If two answers fit, it shows both and you choose.</p>
+<p><b>Words used:</b> <i>unmatched row</i> is a bank line not yet linked to a payment in the app. <i>Allocation</i> is how much of the payment goes to each bill.</p>
+</div>
+
+<h3>How it works</h3>
+<ol class="flow">
+<li>Look for a payment with the same amount</li>
+<li>Read invoice numbers and vendor from the bank text</li>
+<li>Try that vendor's open invoices, alone or together (up to five)</li>
+<li>Explain any gap with your deduction rules</li>
+<li>Show the answer, or what was tried. You confirm.</li>
+</ol>
+
+<h3>Example</h3>
+<p>Bank row, 14 November: <code>NEFT ACME SUPPLIES INV 1042 1051</code>, money out <b>₹2,37,800</b>.</p>
+<div class="scroll"><table>
+<tr><th>Invoice</th><th class="n">Before GST</th><th class="n">Total with 18% GST</th><th class="n">TDS 2% on before-GST</th><th class="n">To pay</th></tr>
+<tr><td>INV-1042</td><td class="n">1,25,000</td><td class="n">1,47,500</td><td class="n">2,500</td><td class="n">1,45,000</td></tr>
+<tr><td>INV-1051</td><td class="n">80,000</td><td class="n">94,400</td><td class="n">1,600</td><td class="n">92,800</td></tr>
+<tr><td><b>Sum</b></td><td class="n"><b>2,05,000</b></td><td class="n"><b>2,41,900</b></td><td class="n"><b>4,100</b></td><td class="n"><b>2,37,800</b></td></tr>
+</table></div>
+
+<h3>What you would see</h3>
+<div class="screen">
+<div class="bar">Reconciliation · Investigate unmatched rows</div>
+<div class="cols">
+<div class="panel"><b>What it tried</b>
+<div class="row bad"><div>Payment of ₹2,37,800<small>none recorded</small></div></div>
+<div class="row ok"><div>Bank text<small>Acme Supplies, invoices 1042 and 1051</small></div></div>
+<div class="row warn"><div>Two invoices = ₹2,41,900<small>₹4,100 more than paid</small></div></div>
+<div class="row ok"><div>2% TDS = ₹4,100<small>nothing left unexplained</small></div></div>
+</div>
+<div class="panel"><b>Answer</b>
+<p class="big">₹2,37,800</p>
+<p>Pays INV-1042 and INV-1051, less ₹4,100 TDS.</p>
+<p class="muted">Confirm records one payment, two allocations and two TDS adjustments. Needs an Admin because of the deduction.</p>
+<span class="btn">Confirm</span> <span class="btn ghost">Not this one</span>
+</div>
+</div></div>
+
+<h3>Files</h3>
+<p>Reuses <code>reconciliation/matching/</code>, <code>transaction-payment.service.ts</code> and the payment services. Adds <code>apps/backend/src/investigator/</code> and <code>InvestigatePanel.tsx</code>. Full detail: <code>agentic_ai/01-reconciliation-investigator.md</code>.</p>
+<h3>You must provide</h3>
+<p>Deduction rules from finance (TDS rates, bank charges, discounts). The rate above is only an example.</p>
+</section>
+
+<section id="a2">
+<h2>2 · Missing Bill Radar</h2>
+<p><b>Today:</b> the app only knows about uploaded files, so a bill that never arrives is invisible.</p>
+
+<div class="simple">
+<p><b>In simple words.</b> Your electricity bill comes every month. This month it did not. Nobody notices until there is a late fee. This agent notices.</p>
+<p><b>How it knows.</b> It looks at old invoices. If Delta Power's bill came around the 18th for 11 months, it expects one around the 18th again.</p>
+<p><b>What the labels mean:</b></p>
+<ul>
+<li><b>Arrived</b>: the bill is here. If the amount is unusual, check it.</li>
+<li><b>Coming soon</b>: due within 7 days. Do nothing yet.</li>
+<li><b>Late</b>: more than 5 days past the usual day. Ask the vendor.</li>
+<li><b>Stopped</b>: missing for two periods. Is it still expected?</li>
+</ul>
+<p><b>What you do:</b> press <i>Copy request</i> and paste the message into your own email. The app sends nothing. If you cancelled that service, press <i>Not expected</i>.</p>
+</div>
+
+<h3>How it works</h3>
+<ol class="flow">
+<li>Take each vendor's past invoice dates</li>
+<li>Find monthly or quarterly patterns (at least 3 invoices)</li>
+<li>Predict the day and the amount range</li>
+<li>Check what arrived this month</li>
+<li>Flag late bills and prepare a request message</li>
+</ol>
+
+<h3>Example</h3>
+<p>Delta Power billed around the 18th in each of the last 11 months. Today is 25 December and nothing has arrived.</p>
+
+<h3>What you would see</h3>
+<div class="screen">
+<div class="bar">Missing Bill Radar · December 2026</div>
+<div class="row bad"><div>Delta Power · late by 7 days<small>expected ~18th · ₹39,800 to ₹44,100 · seen 11 of 11 months</small></div><span class="btn">Copy request</span></div>
+<div class="row ok"><div>Office Rent · arrived 1 December<small>₹1,20,000, as usual</small></div></div>
+<div class="row warn"><div>Cloud Hosting · arrived 3 December<small>₹36,600, above the usual range</small></div><span class="btn ghost">Open invoice</span></div>
+<div class="row"><div>Cleaning Services · coming soon<small>expected ~28th · about ₹18,000</small></div><span class="btn ghost">Not expected</span></div>
+</div>
+
+<h3>Files</h3>
+<p>Reuses <code>vendors/vendor-history.service.ts</code>. Adds <code>apps/backend/src/radar/</code> and <code>features/radar/</code>. Full detail: <code>agentic_ai/02-missing-bill-radar.md</code>.</p>
+<h3>Know before choosing</h3>
+<p>It needs real invoice history. With only a few demo invoices it shows nothing.</p>
+</section>
+
+<section id="a3">
+<h2>3 · Daily Work Agent</h2>
+<p><b>Today:</b> you look through several screens to decide what matters first.</p>
+
+<div class="simple">
+<p><b>In simple words.</b> You open the app in the morning. Instead of checking Review, Invoices, Payments and Reconciliation one by one, you see one list: do this first, then this.</p>
+<p><b>How it orders the list:</b></p>
+<ul>
+<li>First: overdue bills, and possible duplicates (so you do not pay twice).</li>
+<li>Next: bills due within 7 days that are not approved yet.</li>
+<li>Then: files that failed to read, or bills with a wrong or missing value.</li>
+<li>Last: unmatched bank rows and other reviews.</li>
+</ul>
+<p><b>Why it is more than a list.</b> If a bill cannot be submitted because its total is wrong, it does not say "Submit". It says "Fix total". After you fix it, the same line changes to "Submit for approval".</p>
+<p><b>Each role sees its own list.</b> An Approver sees only items waiting for approval, with no payment or bank data.</p>
+<p><b>What you do:</b> press the button on a line. It takes you to the existing screen where you do the work.</p>
+</div>
+
+<h3>How it works</h3>
+<ol class="flow">
+<li>Collect open items your role can act on</li>
+<li>Find what blocks each one</li>
+<li>Order by urgency, then amount and age</li>
+<li>Give each item its next step</li>
+<li>Check again after every action</li>
+</ol>
+
+<h3>What you would see (Accountant)</h3>
+<div class="screen">
+<div class="bar">Today · 25 December 2026</div>
+<div class="row bad"><div>1. INV-1031 · overdue by 6 days<small>₹84,000 · approved, not paid</small></div><span class="btn">Record payment</span></div>
+<div class="row bad"><div>2. INV-1057 · possible duplicate of INV-1019<small>decide before paying</small></div><span class="btn">Compare</span></div>
+<div class="row warn"><div>3. INV-1063 · due in 3 days<small>cannot be submitted: total does not add up</small></div><span class="btn">Fix total</span></div>
+<div class="row"><div>4. 4 bank rows unmatched<small>November statement</small></div><span class="btn ghost">Reconcile</span></div>
+</div>
+<p>After the total is fixed, item 3 becomes <b>Submit for approval</b>.</p>
+
+<h3>Files</h3>
+<p>Reuses the review queue, approval checks and dashboard services. Adds <code>apps/backend/src/worklist/</code> and <code>TodayPage.tsx</code>. Full detail: <code>agentic_ai/03-daily-work-agent.md</code>.</p>
+<h3>Know before choosing</h3>
+<p>It is close to a smarter dashboard. It changes nothing by itself and sends no reminders.</p>
+</section>
+
+<h2>Safety rules for all three</h2>
+<ul>
+<li>Nothing is changed, approved or paid without a person's click.</li>
+<li>Money is calculated exactly, never with floating-point numbers.</li>
+<li>Users see only their own organization and what their role allows.</li>
+<li>Every change is written to the audit log.</li>
+</ul>
+</main>
+<footer>InvoiceOps · suggestions only · no application code changed</footer>
+</body>
+</html>

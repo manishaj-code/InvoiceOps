@@ -1,0 +1,10 @@
+# Local (non-AWS) document processing, used when AWS_LIVE=no (docs/31). Optional: AWS-only
+# deployments can skip this file. Everything runs in memory; nothing is written to disk.
+pdfplumber==0.11.11
+pypdfium2==5.16.0
+Pillow==13.0.0
+# OCR for scanned pages and images. This package bundles its ONNX models, so nothing is
+# downloaded at run time (the newer `rapidocr` package fetches models on first use).
+rapidocr-onnxruntime==1.2.3
+onnxruntime==1.32.0
+numpy==2.5.5

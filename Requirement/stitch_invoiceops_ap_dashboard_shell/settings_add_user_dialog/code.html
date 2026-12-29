@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Add user</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside aria-label="Primary navigation" class="hidden lg:flex w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0"><i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i></div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Admin</span></div>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="users" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Users</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar"><i data-lucide="settings" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Organization</span></a>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Settings › Users</span>
+        <div class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border"><span data-design-text-token="label-md" class="font-label text-label-md">PN</span></div>
+      </header>
+      <main class="flex-1 p-page-margin bg-surface-canvas opacity-40"></main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div role="dialog" aria-modal="true" aria-labelledby="add-user-title" class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface border border-border rounded-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-border flex items-center justify-between">
+          <h2 id="add-user-title" data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Add user</h2>
+          <button type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-surface-muted hover:bg-surface-container"><i data-lucide="x" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i></button>
+        </div>
+
+        <form class="p-6 flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <label for="add-name" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Full name</label>
+            <input id="add-name" type="text" placeholder="e.g. Meera Deshmukh" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="add-email" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email</label>
+            <input id="add-email" type="email" placeholder="meera.d@apexmfg.in" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="add-role" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Role</label>
+            <select id="add-role" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+              <option>Accountant</option>
+              <option>Approver</option>
+              <option>Admin</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="add-password" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Initial password</label>
+            <input id="add-password" type="password" value="••••••••••••" class="h-input-height px-3 rounded-md border border-input-border bg-surface text-on-surface font-body text-body-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Minimum 8 characters. The user can change it from Profile.</span>
+          </div>
+        </form>
+
+        <div class="px-6 py-4 bg-surface-container/40 border-t border-border flex items-center justify-end gap-2.5">
+          <button type="button" class="inline-flex items-center h-input-height px-4 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container font-label text-label-lg"><span data-design-text-token="label-lg">Cancel</span></button>
+          <button type="button" class="inline-flex items-center gap-1.5 h-input-height px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg"><span data-design-text-token="label-lg">Create user</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</body></html>

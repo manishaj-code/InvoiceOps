@@ -1,0 +1,821 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoiceOps — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'sidebar': '#0A1B3D',
+        'on-sidebar': '#C9D4EA',
+        'sidebar-accent': '#60A5FA',
+        'sidebar-active': '#163168',
+        'surface-canvas': '#F6F8FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#0B1F44',
+        'on-surface-muted': '#526077',
+        'surface-container': '#F1F5F9',
+        'border': '#E2E8F0',
+        'input-border': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#05825C',
+        'success-bg': '#ECFDF5',
+        'warning': '#B36205',
+        'warning-bg': '#FFFBEB',
+        'warning-text': '#B45309',
+        'danger': '#D82525',
+        'on-danger': '#FFFFFF',
+        'danger-bg': '#FEF2F2',
+        'info': '#2563EB',
+        'info-bg': '#EFF6FF',
+        'neutral': '#617087',
+        'neutral-bg': '#F1F5F9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '32px',
+        'sidebar-expanded': '256px',
+        'sidebar-collapsed': '72px',
+        'topbar-height': '56px',
+        'input-height': '36px',
+      },
+      fontFamily: {
+        'kpi': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'kpi-value': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'card-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'table-header': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (256px Expanded) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="w-sidebar-expanded shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between transition-all duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Logo -->
+        <div class="h-topbar-height px-5 flex items-center gap-2.5 border-b border-on-sidebar/10">
+          <div class="w-7 h-7 rounded-md bg-primary flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-4 h-4 text-on-primary" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary tracking-tight">InvoiceOps</span>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="px-3 py-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Workspace</span>
+            </div>
+            <a href="#" aria-current="page" class="relative flex items-center gap-3 h-9 px-3 rounded-md bg-sidebar-active text-on-primary overflow-hidden">
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 bg-sidebar-accent" style="width: 3px;"></span>
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0 text-sidebar-accent" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Invoices</span>
+            </a>
+            <a href="#" class="flex items-center justify-between h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <span class="flex items-center gap-3">
+                <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium">Review queue</span>
+              </span>
+              <span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-sidebar-active text-on-primary font-label text-label-md tabular-nums">12</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Money</span>
+            </div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="building-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Vendors</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="credit-card" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Payments</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Reconciliation</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Insights</span>
+            </div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Reports</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="px-3 pb-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-sidebar/60">Admin</span>
+            </div>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="users" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Users</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 h-9 px-3 rounded-md text-on-sidebar hover:bg-sidebar-active/50 hover:text-on-primary transition-colors duration-state-change">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium">Organization</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-on-sidebar/10 flex items-center justify-between gap-2">
+        <div class="min-w-0 px-2 py-1">
+          <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary truncate">Apex Manufacturing</div>
+          <div data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar/70 tabular-nums">Base currency · INR (₹)</div>
+        </div>
+        <button type="button" aria-label="Collapse sidebar" title="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-on-sidebar hover:bg-sidebar-active/60 hover:text-on-primary transition-colors duration-state-change shrink-0">
+          <i data-lucide="panel-left-close" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-topbar-height bg-surface border-b border-border px-6 flex items-center justify-between gap-4 shrink-0">
+        <nav data-component-id="breadcrumb-standard" data-component-type="breadcrumb" data-component-variant="standard" aria-label="Breadcrumb">
+          <ol class="flex items-center gap-1.5">
+            <li class="flex items-center gap-1.5">
+              <a href="#" class="font-body text-body-medium text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="body-medium">Workspace</span>
+              </a>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </li>
+            <li aria-current="page" class="flex items-center">
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Dashboard</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-72">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search invoices, vendors, or payments</span>
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none flex items-center">
+              <i data-lucide="search" class="w-4 h-4" stroke-width="1.75"></i>
+            </span>
+            <input type="search" placeholder="Search invoices, vendors..." class="w-full h-input-height pl-9 pr-14 rounded-md bg-surface border border-input-border text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+            <kbd class="absolute right-2.5 inline-flex items-center px-1.5 py-0.5 rounded-sm bg-surface-container border border-border font-label text-label-md text-on-surface-muted pointer-events-none">Ctrl K</kbd>
+          </label>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <i data-lucide="upload" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload invoices</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-on-surface-muted border border-border hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-danger text-on-danger font-label text-label-md tabular-nums">3</span>
+          </button>
+
+          <div class="relative">
+            <button type="button" aria-haspopup="menu" aria-expanded="false" class="inline-flex items-center gap-2 h-9 pl-1 pr-2 rounded-md hover:bg-surface-container transition-colors duration-state-change">
+              <div data-component-id="avatar-initials" data-component-type="avatar" data-component-variant="initials" role="img" aria-label="Priya Nair" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-info-bg text-primary border border-border">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PN</span>
+              </div>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Environment Strip -->
+      <div role="status" class="bg-warning-bg border-b border-warning/20 px-6 py-1.5 flex items-center gap-2 text-warning-text shrink-0">
+        <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-warning shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Demo data · Demo AI adapter — extracted values are simulated</span>
+      </div>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-page-margin bg-surface-canvas flex flex-col gap-6">
+        <!-- Page Header + Date Range + Filters -->
+        <section class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Dashboard</h1>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Segmented Date-Range Control -->
+              <div role="group" aria-label="Date range" class="inline-flex items-center h-input-height p-1 rounded-md bg-surface border border-input-border">
+                <button type="button" aria-pressed="true" class="h-7 px-2.5 rounded-sm bg-info-bg text-primary font-label text-label-md">
+                  <span data-design-text-token="label-md">Last 30 days</span>
+                </button>
+                <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">This month</span>
+                </button>
+                <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Last quarter</span>
+                </button>
+                <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">This year</span>
+                </button>
+                <button type="button" aria-pressed="false" class="h-7 px-2.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Custom</span>
+                </button>
+              </div>
+
+              <!-- Filters Popover Button -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 h-input-height px-3.5 rounded-md bg-surface text-on-surface border border-input-border hover:bg-surface-container transition-colors duration-state-change">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 h-6 pl-2.5 pr-1.5 rounded-full bg-info-bg text-info">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Vendor: Acme Industrial Supplies</span>
+              <button type="button" aria-label="Remove vendor filter" class="inline-flex items-center justify-center rounded-full hover:bg-surface p-0.5">
+                <i data-lucide="x" class="w-3 h-3" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </span>
+            <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 h-6 pl-2.5 pr-1.5 rounded-full bg-info-bg text-info">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Payment: Unpaid</span>
+              <button type="button" aria-label="Remove payment status filter" class="inline-flex items-center justify-center rounded-full hover:bg-surface p-0.5">
+                <i data-lucide="x" class="w-3 h-3" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </span>
+          </div>
+        </section>
+
+        <!-- ROW 1: Needs your action -->
+        <section aria-labelledby="needs-action-heading" class="flex flex-col gap-3">
+          <h2 id="needs-action-heading" data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Needs your action</h2>
+          <div class="grid grid-cols-5 gap-4 items-stretch">
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-info-bg text-info flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">8</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Waiting for approval</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-warning-bg text-warning flex items-center justify-center shrink-0">
+                  <i data-lucide="clipboard-check" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">12</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Needs review</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-warning-bg text-warning flex items-center justify-center shrink-0">
+                  <i data-lucide="copy" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">2</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Possible duplicates</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <!-- Zero count = quiet green tick + All clear -->
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-success-bg text-success flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="body-medium" class="font-body text-body-medium text-success">All clear</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Reconciliation exceptions</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <a href="#" class="bg-surface border border-border rounded-lg p-4 flex items-center justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-md bg-danger-bg text-danger flex items-center justify-center shrink-0">
+                  <i data-lucide="alert-circle" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                  <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">1</div>
+                  <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted truncate">Failed processing</div>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-on-surface-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- ROW 2: 5 Stat Cards (No trend arrows or deltas) -->
+        <section aria-label="Key metrics" class="grid grid-cols-5 gap-4 items-stretch">
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-md bg-info-bg text-info flex items-center justify-center">
+                <i data-lucide="file-text" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total invoices</div>
+              <div data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums mt-1">148</div>
+            </div>
+          </a>
+
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-md bg-info-bg text-info flex items-center justify-center">
+                <i data-lucide="indian-rupee" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total amount</div>
+              <div class="flex flex-col gap-0.5 mt-1">
+                <div data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">₹18,42,500.00</div>
+                <div data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface-muted tabular-nums">$46,820.00</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-md bg-success-bg text-success flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Approved</div>
+              <div data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums mt-1">94</div>
+            </div>
+          </a>
+
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-md bg-success-bg text-success flex items-center justify-center">
+                <i data-lucide="credit-card" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Paid</div>
+              <div data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums mt-1">81</div>
+            </div>
+          </a>
+
+          <a href="#" class="bg-surface border border-border rounded-lg p-5 flex flex-col justify-between gap-3 hover:border-primary/40 transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-md bg-warning-bg text-warning flex items-center justify-center">
+                <i data-lucide="hourglass" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-on-surface-muted" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <div>
+              <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Unpaid</div>
+              <div data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums mt-1">13</div>
+            </div>
+          </a>
+        </section>
+
+        <!-- ROW 3: 2-Column Chart Grid -->
+        <section aria-label="Analytics charts" class="grid grid-cols-2 gap-6">
+          <!-- Chart 1: Monthly invoice volume (columns) -->
+          <article class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Monthly invoice volume</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Count of invoices ingested per month.</p>
+              </div>
+              <div role="group" aria-label="View mode" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border shrink-0">
+                <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Chart</span>
+                </button>
+                <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Table</span>
+                </button>
+              </div>
+            </div>
+            <div class="relative pt-2">
+              <svg viewBox="0 0 460 170" class="w-full h-44 overflow-visible" role="img" aria-label="Monthly invoice volume bar chart">
+                <line x1="32" y1="20" x2="450" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="32" y1="60" x2="450" y2="60" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="32" y1="100" x2="450" y2="100" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="32" y1="140" x2="450" y2="140" stroke="#CBD5E1"></line>
+                <text x="24" y="24" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">30</text>
+                <text x="24" y="64" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">20</text>
+                <text x="24" y="104" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">10</text>
+                <text x="24" y="144" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">0</text>
+
+                <g><rect x="52" y="68" width="36" height="72" rx="4" fill="#1D4ED8"></rect><text x="70" y="158" text-anchor="middle" fill="#526077" font-size="11">Jul</text></g>
+                <g><rect x="118" y="52" width="36" height="88" rx="4" fill="#1D4ED8"></rect><text x="136" y="158" text-anchor="middle" fill="#526077" font-size="11">Aug</text></g>
+                <g><rect x="184" y="40" width="36" height="100" rx="4" fill="#1D4ED8"></rect><text x="202" y="158" text-anchor="middle" fill="#526077" font-size="11">Sep</text></g>
+                <g><rect x="250" y="24" width="36" height="116" rx="4" fill="#1D4ED8"></rect><text x="268" y="158" text-anchor="middle" fill="#526077" font-size="11">Oct</text></g>
+                <g><rect x="316" y="36" width="36" height="104" rx="4" fill="#1D4ED8"></rect><text x="334" y="158" text-anchor="middle" fill="#526077" font-size="11">Nov</text></g>
+                <g><rect x="382" y="28" width="36" height="112" rx="4" fill="#1D4ED8"></rect><text x="400" y="158" text-anchor="middle" fill="#526077" font-size="11">Dec</text></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Chart 2: Monthly amount (area) with currency selector -->
+          <article class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Monthly amount</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Total billed amount by month in selected currency.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div role="group" aria-label="Currency" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border">
+                  <button type="button" aria-pressed="true" class="px-2 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">₹ INR</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="px-2 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md tabular-nums">
+                    <span data-design-text-token="label-md">$ USD</span>
+                  </button>
+                </div>
+                <div role="group" aria-label="View mode" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border">
+                  <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md">
+                    <span data-design-text-token="label-md">Chart</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                    <span data-design-text-token="label-md">Table</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="relative pt-2">
+              <svg viewBox="0 0 460 170" class="w-full h-44 overflow-visible" role="img" aria-label="Monthly amount area chart">
+                <line x1="42" y1="20" x2="450" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="42" y1="60" x2="450" y2="60" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="42" y1="100" x2="450" y2="100" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="42" y1="140" x2="450" y2="140" stroke="#CBD5E1"></line>
+                <text x="34" y="24" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">₹4L</text>
+                <text x="34" y="64" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">₹3L</text>
+                <text x="34" y="104" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">₹2L</text>
+                <text x="34" y="144" text-anchor="end" fill="#526077" font-size="11" class="tabular-nums">₹0</text>
+
+                <polygon points="62,88 136,70 210,56 284,32 358,48 432,36 432,140 62,140" fill="#EFF6FF"></polygon>
+                <polyline points="62,88 136,70 210,56 284,32 358,48 432,36" fill="none" stroke="#1D4ED8" stroke-width="2"></polyline>
+                <circle cx="62" cy="88" r="3.5" fill="#1D4ED8"></circle>
+                <circle cx="136" cy="70" r="3.5" fill="#1D4ED8"></circle>
+                <circle cx="210" cy="56" r="3.5" fill="#1D4ED8"></circle>
+                <circle cx="284" cy="32" r="3.5" fill="#1D4ED8"></circle>
+                <circle cx="358" cy="48" r="3.5" fill="#1D4ED8"></circle>
+                <circle cx="432" cy="36" r="3.5" fill="#1D4ED8"></circle>
+
+                <text x="62" y="158" text-anchor="middle" fill="#526077" font-size="11">Jul</text>
+                <text x="136" y="158" text-anchor="middle" fill="#526077" font-size="11">Aug</text>
+                <text x="210" y="158" text-anchor="middle" fill="#526077" font-size="11">Sep</text>
+                <text x="284" y="158" text-anchor="middle" fill="#526077" font-size="11">Oct</text>
+                <text x="358" y="158" text-anchor="middle" fill="#526077" font-size="11">Nov</text>
+                <text x="432" y="158" text-anchor="middle" fill="#526077" font-size="11">Dec</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Chart 3: Invoice status distribution (donut with total in centre, legend with counts) -->
+          <article class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Invoice status distribution</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Current lifecycle stage across all active invoices.</p>
+              </div>
+              <div role="group" aria-label="View mode" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border shrink-0">
+                <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Chart</span>
+                </button>
+                <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Table</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-6 pt-2">
+              <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-40 h-40 -rotate-90" role="img" aria-label="Invoice status donut chart">
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#05825C" stroke-width="14" stroke-dasharray="151 276" stroke-dashoffset="0"></circle>
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#2563EB" stroke-width="14" stroke-dasharray="74 276" stroke-dashoffset="-151"></circle>
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#B36205" stroke-width="14" stroke-dasharray="36 276" stroke-dashoffset="-225"></circle>
+                  <circle cx="60" cy="60" r="44" fill="none" stroke="#D82525" stroke-width="14" stroke-dasharray="15 276" stroke-dashoffset="-261"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span data-design-text-token="card-title" class="font-title text-card-title text-on-surface tabular-nums">148</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total</span>
+                </div>
+              </div>
+              <ul class="flex-1 flex flex-col gap-2.5">
+                <li class="flex items-center justify-between">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-success"></span><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Paid</span></span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">81</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-info"></span><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Approved</span></span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">40</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Needs review</span></span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">20</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-danger"></span><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Rejected / Failed</span></span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">7</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Chart 4: Paid vs outstanding (stacked bar) -->
+          <article class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Paid vs outstanding</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Settled invoices compared against open payables.</p>
+              </div>
+              <div role="group" aria-label="View mode" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border shrink-0">
+                <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Chart</span>
+                </button>
+                <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Table</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 pt-2">
+              <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-success"></span><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Paid</span></span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-warning"></span><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Outstanding</span></span>
+              </div>
+              <svg viewBox="0 0 460 140" class="w-full h-36 overflow-visible" role="img" aria-label="Paid vs outstanding stacked bar chart">
+                <line x1="32" y1="10" x2="450" y2="10" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="32" y1="60" x2="450" y2="60" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="32" y1="110" x2="450" y2="110" stroke="#CBD5E1"></line>
+
+                <g><rect x="52" y="45" width="36" height="65" fill="#05825C"></rect><rect x="52" y="25" width="36" height="20" rx="2" fill="#B36205"></rect><text x="70" y="128" text-anchor="middle" fill="#526077" font-size="11">Jul</text></g>
+                <g><rect x="118" y="38" width="36" height="72" fill="#05825C"></rect><rect x="118" y="20" width="36" height="18" rx="2" fill="#B36205"></rect><text x="136" y="128" text-anchor="middle" fill="#526077" font-size="11">Aug</text></g>
+                <g><rect x="184" y="30" width="36" height="80" fill="#05825C"></rect><rect x="184" y="14" width="36" height="16" rx="2" fill="#B36205"></rect><text x="202" y="128" text-anchor="middle" fill="#526077" font-size="11">Sep</text></g>
+                <g><rect x="250" y="28" width="36" height="82" fill="#05825C"></rect><rect x="250" y="10" width="36" height="18" rx="2" fill="#B36205"></rect><text x="268" y="128" text-anchor="middle" fill="#526077" font-size="11">Oct</text></g>
+                <g><rect x="316" y="36" width="36" height="74" fill="#05825C"></rect><rect x="316" y="18" width="36" height="18" rx="2" fill="#B36205"></rect><text x="334" y="128" text-anchor="middle" fill="#526077" font-size="11">Nov</text></g>
+                <g><rect x="382" y="42" width="36" height="68" fill="#05825C"></rect><rect x="382" y="12" width="36" height="30" rx="2" fill="#B36205"></rect><text x="400" y="128" text-anchor="middle" fill="#526077" font-size="11">Dec</text></g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Chart 5: Amount by vendor (horizontal top bars, clickable) -->
+          <article class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Amount by vendor</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Top vendors by billed value (click to filter).</p>
+              </div>
+              <div role="group" aria-label="View mode" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border shrink-0">
+                <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Chart</span>
+                </button>
+                <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Table</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 pt-1">
+              <a href="#" class="group flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface group-hover:text-primary">Acme Industrial Supplies</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">₹7,45,000.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 86%;"></div>
+                </div>
+              </a>
+              <a href="#" class="group flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface group-hover:text-primary">Bluepeak Logistics</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">₹5,12,800.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 62%;"></div>
+                </div>
+              </a>
+              <a href="#" class="group flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface group-hover:text-primary">Northwind Traders</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">$28,450.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 48%;"></div>
+                </div>
+              </a>
+              <a href="#" class="group flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface group-hover:text-primary">Sterling Office Co.</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">$18,370.00</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-primary" style="width: 31%;"></div>
+                </div>
+              </a>
+            </div>
+          </article>
+
+          <!-- Chart 6: Reconciliation by state (bars using semantic colors) -->
+          <article class="bg-surface border border-border rounded-lg p-5 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Reconciliation by state</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Bank statement matching breakdown for recorded payments.</p>
+              </div>
+              <div role="group" aria-label="View mode" class="inline-flex items-center p-0.5 rounded-md bg-surface-container border border-border shrink-0">
+                <button type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Chart</span>
+                </button>
+                <button type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Table</span>
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 pt-1">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Matched</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">72</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-success" style="width: 82%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Partial match</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">6</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-warning" style="width: 12%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Unmatched</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">3</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-neutral" style="width: 6%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ROW 4: Recent invoices table (5 rows) -->
+        <section class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="px-5 py-4 border-b border-border flex items-center justify-between">
+            <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Recent invoices</h2>
+            <a href="#" class="font-body text-body-medium text-primary hover:text-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="body-medium">View all</span>
+            </a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-surface-canvas/50">
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase">Invoice</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase">Vendor</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase text-right">Total</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase">Stage</th>
+                  <th class="px-5 py-3 font-table text-table-header text-on-surface-muted uppercase text-right">Added</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-surface-canvas/60 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1042</a></td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Acme Industrial Supplies</td>
+                  <td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">₹1,24,500.00</td>
+                  <td class="px-5 py-3.5">
+                    <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Approved</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">18 Dec 2026</td>
+                </tr>
+                <tr class="hover:bg-surface-canvas/60 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1041</a></td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Northwind Traders</td>
+                  <td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">$12,450.00</td>
+                  <td class="px-5 py-3.5">
+                    <span data-component-id="chip-warning" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-warning-bg text-warning-text">
+                      <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-warning" stroke-width="1.75" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Needs review</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">17 Dec 2026</td>
+                </tr>
+                <tr class="hover:bg-surface-canvas/60 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1040</a></td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Bluepeak Logistics</td>
+                  <td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">₹84,200.00</td>
+                  <td class="px-5 py-3.5">
+                    <span data-component-id="chip-info" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-info-bg text-info">
+                      <i data-lucide="loader-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Extracting</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">17 Dec 2026</td>
+                </tr>
+                <tr class="hover:bg-surface-canvas/60 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1039</a></td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Sterling Office Co.</td>
+                  <td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">$3,180.00</td>
+                  <td class="px-5 py-3.5">
+                    <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-success-bg text-success">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Paid</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">15 Dec 2026</td>
+                </tr>
+                <tr class="hover:bg-surface-canvas/60 transition-colors duration-state-change">
+                  <td class="px-5 py-3.5 font-body text-body-medium text-primary tabular-nums"><a href="#" class="hover:underline">INV-1038</a></td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface">Acme Industrial Supplies</td>
+                  <td class="px-5 py-3.5 font-body text-body-medium text-on-surface tabular-nums text-right">₹52,900.00</td>
+                  <td class="px-5 py-3.5">
+                    <span data-component-id="chip-danger" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-danger-bg text-danger">
+                      <i data-lucide="x-circle" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Rejected</span>
+                    </span>
+                  </td>
+                  <td class="px-5 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums text-right">14 Dec 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Footnote -->
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">These figures include demo seed records.</p>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
